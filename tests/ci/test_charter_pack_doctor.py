@@ -731,6 +731,13 @@ class RealPackDoctor(unittest.TestCase):
         self.assert_clean(self.judge("step", self.enhanced))
         self.assert_refused(self.judge("no-step", lambda: self.enhanced(step="gone")),
                             "pack_reference_artifact_missing", "enhances `base::action:dev/gone`")
+        # A target qualified with a pack outside top's depends_on closure.
+        def elsewhere() -> list[Path]:
+            base, top = self.enhanced()
+            enhancement = top / "drg" / "fragment.yaml"
+            enhancement.write_text(enhancement.read_text(encoding="utf-8").replace("base::", "other::"), encoding="utf-8")
+            return [base, top, self.pack("other", OTHER_ID, {})]
+        self.assert_refused(self.judge("other-pack", elsewhere), "pack_reference_pack_missing", "other::action:dev/specify")
 
     def test_a_target_step_whose_prompt_cannot_be_read_is_artifact_schema_error(self) -> None:
         report = self.judge("no-prompt-yet", self.enhanced)
@@ -824,6 +831,24 @@ class RealPackDoctor(unittest.TestCase):
         self.assertEqual(schema_pass().unlisted_nodes(manifest, schema_pass().declared_nodes(pack),
                                                      schema_pass().held_artifacts(pack, contract)), ["tactic:ghost"])
 
+    # ------------------------------------------------------------------ the missing manifest: a house rule (decision 01M8HRXNHS6BR5NMN4JDW7FC7X)
+
+    def test_a_pack_without_a_manifest_is_left_to_open_packs(self) -> None:
+        # The charter treats the manifest as optional (WholePackStore.LoadedPack holds an Optional one, empty when the pack
+        # has none), so the jar accepts the valid example pack with its pack-manifest.yaml deleted, and its remediate
+        # writes one. Only the schema pass refuses the pack. When this fails, the pinned pack-doctor requires a manifest:
+        # retire the house rule in validate_pack.
+        def bare() -> list[Path]:
+            pack = self.scratch() / self.case / "example-pack"
+            shutil.copytree(ROOT / "tests" / "fixtures" / "valid" / "example-pack", pack)
+            (pack / "pack-manifest.yaml").unlink()
+            return [pack]
+        self.assert_clean(self.judge("no-manifest", bare))
+        pack = self.scratch() / "no-manifest" / "example-pack"
+        report = schema_pass().validate_pack(pack, schema_pass().contract_for(None))
+        self.assertEqual(report.violations, [f"example-pack/pack-manifest.yaml: missing: a pack carries the manifest the "
+                                             f"charter derives; run `pack-doctor remediate {pack}` to write it"])
+
     # ------------------------------------------------------------------ profile_reference_violations: kept (WP10 finding)
 
     def profiled(self, reference: str, references: str | None = None) -> list[Path]:
@@ -871,6 +896,42 @@ class RealPackDoctor(unittest.TestCase):
         }, depends_on=(BASE_ID,))
         result = gate.run(gate.java_command(None), Path(os.environ["PACK_DOCTOR_JAR"]), [base, top], self.scratch() / "edge.yaml")
         self.assert_refused(result.report, "pack_reference_unqualified", "writes the bare reference `directive:B_001`")
+        # The edge-end rows of the table: qualified with a pack outside the closure, or with one that does not hold it.
+        for case, target, code in (("edge-outside-the-closure", "other::directive:O_001", "pack_reference_pack_missing"),
+                                   ("edge-not-held", "base::directive:B_404", "pack_reference_artifact_missing")):
+            with self.subTest(case):
+                def edged(target: str = target) -> list[Path]:
+                    return [self.pack("base", BASE_ID, {"directives/b.directive.yaml": DIRECTIVE.format(id="B_001")}),
+                            self.pack("other", OTHER_ID, {"directives/o.directive.yaml": DIRECTIVE.format(id="O_001")}),
+                            self.pack("top", TOP_ID, {
+                                "directives/t.directive.yaml": DIRECTIVE.format(id="T_001"),
+                                "drg/fragment.yaml": "nodes:\n- {id: T_001, kind: directives, title: T, "
+                                                     "body_path: directives/t.directive.yaml}\n"
+                                                     f"edges:\n- {{source: 'directive:T_001', target: '{target}', relation: requires}}\n",
+                            }, depends_on=(BASE_ID,))]
+                self.assert_refused(self.judge(case, edged), code, target)
+
+    # ------------------------------------------------------------------ manifest_stale: pack-doctor's (#347)
+
+    def test_a_stale_content_hash_or_manifest_hash_is_manifest_stale(self) -> None:
+        # A changed content_hash changes the manifest's own fields too, so manifest_hash goes stale with it.
+        for case, field, pointers in (
+                ("stale-content-hash", "content_hash: 0083bf",
+                 ["pack-manifest.yaml#/constituents/0/content_hash", "pack-manifest.yaml#/manifest_hash"]),
+                ("stale-manifest-hash", "manifest_hash: 5f657b", ["pack-manifest.yaml#/manifest_hash"])):
+            with self.subTest(case):
+                def stale(field: str = field) -> list[Path]:
+                    pack = self.scratch() / self.case / "example-pack"
+                    shutil.copytree(ROOT / "tests" / "fixtures" / "valid" / "example-pack", pack)
+                    manifest = pack / "pack-manifest.yaml"
+                    text = manifest.read_text(encoding="utf-8")
+                    self.assertEqual(text.count(field), 1, field)
+                    manifest.write_text(text.replace(field, field.split(": ")[0] + ": 1111ff"), encoding="utf-8")
+                    return [pack]
+                report = self.judge(case, stale)
+                violations = [(v["code"], v["pointer"]) for p in report["problems"] for v in p.get("violations") or []]
+                self.assertEqual(violations, [("manifest_stale", pointer) for pointer in pointers], gate.problem_lines(report))
+                self.assertEqual(report["summary"]["exit_code"], 1)
 
 
 if __name__ == "__main__":

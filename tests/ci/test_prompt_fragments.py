@@ -66,12 +66,20 @@ class PromptSlotValidation(unittest.TestCase):
             prompt = pack / "missions" / "dev" / "steps" / "specify.prompt.md"
             prompt.parent.mkdir(parents=True)
             prompt.write_text("<!-- spdd:x:start -->\nlegacy guidance\n<!-- spdd:x:end -->\n", encoding="utf-8")
+            with_manifest(pack)
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 code = validator.main([str(pack), "--contract", str(contract)])
             self.assertEqual(code, validator.EXIT_OK)
             self.assertIn(f"::warning file={pack}::base/missions/dev/steps/specify.prompt.md: prompt_slot_not_empty", out.getvalue())
             self.assertIn("0 violations", out.getvalue())
+
+
+def with_manifest(pack: Path) -> None:
+    """An unversioned descriptor and a manifest: the house rule of decision 01M8HRXNHS6BR5NMN4JDW7FC7X refuses a pack
+    without a manifest, and a manifest needs its descriptor. The contracts here model neither, so both only warn."""
+    (pack / "pack.yaml").write_text("pack_id: x\n", encoding="utf-8")
+    (pack / validator.MANIFEST_NAME).write_text("schema_version: '1.0'\nconstituents: []\n", encoding="utf-8")
 
 
 class PromptFragmentValidation(unittest.TestCase):
@@ -118,6 +126,7 @@ class PromptFragmentValidation(unittest.TestCase):
             prompt = pack / "missions" / "dev" / "steps" / "specify.prompt.md"
             prompt.parent.mkdir(parents=True)
             prompt.write_text("<!-- spdd:x:start -->\nlegacy guidance\n<!-- spdd:x:end -->\n", encoding="utf-8")
+            with_manifest(pack)
             open_validator = Draft202012Validator({"type": "object"})
             contract = validator.Contract(
                 files=[validator.Rule(validator.glob_to_regex("*/missions/*/steps/*.prompt.md"), "prompt", schema="mission-step-prompt", content_form="markdown")],
