@@ -400,7 +400,7 @@
     },
     "WP11": {
       "actor": "claude",
-      "agent": null,
+      "agent": "claude::implementer-ivan",
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 2,
@@ -416,7 +416,8 @@
         "- 2026-11-28T19:27:11Z – claude::implementer-ivan – Review cycle 1 folded in b744ab07 (house rule refusing a pack without pack-manifest.yaml per decision 01M8HRXNHS6BR5NMN4JDW7FC7X, with unit, repository and real-jar tests; real-jar tests for every coverage-table row) and d645a826 (docs: R1-R3, N1-N7; the WP10 fileless-node comment per decision 01M8HRXTV087JETYTTQ8121J4F). pytest tests/docs tests/vocabulary tests/ci 396 passed; real jar 60 passed; validate-packs.sh 0; gate 0; vocabulary 0 findings; freshness ok; pack pages no drift; 130 links, 0 broken.",
         "Review cycle 1 folded in b744ab07, d645a826.",
         "Changes requested: R4, N8, N9 (review-cycle-2)",
-        "- 2026-11-28T19:40:01Z – claude::implementer-ivan – Cycle-2 fold (bda010c7), from review-cycle-2:\n- R4: the descriptor test writes no manifest again, so it covers the README branch. Mutating the condition to (MANIFEST_NAME,) now fails it.\n- N8: the CHANGELOG says #343 stays open until the follow-up Mission brings the gate up to charter main (01M8HSQ6A1D8XX13E0WZ9ZST1J).\n- N9: docs/contracts/index.md names the missing-manifest house rule (01M8HRXNHS6BR5NMN4JDW7FC7X).\nGates: tests/docs, tests/vocabulary and tests/ci give 396 passed and 15 skipped; vocabulary 0 findings; docs freshness and gen_pack_reference --check are clean."
+        "- 2026-11-28T19:40:01Z – claude::implementer-ivan – Cycle-2 fold (bda010c7), from review-cycle-2:\n- R4: the descriptor test writes no manifest again, so it covers the README branch. Mutating the condition to (MANIFEST_NAME,) now fails it.\n- N8: the CHANGELOG says #343 stays open until the follow-up Mission brings the gate up to charter main (01M8HSQ6A1D8XX13E0WZ9ZST1J).\n- N9: docs/contracts/index.md names the missing-manifest house rule (01M8HRXNHS6BR5NMN4JDW7FC7X).\nGates: tests/docs, tests/vocabulary and tests/ci give 396 passed and 15 skipped; vocabulary 0 findings; docs freshness and gen_pack_reference --check are clean.",
+        "Cycle-2 fold: R4, N8, N9 (bda010c7)"
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
