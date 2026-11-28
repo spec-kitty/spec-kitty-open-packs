@@ -1,0 +1,209 @@
+{
+  "mission_slug": "pack-doctor-alignment-01M88RH1",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Verify FR-001 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "charter.lock.yaml pins charter main f6f21e4c with release_tag and both digests empty (lane-e 77c894bc) (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:48:23.818582+00:00",
+      "notes": "Pin is f6f21e4c, not today's main 4a88dc66, by decision 01M8HSQ6A1D8XX13E0WZ9ZST1J."
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Verify FR-002 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "git grep pack_check_sha256 hits only an ADR, past changelog entries and the negative test test_charter_pin.py:419-423 (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:48:29.363764+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Verify FR-003 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "scripts/ci/charter_pack_doctor_jar.sh downloads and verifies on a release, builds :pack-doctor:packDoctorJar on main; the local build succeeds (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:48:34.680363+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "Verify FR-004 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "charter_pack_doctor.py:266 emits validate --pack ... --round-trip --full; the report's inputs.options show full and round_trip true (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:48:40.056281+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "charter_pack_doctor.py:60 REPORT_KEYS holds the 7 schema keys; :165-167 and :193-195 fail closed; RealPackDoctor 15 tests OK (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:48:45.861532+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Verify FR-006 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "git grep CRASH_ISSUE/CRASH_SIGN/FAILED is empty; failed survives only as a negative case (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:48:51.452510+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Verify FR-007 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "0 YAML files carry anti_patterns; 265 anti-pattern files, each with its required fields (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:48:56.954315+00:00",
+      "notes": "288 ledger rows give 265 files by strict merging (decision 01M89KE92T26PCRDW0X8DZ09FC)."
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "Verify FR-008 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Every non-00 ledger row has a rejects edge from its owner, pack-qualified across packs; 0 missing; 299 edges (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:02.544382+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-009",
+      "description": "Verify FR-009 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "265 anti_pattern nodes and 265 files: 0 nodes without a file, 0 files without a node; 0 drg_schema_error (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:07.927569+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-010",
+      "description": "Verify FR-010 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "288 ledger rows; apply_curation.py --check exits 0; 41 pytest tests pass (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:13.836080+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-011",
+      "description": "Verify FR-011 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "257cfd42 restamps the manifests and 2796e4d2 is the canonical rewrite, in separate commits (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:19.474408+00:00",
+      "notes": "Comments and the pack.yaml headers are lost, as decision 01M8A5ZNJTETCBFCC4H5G0VHQ6 accepts."
+    },
+    {
+      "criterion_id": "FR-012",
+      "description": "Verify FR-012 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "charter_pin.py:256-303 rederive runs java -jar <jar> remediate; test_charter_pin.py:320-378 cover it (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:24.871547+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-013",
+      "description": "Verify FR-013 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "The live report has 0 problems; the Python preset rules are gone; the RealPackDoctor preset_item tests pass (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:30.697042+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-014",
+      "description": "Verify FR-014 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "The retired rules are gone, and test_validate_pack_schemas.py:171,187 assert their absence (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:36.467888+00:00",
+      "notes": "The three profile_reference parts are kept by decision 01M8BMA2EFXXS3DGD8CHGGBR2J (#356, charter#673)."
+    },
+    {
+      "criterion_id": "FR-015",
+      "description": "Verify FR-015 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "The house rules carry rulings in comments (validate_pack_schemas.py:1263-1464) and have tests (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:41.960191+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-016",
+      "description": "Verify FR-016 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "The fixtures expect pack-doctor case_variant and pack_version_invalid; the real jar refuses each with that code (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:47.408648+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-017",
+      "description": "Verify FR-017 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "validate-packs.sh exits 0; anti-pattern files are checked against the pinned schema; test_validate_pack_schemas.py:1075ff (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:53.632373+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-018",
+      "description": "Verify FR-018 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "At f6f21e4c with the real jars, charter_service_check.py exits 0 (registration, composition, non-vacuity) (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:59.910101+00:00",
+      "notes": "Checked locally; CI confirms on the PR. Closing #343 needs the charter-main track, the next Mission (decision 01M8HSQ6A1D8XX13E0WZ9ZST1J)."
+    },
+    {
+      "criterion_id": "FR-019",
+      "description": "Verify FR-019 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "git grep -i pack[-_]check over .github and scripts gives only \"whole-pack check\"; the guides name pack-doctor (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:50:05.634430+00:00",
+      "notes": "The legacy anchor in validate-a-pack.md:306 is deliberate: it keeps the ADR 2026-11-19-3 link working."
+    },
+    {
+      "criterion_id": "FR-020",
+      "description": "Verify FR-020 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "CHANGELOG.md:24-45 has an Unreleased Breaking entry covering pack-doctor, the main pin, anti-pattern files and remediate (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:50:11.423854+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    }
+  ],
+  "negative_invariants": []
+}
