@@ -46,9 +46,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `manifest_stale`).
   - **The Python rules the charter judges are retired; the house rules are kept** (#346, #348).
     `validate_pack_schemas.py` no longer judges the preset items, a step enhancement's target, or a
-    manifest's hashes and file membership, and derives no manifest; it still names a graph node no file
-    declares that a manifest leaves out. `--cross-pack` keeps only what the charter does not judge by
-    ruling, each rule beside its ruling (`docs/guides/validate-a-pack.md`, "The house rules").
+    manifest's hashes and file membership, and derives no manifest. It keeps two house rules on the
+    manifest: it refuses a pack or valid fixture without a `pack-manifest.yaml`, naming
+    `pack-doctor remediate <pack>`, since pack-doctor treats the manifest as optional (decision
+    `01M8HRXNHS6BR5NMN4JDW7FC7X`), and it names a graph node no file declares that a manifest leaves out.
+    `--cross-pack` keeps only what the charter does not judge by ruling, each rule beside its ruling
+    (`docs/guides/validate-a-pack.md`, "The house rules"). **Upgrade:** a pack without a manifest is
+    refused; run `pack-doctor remediate <pack>` to write one.
   - **Deferred.** The release pin waits on the first `service-v*` release that carries pack-doctor; the
     release track does not replace a `main` pin, so that move is made by hand (#345, #350). Three
     agent-profile reference rules stay in Python until a pinned pack-doctor judges them (#348 stays open

@@ -74,9 +74,10 @@ builds on the charter commit this repository pins; moving that pin first keeps l
 
 **Waits on:** the first charter `service-v*` release that carries pack-doctor. The charter cuts no
 release before the work that brings pack-doctor lands (charter ruling R-w), so the packs are pinned to
-charter `main` on demand until then (operator ruling, 2026-11-25). The move to that release, and what
-in the alignment needs a release pin, waits on it. The tracker records which issues remain open until
-then.
+charter `main` on demand until then (operator ruling, 2026-11-25). Pinning that release, the first exit
+criterion, waits on it, and so does the gate's release path for pack-doctor: downloading
+`pack-doctor-<version>.jar` and checking it against `pack_doctor_sha256` (#345). The tracker records which
+issues remain open until then.
 
 ## Pack content quality
 

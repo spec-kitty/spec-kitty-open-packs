@@ -61,10 +61,11 @@ Four pack-root files are easy to confuse, so keep their roles apart:
 
 > **Do not hand-write `pack-manifest.yaml`.** The charter derives its lists from the pack: every
 > artifact file and every preset, in path order. It refuses a manifest with any other lists
-> (`manifest_membership`) and one whose hashes do not match the files (`manifest_stale`). In this
-> repository, the pinned charter's `pack-doctor remediate` writes it, and the gate's pack-doctor run fails a
-> pack whose manifest is missing or differs. `remediate` also rewrites every file the charter models in
-> canonical form, so comments in those files do not survive (see
+> (`manifest_membership`) and one whose hashes do not match the files (`manifest_stale`), but it accepts a
+> pack with none. In this repository, the pinned charter's `pack-doctor remediate` writes it. The schema pass
+> refuses a pack whose manifest is missing (a house rule), and the gate's pack-doctor run refuses one whose
+> manifest differs. `remediate` also rewrites every file the charter models in canonical form, so comments in
+> those files do not survive (see
 > [Validate a pack](validate-a-pack.md#pack-manifests)).
 
 ## 2. Write artifacts — one rule per file

@@ -86,7 +86,7 @@ checks run on every pack, built-in-level ones included, which no registration se
 | --- | --- |
 | A required field is missing, or a field has the wrong type or pattern (for example a lowercase directive `id`) | Violation |
 | A field the schema does not define (the schemas are closed), such as an `anti_patterns` list in a styleguide or a procedure | Violation |
-| A DRG fragment with a provenance header, or an edge endpoint that is a bare id rather than `<kind>:<id>` | Violation |
+| A DRG fragment with a provenance header, or an edge end that is a bare id rather than `<kind>:<id>` | Violation |
 | A preset in the old shape (`name`, bare id strings, `mission_type_activations`) | Violation |
 | A file in a retired layout (for example `mission.yaml` beside a mission type), or a root case variant of a ruled file (`Readme.md`) | Violation |
 | A file no rule models (`notes.txt`, `x.tactic.yml`, `drg/tactic.graph.yaml`) | Warning (`file_not_held`), not held |
@@ -104,8 +104,9 @@ check, `Validate packs gate`, needs both.
 [`scripts/ci/validate-packs.sh`](../../scripts/ci/validate-packs.sh), which:
 
 1. validates every pack under `packs/` (`packs/built-in` included) and `tests/fixtures/valid/`
-   against the charter schemas, and checks that every asset sidecar names, by a `path` relative to
-   `assets/`, a payload the pack holds;
+   against the charter schemas, checks that every asset sidecar names, by a `path` relative to
+   `assets/`, a payload the pack holds, and runs the two manifest house rules (see
+   [Pack manifests](#pack-manifests));
 2. checks that every pack under `tests/fixtures/invalid/` **fails** schema validation, so a
    validator that passes everything turns the job red (a fixture marked `precheck: accepted` in its
    `expected-code` file is well formed file by file, so it must pass here and is refused by the
@@ -139,7 +140,8 @@ pin's `snapshot_sha256` includes the manifest. Never copy one into the other's p
 ### Pack manifests
 
 Every pack, and every valid fixture, carries the `pack-manifest.yaml` the charter derives (#255; charter
-ADR-0042 as amended 2026-11-12). Its lists come from the pack itself, never from an author:
+ADR-0042 as amended 2026-11-12). The schema pass refuses a pack or valid fixture without one (a house rule,
+below). Its lists come from the pack itself, never from an author:
 - one constituent for each artifact file the pack holds, with its kind, id and path (an anti-pattern file
   included);
 - one entry for each `presets/<id>.yaml`.
@@ -169,17 +171,23 @@ restores the tree.
 
 `remediate` does more than stamp the manifest: it rewrites every file the charter models in the round trip's
 canonical form. The meaning stays the same, but comments, quoting, key order and line folding may change
-(charter ADR-0036). A comment in a modelled file, a `pack.yaml` included, does not survive a restamp (operator
-ruling `01M8A5ZNJTETCBFCC4H5G0VHQ6`). Files the charter does not hold are left as they are. What `remediate`
-repairs and refuses is in the charter's guide,
-[Check packs](https://github.com/spec-kitty/spec-kitty-charter/blob/main/docs/guides/check-packs.md#repair-a-pack).
+(charter ADR-0036), and a key whose value is null or empty is dropped. Neither a comment in a modelled file, a
+`pack.yaml` included, nor such a key survives a restamp (operator ruling `01M8A5ZNJTETCBFCC4H5G0VHQ6`). Files the
+charter does not hold are left as they are. What `remediate` repairs and refuses is in the charter's guide,
+[Check packs](https://github.com/spec-kitty/spec-kitty-charter/blob/f6f21e4c086cb37d42c7b93b903725e11bcaad8b/docs/guides/check-packs.md#repair-a-pack).
 
-The schema pass keeps one manifest check of its own, a house rule (#182; decision `01M8BMA8KVQH0CXKAT05RW7Z9X`):
-a graph node that no file of the pack declares must still be listed as a constituent. `manifest_membership`
-derives its lists from the files, so it does not see such a node. Actions, templates and mission types are
-exempt (`MANIFEST_EXEMPT_NODE_KINDS` in
-[`validate_pack_schemas.py`](../../scripts/ci/validate_pack_schemas.py)); a node kind the script does not know
-fails closed.
+The schema pass keeps two manifest checks of its own, both house rules in
+[`validate_pack_schemas.py`](../../scripts/ci/validate_pack_schemas.py):
+- **A missing manifest** (decision `01M8HRXNHS6BR5NMN4JDW7FC7X`). A pack or valid fixture without a
+  `pack-manifest.yaml` is refused, and the message names the fix, `pack-doctor remediate <pack>`, which writes
+  one. pack-doctor treats the manifest as optional and accepts a pack with none. An invalid fixture is exempt:
+  its `expected-code` names its own refusal.
+- **A graph node that no file of the pack declares** (#182; decision `01M8BMA8KVQH0CXKAT05RW7Z9X`). Such a node is
+  reported unless the manifest lists it, because `manifest_membership` derives its lists from the files and does
+  not see it. The fix is to declare the node in a file the pack holds, or to drop the node. Listing it in the
+  manifest is no fix: a constituent needs a `path`, `manifest_membership` refuses an entry the pack does not
+  hold, and `remediate` drops it (decision `01M8HRXTV087JETYTTQ8121J4F`). Actions, templates and mission types are
+  exempt (`MANIFEST_EXEMPT_NODE_KINDS`); a node kind the script does not know fails closed.
 
 ## The charter service job
 
@@ -198,7 +206,11 @@ valid through the service, at a pinned charter version). The job:
    substep delegations, references and step enhancements' targets over its `depends_on` closure
    (`REFERENCES`), and the round trip through the charter's model, compared by meaning (`ROUND_TRIP`). What
    each check judges, the report and the exit codes are in the charter's guide,
-   [Check packs](https://github.com/spec-kitty/spec-kitty-charter/blob/main/docs/guides/check-packs.md).
+   [Check packs](https://github.com/spec-kitty/spec-kitty-charter/blob/f6f21e4c086cb37d42c7b93b903725e11bcaad8b/docs/guides/check-packs.md),
+   with one exception. Check packs says `REFERENCES` judges the references an artifact such as an agent profile
+   writes, but the jar of the pin does not read an agent profile's references ([spec-kitty-charter#673](https://github.com/spec-kitty/spec-kitty-charter/issues/673)). So this repository
+   keeps those rules; see
+   [What pack-doctor covers and what stays here](#what-pack-doctor-covers-and-what-stays-here).
    - **The jar.** [`charter_pack_doctor_jar.sh`](../../scripts/ci/charter_pack_doctor_jar.sh) gets the jar of
      the pin. On a release pin, it checks that the tag points at the lock's `commit`, downloads
      `pack-doctor-<version>.jar` from the pinned release, and refuses any digest but `pack_doctor_sha256`. On a
@@ -222,6 +234,10 @@ valid through the service, at a pinned charter version). The job:
        `checks`, `packs`, `skipped`, `problems` and `summary`, a `tool.name` other than `pack-doctor`, options
        that do not record `--full` and `--round-trip`, or a `summary.exit_code` that is not the run's own;
      - a pack left out of the verdict, or reported twice.
+   - **The invalid fixtures.** The same script then checks each pack under `tests/fixtures/invalid/` alone, from
+     a copy without its `expected-code` (pack-doctor models no such file). It must exit 1 with the code the
+     fixture's `pack-doctor:` line names, in a problem or one of its violations. A fixture accepted, or refused
+     with another code, fails the job.
    - **The pin's own answers.** The same step then runs `tests.ci.test_charter_pack_doctor.RealPackDoctor`
      against the jar: the invalid fixtures, this checkout's packs, and scratch packs that pin what the jar
      judges and what it leaves to this repository (see
@@ -249,10 +265,8 @@ valid through the service, at a pinned charter version). The job:
    mirror also leaves out (excluded, ignored or unmodelled) stays a notice, as R34 (#331) asks; a file the
    mirror classifies as held content fails the job, because the mirror has drifted from the pin;
 5. **proves it is not vacuous**: every pack under `tests/fixtures/invalid/` must be refused with the code
-   its `expected-code` file names, once when composed and once when registered, and by pack-doctor. pack-doctor
-   checks each fixture alone, from a copy without its `expected-code` (it models no such file), and must exit 1
-   with the code in a problem or one of its violations. A fixture accepted, or refused with another code, fails
-   the job.
+   its `expected-code` file names, once when composed and once when registered. A fixture accepted, or refused
+   with another code, fails the job. pack-doctor's check of the fixtures runs in step 2.
 
 The `expected-code` file of a fixture holds `key: value` lines:
 
@@ -291,10 +305,12 @@ check failed and `2` when it could not run. `charter_pack_doctor.py` exits the s
 
 <a id="what-pack-check-covers-and-what-stays-here"></a>
 
-Each schema-pass rule that #348 maps to pack-doctor, and each one kept beside them, was tried against the jar
-of the pin with a scratch pack holding the fault, run as the gate runs it (`RealPackDoctor`, above). What pack-doctor refuses is retired from
-the schema pass: the charter's answer is the rule (#348). What it accepts stays here, until a pinned
-pack-doctor refuses it.
+Each row below was tried against the jar of the pin with a scratch pack holding the fault, run as the gate runs
+it: every row has a test in `RealPackDoctor` (above), which also checks, for a refused row, that the fault alone
+causes the refusal. What pack-doctor refuses is retired from the schema pass: the charter's answer is the rule
+(#348). What it accepts stays here, until the pack-doctor of a later pin refuses it. For what pack-doctor judges
+beyond these rows, see the charter's
+[Check packs](https://github.com/spec-kitty/spec-kitty-charter/blob/f6f21e4c086cb37d42c7b93b903725e11bcaad8b/docs/guides/check-packs.md#check-what-registration-checks).
 
 | Fault | pack-doctor at the pin | Judged by |
 | --- | --- | --- |
@@ -307,6 +323,7 @@ pack-doctor refuses it.
 | A stale `content_hash` or `manifest_hash` in `pack-manifest.yaml` | refused: `manifest_stale` | pack-doctor |
 | An agent-profile reference that is bare and held only by another pack, qualified with a pack outside the `depends_on` closure, or qualified with a pack that does not hold it | accepted: `REFERENCES` does not read an agent profile's references at the pin | `--cross-pack`, until pack-doctor judges them (#356) |
 | A graph node that no file of the pack declares, left out of the manifest | accepted: `manifest_membership` derives its lists from the files | the schema pass (`unlisted_nodes`) |
+| A pack without a `pack-manifest.yaml` | accepted: the manifest is optional to the charter | the schema pass (decision `01M8HRXNHS6BR5NMN4JDW7FC7X`) |
 | A prompt-fragment slot the target step's prompt does not declare | accepted | `--cross-pack` |
 
 **Stray files (R34, #331).** A stray file, ignored (`notes.md`) or unmodelled (`notes.txt`, a log), is a
@@ -321,7 +338,7 @@ beside its ruling:
 
 - an id re-declared by a pack of another level. The charter takes it as a layer override (charter ADR-0053
   decision 6); this repository does not allow it;
-- a bare DRG edge end that resolves to no node of any pack (DIV-007);
+- a bare graph edge end that resolves to no node of any pack (DIV-007);
 - a prompt fragment whose slot the target step's prompt does not declare. The charter refuses one only for a
   stored activation that has it in force (C38). A step with no `prompt_path` has no prompt, so it declares no
   slot;
@@ -330,17 +347,18 @@ beside its ruling:
   [#636](https://github.com/spec-kitty/spec-kitty-charter/issues/636) lands it. The service refuses one only
   within the closure it registers (`specialization_cycle`, charter ADR-0078 decision 2); this check covers
   every pack at once;
-- two agent-profile references that are not charter rules (charter `research/rule-coverage.md` row 6): a
-  bare reference that no pack holds, and a reference qualified with the profile's own pack. The fields are
-  `directive-`, `tactic-`, `styleguide-` and `toolguide-references` and `operating-procedures`;
+- two agent-profile references that are not charter rules (charter
+  [`kitty-specs/pack-doctor-coverage-01M7YMQK/research/rule-coverage.md`](https://github.com/spec-kitty/spec-kitty-charter/blob/f6f21e4c086cb37d42c7b93b903725e11bcaad8b/kitty-specs/pack-doctor-coverage-01M7YMQK/research/rule-coverage.md)
+  row 6): a bare reference that no pack holds, and a reference qualified with the profile's own pack. The fields
+  are `directive-`, `tactic-`, `styleguide-` and `toolguide-references` and `collaboration.operating-procedures`;
 - until pack-doctor judges them, three more agent-profile references: a bare one only another pack holds,
   one qualified with a pack outside the `depends_on` closure, and one the named pack does not hold. #348 maps
   them to `REFERENCES`, but the jar of the pin does not read an agent profile's references (decision
-  `01M8BMA2EFXXS3DGD8CHGGBR2J`). `RealPackDoctor` fails once a pinned pack-doctor judges them; retire them then
-  (#356).
+  `01M8BMA2EFXXS3DGD8CHGGBR2J`; [spec-kitty-charter#673](https://github.com/spec-kitty/spec-kitty-charter/issues/673)). `RealPackDoctor` fails once the pack-doctor of a later
+  pin judges them; retire them then (#356).
 
-The schema pass also keeps one per-pack house rule, the graph node no file declares (see
-[Pack manifests](#pack-manifests)).
+The schema pass also keeps two per-pack house rules, a missing manifest and the graph node no file declares
+(see [Pack manifests](#pack-manifests)).
 
 ### What the service owns
 

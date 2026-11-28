@@ -134,6 +134,7 @@ directory is named when it is rendered (for example core's `kitty-<id>/SKILL.md`
 ## Anti-pattern
 
 ```yaml
+# packs/foundation/anti_patterns/assert-on-internal-field-values.anti-pattern.yaml, in full
 schema_version: '1.0'
 id: assert-on-internal-field-values
 title: Assert on internal field values
@@ -142,6 +143,7 @@ severity: severe
 bad_example: |-
   cart.add(book);
   assertThat(ReflectionTestUtils.getField(cart, "lines")).isEqualTo(List.of(book));
+  // fails when `lines` becomes a Map<Sku, Line>, although cart.total() and checkout are unchanged
 ```
 
 A recognisable practice that guidance rejects, one file per anti-pattern, at
