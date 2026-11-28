@@ -8,11 +8,11 @@
       "criterion_id": "FR-001",
       "description": "Verify FR-001 is satisfied",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "charter.lock.yaml pins charter main f6f21e4c with release_tag and both digests empty (lane-e 77c894bc) (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:48:23.818582+00:00",
+      "notes": "Pin is f6f21e4c, not today's main 4a88dc66, by decision 01M8HSQ6A1D8XX13E0WZ9ZST1J."
     },
     {
       "criterion_id": "FR-002",
