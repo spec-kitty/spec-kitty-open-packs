@@ -178,11 +178,11 @@
       "criterion_id": "FR-018",
       "description": "Verify FR-018 is satisfied",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "At f6f21e4c with the real jars, charter_service_check.py exits 0 (registration, composition, non-vacuity) (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:59.910101+00:00",
+      "notes": "Checked locally; CI confirms on the PR. Closing #343 needs the charter-main track, the next Mission (decision 01M8HSQ6A1D8XX13E0WZ9ZST1J)."
     },
     {
       "criterion_id": "FR-019",
