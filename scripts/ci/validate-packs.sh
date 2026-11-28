@@ -18,7 +18,8 @@
 #      built-in-level packs too, which no registration sees.
 #      Two per-pack house rules on the manifest: a pack with no pack-manifest.yaml is refused, naming
 #      `pack-doctor remediate <pack>` (pack-doctor treats the manifest as optional; decision 01M8HRXNHS6BR5NMN4JDW7FC7X),
-#      and a graph node no file of the pack declares must be listed in it (#182; decision 01M8BMA8).
+#      and a graph node no file of the pack declares is reported unless the manifest lists it; the fix is
+#      to declare it in a file or drop the node (#182; decisions 01M8BMA8, 01M8HRXT).
 #   2. Non-vacuity: every pack under tests/fixtures/invalid/ must FAIL validation, so a
 #      validator that silently passes everything turns this job red. A fixture whose expected-code
 #      says `precheck: accepted` is well formed file by file and refused only by the service

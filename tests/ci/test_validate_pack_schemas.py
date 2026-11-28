@@ -622,6 +622,17 @@ class ValidatorExitCodes(unittest.TestCase):
             self.assertIn("pack/pack.yaml: missing: a pack with a README.md or a pack-manifest.yaml needs its descriptor", output)
             self.assertIn("pack/presets/p.yaml: preset id 'q' is not its file stem 'p'", output)
 
+    def test_a_manifest_alone_needs_a_descriptor(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_contract(root)
+            pack = self.write_pack(root, {"pack.yaml": None})
+            self.assertTrue((pack / validator.MANIFEST_NAME).is_file())
+            self.assertFalse((pack / "README.md").exists())
+            code, output = self.run_validator(root, str(pack))
+            self.assertEqual(code, validator.EXIT_INVALID)
+            self.assertIn("pack/pack.yaml: missing: a pack with a README.md or a pack-manifest.yaml needs its descriptor", output)
+
     def test_markdown_blankness_and_line_separators_follow_the_java_codec(self) -> None:
         # Java isBlank/strip do not count NBSP as whitespace and `.` stops at U+2028, so the charter
         # reads these as a heading titled NBSP, a heading without a closing sequence, and a kept line.
