@@ -18,10 +18,10 @@
       "criterion_id": "FR-002",
       "description": "Verify FR-002 is satisfied",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "git grep pack_check_sha256 hits only an ADR, past changelog entries and the negative test test_charter_pin.py:419-423 (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:48:29.363764+00:00",
       "notes": "TODO: replace with a real acceptance criterion"
     },
     {
