@@ -1,16 +1,18 @@
 {
+  "accept_commit": "2f18ca2a2a4ab430b6434ca228ada61312dd0574",
   "acceptance_history": [
     {
+      "accept_commit": "2f18ca2a2a4ab430b6434ca228ada61312dd0574",
       "acceptance_mode": "pr",
       "accepted_at": "2026-11-28T20:50:23.495571+00:00",
       "accepted_by": "system",
-      "accepted_from_commit": "66735ce8ebb645760b67784a41f9ed27ed4dfadf"
+      "accepted_from_commit": "7e0bf3bc35d8fd113fe72b9dae6f78700d24fc85"
     }
   ],
   "acceptance_mode": "pr",
   "accepted_at": "2026-11-28T20:50:23.495571+00:00",
   "accepted_by": "system",
-  "accepted_from_commit": "66735ce8ebb645760b67784a41f9ed27ed4dfadf",
+  "accepted_from_commit": "7e0bf3bc35d8fd113fe72b9dae6f78700d24fc85",
   "change_mode": "bulk_edit",
   "contracts": "none",
   "contracts_rationale": "The mission defines no interface of its own: it consumes the charter-owned contracts (PackDoctorReport, anti-pattern.schema.json, the pack-doctor command line), recorded in research.md R2/R4 and data-model.md.",
