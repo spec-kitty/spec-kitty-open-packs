@@ -778,6 +778,30 @@
       "status": "resolved",
       "step_id": null,
       "summary_json": null
+    },
+    {
+      "created_at": "2026-11-28T19:22:09.601911Z",
+      "decision_id": "01M8HSQ6A1D8XX13E0WZ9ZST1J",
+      "final_answer": "Land at f6f21e4c: finish WP11, consolidate, rebase and open the PR at the current pin. #356 plus the gate's RELATIONS check and the fixture updates are the next Mission; #343 stays open (red nightly main track) until that lands (operator answer in the implementer session, 2026-11-28)",
+      "input_key": "pin_after_main_moved",
+      "mission_id": "01M88RH1WRS5YA0FC3G7M3JJ49",
+      "mission_slug": "pack-doctor-alignment-01M88RH1",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Land at f6f21e4c",
+        "Bump inside Mission",
+        "Ask dispatcher first"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "Charter main moved to 4a88dc66: 112 violations against the Mission tree (101 agent-profile directive codes, #356, plus 11 knock-ons), a new RELATIONS check the gate refuses, and the unknown-dependency fixture no longer gives its expected code. Bump the pin in this Mission or land at f6f21e4c?",
+      "rationale": null,
+      "resolved_at": "2026-11-28T19:22:12.153314Z",
+      "resolved_by": "operator (in the implementer session)",
+      "slot_key": "plan.pin.charter_main_moved",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
     }
   ],
   "mission_id": "01M88RH1WRS5YA0FC3G7M3JJ49",
