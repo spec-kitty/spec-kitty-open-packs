@@ -1,7 +1,7 @@
 {
-  "event_count": 104,
-  "last_event_id": "01M8HTR9A94AA2RNJJJSV1A0NF",
-  "materialized_at": "2026-11-28T19:40:14.025640+00:00",
+  "event_count": 105,
+  "last_event_id": "01M8HV1TE6GP1PCEJM201Y44FX",
+  "materialized_at": "2026-11-28T19:45:26.470528+00:00",
   "mission_number": "",
   "mission_slug": "pack-doctor-alignment-01M88RH1",
   "mission_type": "software-dev",
@@ -12,9 +12,9 @@
     "canceled": 0,
     "claimed": 0,
     "done": 0,
-    "for_review": 1,
+    "for_review": 0,
     "in_progress": 0,
-    "in_review": 0,
+    "in_review": 1,
     "planned": 0
   },
   "work_packages": {
@@ -405,9 +405,9 @@
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 2,
       "implementer_of_record": "claude::implementer-ivan",
-      "lane": "for_review",
-      "last_event_id": "01M8HTR9A94AA2RNJJJSV1A0NF",
-      "last_transition_at": "2026-11-28T19:40:14.025640+00:00",
+      "lane": "in_review",
+      "last_event_id": "01M8HV1TE6GP1PCEJM201Y44FX",
+      "last_transition_at": "2026-11-28T19:45:26.470528+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
         "- 2026-11-28T06:41:14Z – claude::implementer-ivan – shell_pid=359 – WP11 on lane-e, five signed commits (by an in-session implementer subagent for claude::implementer-ivan; verified by the implementer):\n- b741d200 T057, validate-a-pack.md:\n  - the pack-doctor gate, its four checks, the jar, the lock key and the report artifact;\n  - the \"Pack manifests\" section (remediate, unlisted_nodes);\n  - the \"What pack-doctor covers and what stays here\" table;\n  - the house rules with their rulings (the split #348 asks for);\n  - the main pin and its move by hand.\n- 56e280f1 T058, docs/artefacts/index.md: anti-patterns are a file kind, with a section checked against the pinned anti-pattern schema.\n- 7aaa98fc: out-of-map edits per decision 01M8BMAEVPGZ2C3JTH6TKBTRY6. packs/README.md, docs/guides/author-a-charter-pack.md and docs/contracts/index.md now name pack-doctor remediate in place of the retired commands.\n- 190e171b T059, roadmap: the pin waits on the first release that carries pack-doctor. Docs-Freshness-Unchanged trailer, per the roadmap's own horizon rule.\n- 15820475 T060, CHANGELOG: one new Unreleased/Breaking entry, no older entry touched. It names the deferrals: the release pin (#345, #350), the three profile rules (#348 open; #356) and #343.\n- T061 gates:\n  - pytest tests/docs tests/vocabulary tests/ci: 395 passed, 13 skipped;\n  - gen_pack_reference --check: no drift;\n  - vocabulary guard: 0 findings;\n  - docs freshness (base 62889cbe): ok;\n  - the site link check (npm validate) needs the private @spec-kitty registry and was not run. Every relative link and anchor in the touched files was checked by script: 0 broken.\n- Remaining pack-check grep hits:\n  - regex false positives;\n  - one kept invisible anchor in validate-a-pack.md that ADR 2026-11-19-3 links to (ADRs are do-not-change);\n  - changelog history.\n- Not in WP11's scope, left as is:\n  - docs/artefacts/index.md:15 and author-a-charter-pack.md:17 still cite core's validator;\n  - there is no charter_pin.py rederive subcommand (rederive runs inside apply), so the docs describe apply.",
@@ -417,7 +417,8 @@
         "Review cycle 1 folded in b744ab07, d645a826.",
         "Changes requested: R4, N8, N9 (review-cycle-2)",
         "- 2026-11-28T19:40:01Z – claude::implementer-ivan – Cycle-2 fold (bda010c7), from review-cycle-2:\n- R4: the descriptor test writes no manifest again, so it covers the README branch. Mutating the condition to (MANIFEST_NAME,) now fails it.\n- N8: the CHANGELOG says #343 stays open until the follow-up Mission brings the gate up to charter main (01M8HSQ6A1D8XX13E0WZ9ZST1J).\n- N9: docs/contracts/index.md names the missing-manifest house rule (01M8HRXNHS6BR5NMN4JDW7FC7X).\nGates: tests/docs, tests/vocabulary and tests/ci give 396 passed and 15 skipped; vocabulary 0 findings; docs freshness and gen_pack_reference --check are clean.",
-        "Cycle-2 fold: R4, N8, N9 (bda010c7)"
+        "Cycle-2 fold: R4, N8, N9 (bda010c7)",
+        "- 2026-11-28T19:45:12Z – claude::reviewer-renata – Review cycle 3 (claude::reviewer-renata, an in-session reviewer subagent): APPROVED at 57c188b3, with no Required findings. The operator approved recording this verdict in the implementer session (decision 01M8B4C025XD9WQKSBWBFP6GSH).\n- R4 is fixed: the descriptor test covers the README branch again, and mutating the condition to (MANIFEST_NAME,) fails it.\n- N8 is fixed: the CHANGELOG says #343 stays open until the follow-up Mission.\n- N9 is fixed: the contracts page names the missing-manifest house rule.\n- The fold introduced no regression: d645a826..HEAD touches only those three files.\n- A fresh skim found the docs matching the code, and no stale pack-check wording on live surfaces.\n- Three nits are folded in 77c894bc:\n  - the validate-packs.sh comment on graph nodes with no file says to declare the node in a file or drop it (decision 01M8HRXTV087JETYTTQ8121J4F);\n  - the contracts paragraph is rewrapped;\n  - a new test covers the manifest branch of the descriptor rule, and a mutation fails it.\n- Gates: 397 passed, 15 skipped; vocabulary has 0 findings; docs freshness and gen_pack_reference --check are clean."
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
@@ -427,7 +428,7 @@
         "reviewer": "claude::reviewer-renata",
         "verdict": "changes_requested"
       },
-      "role": "implementer",
+      "role": "reviewer",
       "shell_pid": null,
       "shell_pid_created_at": null,
       "subtasks": {
