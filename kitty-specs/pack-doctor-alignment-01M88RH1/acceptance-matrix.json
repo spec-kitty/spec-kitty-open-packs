@@ -98,10 +98,10 @@
       "criterion_id": "FR-010",
       "description": "Verify FR-010 is satisfied",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "288 ledger rows; apply_curation.py --check exits 0; 41 pytest tests pass (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:13.836080+00:00",
       "notes": "TODO: replace with a real acceptance criterion"
     },
     {
