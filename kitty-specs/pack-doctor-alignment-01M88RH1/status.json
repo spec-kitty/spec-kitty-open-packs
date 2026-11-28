@@ -337,7 +337,8 @@
         "Approved at 007e4c97; nits folded in d20c7e42.",
         "Re-review: the approval stamp is no longer on the lane (signed rebuild of the CLI's coord merge); operator ruling 2026-11-28",
         "Resubmitted unchanged for re-review of the stamp",
-        "- 2026-11-28T22:31:55Z – claude::reviewer-renata – shell_pid=4081 – Re-review (claude::reviewer-renata, an in-session reviewer subagent; recording approved by the operator, decision 01M8B4C025XD9WQKSBWBFP6GSH), after the operator ruled a re-review because the approval stamp eb9b9927 fell off lane-c. Verdict: APPROVED at lane-c 0c1a7343.\n- The code is unchanged since the approval: `git diff d20c7e42 0c1a7343 -- . ':!kitty-specs'` is empty.\n- The kitty-specs changes are bookkeeping only (acceptance matrix, decisions, meta, status, review cycles). curation/ is unchanged.\n- pytest tests/ci: 330 passed, 4 skipped."
+        "- 2026-11-28T22:31:55Z – claude::reviewer-renata – shell_pid=4081 – Re-review (claude::reviewer-renata, an in-session reviewer subagent; recording approved by the operator, decision 01M8B4C025XD9WQKSBWBFP6GSH), after the operator ruled a re-review because the approval stamp eb9b9927 fell off lane-c. Verdict: APPROVED at lane-c 0c1a7343.\n- The code is unchanged since the approval: `git diff d20c7e42 0c1a7343 -- . ':!kitty-specs'` is empty.\n- The kitty-specs changes are bookkeeping only (acceptance matrix, decisions, meta, status, review cycles). curation/ is unchanged.\n- pytest tests/ci: 330 passed, 4 skipped.",
+        "Re-approved: code unchanged since the original approval; stamp restored on the lane"
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
