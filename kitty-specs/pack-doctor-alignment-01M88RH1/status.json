@@ -400,7 +400,7 @@
     },
     "WP11": {
       "actor": "claude",
-      "agent": "claude::implementer-ivan",
+      "agent": "claude::reviewer-renata",
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 2,
@@ -418,7 +418,8 @@
         "Changes requested: R4, N8, N9 (review-cycle-2)",
         "- 2026-11-28T19:40:01Z – claude::implementer-ivan – Cycle-2 fold (bda010c7), from review-cycle-2:\n- R4: the descriptor test writes no manifest again, so it covers the README branch. Mutating the condition to (MANIFEST_NAME,) now fails it.\n- N8: the CHANGELOG says #343 stays open until the follow-up Mission brings the gate up to charter main (01M8HSQ6A1D8XX13E0WZ9ZST1J).\n- N9: docs/contracts/index.md names the missing-manifest house rule (01M8HRXNHS6BR5NMN4JDW7FC7X).\nGates: tests/docs, tests/vocabulary and tests/ci give 396 passed and 15 skipped; vocabulary 0 findings; docs freshness and gen_pack_reference --check are clean.",
         "Cycle-2 fold: R4, N8, N9 (bda010c7)",
-        "- 2026-11-28T19:45:12Z – claude::reviewer-renata – Review cycle 3 (claude::reviewer-renata, an in-session reviewer subagent): APPROVED at 57c188b3, with no Required findings. The operator approved recording this verdict in the implementer session (decision 01M8B4C025XD9WQKSBWBFP6GSH).\n- R4 is fixed: the descriptor test covers the README branch again, and mutating the condition to (MANIFEST_NAME,) fails it.\n- N8 is fixed: the CHANGELOG says #343 stays open until the follow-up Mission.\n- N9 is fixed: the contracts page names the missing-manifest house rule.\n- The fold introduced no regression: d645a826..HEAD touches only those three files.\n- A fresh skim found the docs matching the code, and no stale pack-check wording on live surfaces.\n- Three nits are folded in 77c894bc:\n  - the validate-packs.sh comment on graph nodes with no file says to declare the node in a file or drop it (decision 01M8HRXTV087JETYTTQ8121J4F);\n  - the contracts paragraph is rewrapped;\n  - a new test covers the manifest branch of the descriptor rule, and a mutation fails it.\n- Gates: 397 passed, 15 skipped; vocabulary has 0 findings; docs freshness and gen_pack_reference --check are clean."
+        "- 2026-11-28T19:45:12Z – claude::reviewer-renata – Review cycle 3 (claude::reviewer-renata, an in-session reviewer subagent): APPROVED at 57c188b3, with no Required findings. The operator approved recording this verdict in the implementer session (decision 01M8B4C025XD9WQKSBWBFP6GSH).\n- R4 is fixed: the descriptor test covers the README branch again, and mutating the condition to (MANIFEST_NAME,) fails it.\n- N8 is fixed: the CHANGELOG says #343 stays open until the follow-up Mission.\n- N9 is fixed: the contracts page names the missing-manifest house rule.\n- The fold introduced no regression: d645a826..HEAD touches only those three files.\n- A fresh skim found the docs matching the code, and no stale pack-check wording on live surfaces.\n- Three nits are folded in 77c894bc:\n  - the validate-packs.sh comment on graph nodes with no file says to declare the node in a file or drop it (decision 01M8HRXTV087JETYTTQ8121J4F);\n  - the contracts paragraph is rewrapped;\n  - a new test covers the manifest branch of the descriptor rule, and a mutation fails it.\n- Gates: 397 passed, 15 skipped; vocabulary has 0 findings; docs freshness and gen_pack_reference --check are clean.",
+        "Approved at 57c188b3; nits folded in 77c894bc."
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
