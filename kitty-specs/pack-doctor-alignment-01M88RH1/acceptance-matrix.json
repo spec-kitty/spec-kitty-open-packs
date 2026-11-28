@@ -38,10 +38,10 @@
       "criterion_id": "FR-004",
       "description": "Verify FR-004 is satisfied",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "charter_pack_doctor.py:266 emits validate --pack ... --round-trip --full; the report's inputs.options show full and round_trip true (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:48:40.056281+00:00",
       "notes": "TODO: replace with a real acceptance criterion"
     },
     {
