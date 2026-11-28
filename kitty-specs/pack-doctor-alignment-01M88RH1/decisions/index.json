@@ -802,6 +802,30 @@
       "status": "resolved",
       "step_id": null,
       "summary_json": null
+    },
+    {
+      "created_at": "2026-11-28T20:37:33.469943Z",
+      "decision_id": "01M8HY184XSNM6T781JJQF0RB9",
+      "final_answer": "Commit curation to feat first: the 10 owned curation files of WP02-WP07 land on feat/pack-doctor-alignment (7f791dfa), byte-identical to the coordination branch, so accept sees their change (operator answer in the implementer session, 2026-11-28)",
+      "input_key": "planning_wp_accept_guard",
+      "mission_id": "01M88RH1WRS5YA0FC3G7M3JJ49",
+      "mission_slug": "pack-doctor-alignment-01M88RH1",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Attest with #7860 reason",
+        "Stop; escalate in core first",
+        "Commit curation to feat first"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "accept refuses WP02-WP07 with IMPLEMENTATION_MISSING: their curation files live on the coordination branch, but the guard's evidence window looks at feat/pack-doctor-alignment (spec-kitty/spec-kitty#7860). Attest no implementation, stop, or commit the curation to feat first?",
+      "rationale": null,
+      "resolved_at": "2026-11-28T20:37:36.499538Z",
+      "resolved_by": "operator (in the implementer session)",
+      "slot_key": "plan.landing.planning_wp_evidence",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
     }
   ],
   "mission_id": "01M88RH1WRS5YA0FC3G7M3JJ49",
