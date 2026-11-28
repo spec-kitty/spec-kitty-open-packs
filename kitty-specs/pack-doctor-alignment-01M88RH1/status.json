@@ -400,7 +400,7 @@
     },
     "WP11": {
       "actor": "claude",
-      "agent": "claude::implementer-ivan",
+      "agent": null,
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 2,
@@ -414,7 +414,8 @@
         "Docs in b741d200..15820475; gates green.",
         "Changes requested: R1-R3, N1-N7 (review-cycle-1)",
         "- 2026-11-28T19:27:11Z – claude::implementer-ivan – Review cycle 1 folded in b744ab07 (house rule refusing a pack without pack-manifest.yaml per decision 01M8HRXNHS6BR5NMN4JDW7FC7X, with unit, repository and real-jar tests; real-jar tests for every coverage-table row) and d645a826 (docs: R1-R3, N1-N7; the WP10 fileless-node comment per decision 01M8HRXTV087JETYTTQ8121J4F). pytest tests/docs tests/vocabulary tests/ci 396 passed; real jar 60 passed; validate-packs.sh 0; gate 0; vocabulary 0 findings; freshness ok; pack pages no drift; 130 links, 0 broken.",
-        "Review cycle 1 folded in b744ab07, d645a826."
+        "Review cycle 1 folded in b744ab07, d645a826.",
+        "Changes requested: R4, N8, N9 (review-cycle-2)"
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
@@ -428,11 +429,11 @@
       "shell_pid": null,
       "shell_pid_created_at": null,
       "subtasks": {
-        "T057": "done",
-        "T058": "done",
-        "T059": "done",
-        "T060": "done",
-        "T061": "done"
+        "T057": "planned",
+        "T058": "planned",
+        "T059": "planned",
+        "T060": "planned",
+        "T061": "planned"
       }
     }
   }
