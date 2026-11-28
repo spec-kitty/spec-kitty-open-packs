@@ -43,6 +43,8 @@ MANIFEST_SCHEMA = {
     "type": "object",
     "required": ["schema_version", "manifest_hash", "constituents"],
 }
+#: A manifest the schema above accepts that lists nothing: the schema pass judges no list or hash (pack-doctor does).
+EMPTY_MANIFEST = "schema_version: '1.0'\nmanifest_hash: '" + "0" * 64 + "'\nconstituents: []\n"
 OPEN_SCHEMA = {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object"}
 RULES = {  # file-kinds `files` rules, glob -> schema name
     "*/presets/*.yaml": "preset",
@@ -82,10 +84,14 @@ class ValidatorExitCodes(unittest.TestCase):
         for name, schema in schemas.items():
             (root / "contract" / "schemas" / f"{name}.schema.json").write_text(json.dumps(schema), encoding="utf-8")
 
-    def write_pack(self, root: Path, files: dict[str, str]) -> Path:
-        """A pack `root/pack` holding a tactic and `files` (relative path -> text, written verbatim)."""
+    def write_pack(self, root: Path, files: dict[str, str | None]) -> Path:
+        """A pack `root/pack` holding a tactic, a descriptor, a manifest (the house rule of decision 01M8HRXNHS6BR5NMN4JDW7FC7X
+        refuses a pack without one) and `files` (relative path -> text, written verbatim; None leaves a default out)."""
         pack = root / "pack"
-        for name, body in {"tactics/t.tactic.yaml": "id: t\n", **files}.items():
+        defaults = {"tactics/t.tactic.yaml": "id: t\n", "pack.yaml": "pack_id: x\n", validator.MANIFEST_NAME: EMPTY_MANIFEST}
+        for name, body in {**defaults, **files}.items():
+            if body is None:
+                continue
             target = pack / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(body.encode("utf-8"))
@@ -106,6 +112,10 @@ class ValidatorExitCodes(unittest.TestCase):
             ):
                 (pack / "presets").mkdir(parents=True)
                 (pack / "presets" / "p.yaml").write_text(preset, encoding="utf-8")
+                # The one-rule contract maps neither, but the house rule of decision 01M8HRXNHS6BR5NMN4JDW7FC7X asks for a
+                # manifest, and a manifest for its descriptor.
+                (pack / validator.MANIFEST_NAME).write_text(EMPTY_MANIFEST, encoding="utf-8")
+                (pack / "pack.yaml").write_text("pack_id: x\n", encoding="utf-8")
             (unmapped / "presets").mkdir(parents=True)
             (unmapped / "presets" / "p.yaml").write_text('schema_version: "1.0"\nid: p\n', encoding="utf-8")
             (unmapped / "directives").mkdir()
@@ -178,14 +188,37 @@ class ValidatorExitCodes(unittest.TestCase):
                          "membership_mismatch", "REGENERATE_COMMAND", "DERIVE_COMMAND"):
                 self.assertFalse(hasattr(validator, name), name)
 
-    def test_a_pack_without_a_manifest_is_not_held_to_one(self) -> None:
+    def test_a_pack_without_a_manifest_is_refused_naming_remediate_except_an_invalid_fixture(self) -> None:
+        """House rule, decision 01M8HRXNHS6BR5NMN4JDW7FC7X: pack-doctor accepts a pack with no manifest (RealPackDoctor pins
+        it), so the schema pass refuses one. An invalid fixture is exempt: its expected-code names its own refusal."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.write_contract(root)
-            pack = self.write_pack(root, {"pack.yaml": "pack_id: x\n", "tactics/t.tactic.yaml": "id: t\n"})
+            pack = self.write_pack(root, {validator.MANIFEST_NAME: None})
             code, output = self.run_validator(root, str(pack))
-            self.assertEqual(code, validator.EXIT_OK, output)
+            self.assertEqual(code, validator.EXIT_INVALID, output)
+            self.assertIn(f"pack/pack-manifest.yaml: missing: a pack carries the manifest the charter derives; "
+                          f"run `pack-doctor remediate {pack}` to write it", output)
             self.assertNotIn("incomplete manifest", output)
+            code, output = self.run_validator(root, "--expect-invalid", str(pack))
+            self.assertEqual(code, validator.EXIT_OK, output)  # the missing manifest alone makes it invalid
+            fixture = root / "fixtures" / "invalid" / "x"
+            fixture.parent.mkdir(parents=True)
+            pack.rename(fixture)
+            code, output = self.run_validator(root, str(fixture))
+            self.assertEqual(code, validator.EXIT_OK, output)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_contract(root)
+            code, output = self.run_validator(root, str(self.write_pack(root, {})))
+            self.assertEqual(code, validator.EXIT_OK, output)
+            self.assertNotIn("pack-manifest.yaml: missing", output)
+
+    def test_every_pack_and_valid_fixture_of_this_repository_carries_a_manifest(self) -> None:
+        repository = Path(__file__).resolve().parents[2]
+        packs = sorted(p for base in ("packs", "tests/fixtures/valid") for p in (repository / base).iterdir() if p.is_dir())
+        self.assertTrue(packs)
+        self.assertEqual([p for p in packs if not (p / validator.MANIFEST_NAME).is_file()], [])
 
     GRAPH_RULES = '  - match: "*/drg/fragment.yaml"\n    schema: pack-descriptor\n  - match: "*/*.graph.yaml"\n    schema: pack-descriptor\n'
 
@@ -582,7 +615,7 @@ class ValidatorExitCodes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.write_contract(root)
-            pack = self.write_pack(root, {"README.md": "# Title\n", "presets/p.yaml": "id: q\n"})
+            pack = self.write_pack(root, {"README.md": "# Title\n", "presets/p.yaml": "id: q\n", "pack.yaml": None})
             code, output = self.run_validator(root, str(pack))
             self.assertEqual(code, validator.EXIT_INVALID)
             self.assertIn("pack/pack.yaml: missing: a pack with a README.md or a pack-manifest.yaml needs its descriptor", output)

@@ -21,9 +21,11 @@ It fails closed. Exit status:
 
 A pack's manifest is the charter's: pack-doctor judges its hashes (``manifest_stale``) and its membership
 (``manifest_membership``), and ``pack-doctor remediate <pack>`` writes it (#347, #348). This script derives,
-restamps and verifies no manifest; it only reports a graph node no file of the pack declares that a manifest does not
-list (#182), a house rule: ``manifest_membership`` derives its lists from the files a pack holds, so it misses such a
-node. An unlisted file, and the node of a file, are ``manifest_membership``'s alone (decision 01M8BMA8).
+restamps and verifies no manifest. It keeps two house rules on it: a pack (an invalid fixture aside) with no
+manifest is refused, since pack-doctor treats the manifest as optional (decision 01M8HRXNHS6BR5NMN4JDW7FC7X); and a
+graph node no file of the pack declares that a manifest does not list is reported (#182), since ``manifest_membership``
+derives its lists from the files a pack holds and so misses such a node. An unlisted file, and the node of a file, are
+``manifest_membership``'s alone (decision 01M8BMA8).
 
 Needs ``pyyaml`` and ``jsonschema`` (Draft 2020-12). The contract is fetched from the
 pinned charter commit (``charter.lock.yaml``) unless ``--contract DIR`` (a directory holding
@@ -73,9 +75,11 @@ KNOWN_KIND_TOKENS = frozenset(
 EXIT_OK, EXIT_INVALID, EXIT_GATE = 0, 1, 2
 #: Graph-node kinds a manifest does not list (#182 residual, #194). ``action`` is graph-only: no file backs it.
 #: Mission types and templates are exempt here and judged by pack-doctor's ``manifest_membership`` instead. An
-#: ``anti_pattern`` node is no longer exempt (#348 (f)). Of any other kind, a node no file of the pack declares must be
-#: a constituent (``unlisted_nodes``); a node a file declares is pack-doctor's ``manifest_membership``. A new kind fails
-#: closed until it is listed here.
+#: ``anti_pattern`` node is no longer exempt (#348 (f)). Of any other kind, a node no file of the pack declares is
+#: reported unless the manifest lists it (``unlisted_nodes``); the fix is to declare it in a file the pack holds or to
+#: drop the node (decision 01M8HRXTV087JETYTTQ8121J4F), since ``manifest_membership`` refuses a listed entry the pack
+#: does not hold. A node a file declares is pack-doctor's ``manifest_membership``. A new kind fails closed until it is
+#: listed here.
 MANIFEST_EXEMPT_NODE_KINDS = frozenset({"action", "template", "mission_type"})
 #: The node kind of an artifact kind whose URN token differs from it (contracts/packs/file-kinds.yaml at the pin): a
 #: glossary is the glossary context ``glossary_context:<id>`` (charter ADR-0053 decision 13). Any other artifact
@@ -915,8 +919,8 @@ def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
     """Validate every file of one pack directory; violations are sorted and path-relative.
 
     A manifest's hashes and its full membership are pack-doctor's (``manifest_stale``, ``manifest_membership``) and
-    ``pack-doctor remediate`` writes it (#347): only an unlisted graph node no file of the pack declares is reported
-    here (a house rule, decision 01M8BMA8)."""
+    ``pack-doctor remediate`` writes it (#347): only a missing manifest (a house rule, decision 01M8HRXNHS6BR5NMN4JDW7FC7X)
+    and an unlisted graph node no file of the pack declares (a house rule, decision 01M8BMA8) are reported here."""
     if not pack_dir.is_dir():
         raise GateError(f"{pack_dir} is not a directory")
     report = PackReport(pack=pack_dir.name)
@@ -1008,6 +1012,16 @@ def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
     if not (pack_dir / "pack.yaml").is_file() and any((pack_dir / n).is_file() for n in ("README.md", MANIFEST_NAME)):
         report.violations.append(
             f"{pack_dir.name}/pack.yaml: missing: a pack with a README.md or a {MANIFEST_NAME} needs its descriptor"
+        )
+    # House rule (not a charter rule): decision 01M8HRXNHS6BR5NMN4JDW7FC7X. Every pack and valid fixture carries the
+    # manifest the charter derives. The pinned pack-doctor treats it as optional (WholePackStore.LoadedPack holds an
+    # Optional manifest, empty when the pack has none) and accepts a pack without one (RealPackDoctor pins that), so
+    # nothing else refuses a missing manifest since --derived-manifests was retired. An invalid fixture is exempt: its
+    # expected-code names its own refusal.
+    if not fixture and not (pack_dir / MANIFEST_NAME).is_file():
+        report.violations.append(
+            f"{pack_dir.name}/{MANIFEST_NAME}: missing: a pack carries the manifest the charter derives; "
+            f"run `{REMEDIATE_COMMAND} {pack_dir}` to write it"
         )
     # The charter's SidecarPayloads rule: a sidecar names, exactly, an asset payload the pack holds.
     report.violations += [f"{file}: payload assets/{named} does not exist" for file, named in sidecars if named not in payloads]
