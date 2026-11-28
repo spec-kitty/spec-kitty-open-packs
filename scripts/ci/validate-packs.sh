@@ -16,6 +16,10 @@
 #      a file no rule models is warned as `file_not_held` (#309), and so is an ignored file other than a README.md
 #      note (operator ruling R34, #331: a stray file warns; a skill body its skill's body_path names is held), in
 #      built-in-level packs too, which no registration sees.
+#      Two per-pack house rules on the manifest: a pack with no pack-manifest.yaml is refused, naming
+#      `pack-doctor remediate <pack>` (pack-doctor treats the manifest as optional; decision 01M8HRXNHS6BR5NMN4JDW7FC7X),
+#      and a graph node no file of the pack declares is reported unless the manifest lists it; the fix is
+#      to declare it in a file or drop the node (#182; decisions 01M8BMA8, 01M8HRXT).
 #   2. Non-vacuity: every pack under tests/fixtures/invalid/ must FAIL validation, so a
 #      validator that silently passes everything turns this job red. A fixture whose expected-code
 #      says `precheck: accepted` is well formed file by file and refused only by the service
@@ -55,7 +59,8 @@ mapfile -t invalid < <(find tests/fixtures/invalid -mindepth 1 -maxdepth 1 -type
 (( ${#invalid[@]} > 0 )) || { echo "::error::tests/fixtures/invalid/ holds no fixture; the non-vacuity check would prove nothing"; exit 1; }
 
 # A manifest's membership and hashes are pack-doctor's (manifest_membership, manifest_stale), not this pass's (#347);
-# the pass names only a graph node no file declares that the manifest leaves out (a house rule, decision 01M8BMA8).
+# the pass refuses only a missing manifest (a house rule, decision 01M8HRXNHS6BR5NMN4JDW7FC7X; an invalid fixture is
+# exempt) and a graph node no file declares that the manifest leaves out (a house rule, decision 01M8BMA8).
 args=(--cross-pack "${packs[@]}")
 service_only=()
 for pack in "${invalid[@]}"; do
