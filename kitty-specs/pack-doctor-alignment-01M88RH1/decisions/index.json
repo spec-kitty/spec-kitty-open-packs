@@ -826,6 +826,29 @@
       "status": "resolved",
       "step_id": null,
       "summary_json": null
+    },
+    {
+      "created_at": "2026-11-28T22:28:09.438973Z",
+      "decision_id": "01M8J4BRJYB5CFXPH8M4RHR2GY",
+      "final_answer": "Add exact-path exception: scripts/ci/validate-packs.sh as manual_review, before the kitty-specs rules; nothing broader (operator answer in the implementer session, 2026-11-28)",
+      "input_key": "occurrence_map_validate_packs_sh",
+      "mission_id": "01M88RH1WRS5YA0FC3G7M3JJ49",
+      "mission_slug": "pack-doctor-alignment-01M88RH1",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Add exact-path exception",
+        "Stop; escalate"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "WP10's re-review range is blocked by the bulk-edit gate: scripts/ci/validate-packs.sh is unclassified (its comment header names pack-doctor's checks, FR-014). Add one exact-path occurrence_map exception?",
+      "rationale": null,
+      "resolved_at": "2026-11-28T22:28:12.634338Z",
+      "resolved_by": "operator (in the implementer session)",
+      "slot_key": "plan.bulk_edit.validate_packs_sh",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
     }
   ],
   "mission_id": "01M88RH1WRS5YA0FC3G7M3JJ49",
