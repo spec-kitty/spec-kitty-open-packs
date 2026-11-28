@@ -1,0 +1,311 @@
+schema_version: 1
+mission_id: 01M88RH1WRS5YA0FC3G7M3JJ49
+mission_slug: pack-doctor-alignment-01M88RH1
+mission_number: 6
+friendly_name: Align open-packs to charter main with pack-doctor
+mission_type: software-dev
+target_branch: feat/pack-doctor-alignment
+created_at: '2026-11-28T22:37:19.380682+00:00'
+created_by:
+  kind: runtime
+  id: spec-kitty-generator
+  display: Spec Kitty Generator
+provenance:
+  kind: runtime_post_completion
+  invoked_at: '2026-11-28T22:37:19.380682+00:00'
+  policy_resolved_from:
+    enabled: <default>
+    timing: <default>
+    failure_policy: <default>
+    write_record: <default>
+    generate_proposals: <default>
+    apply_proposals: <default>
+    permissions.write_record: <default>
+    permissions.inspect_mission_artifacts: <default>
+    permissions.propose_glossary_changes: <default>
+    permissions.propose_drg_changes: <default>
+    permissions.propose_doctrine_changes: <default>
+    permissions.apply_low_risk_changes: <default>
+    permissions.apply_structural_changes: <default>
+    precedence: <default>
+    generator: <default>
+policy_source:
+  enabled: <default>
+  timing: <default>
+  failure_policy: <default>
+  write_record: <default>
+  generate_proposals: <default>
+  apply_proposals: <default>
+  permissions.write_record: <default>
+  permissions.inspect_mission_artifacts: <default>
+  permissions.propose_glossary_changes: <default>
+  permissions.propose_drg_changes: <default>
+  permissions.propose_doctrine_changes: <default>
+  permissions.apply_low_risk_changes: <default>
+  permissions.apply_structural_changes: <default>
+  precedence: <default>
+  generator: <default>
+findings_status: has_findings
+helped:
+- id: h-001
+  category: implementation
+  summary: WP02 completed without rejection cycles
+  evidence_refs:
+  - e-016
+- id: h-002
+  category: implementation
+  summary: WP08 completed without rejection cycles
+  evidence_refs:
+  - e-016
+not_helpful:
+- id: n-019
+  category: doc
+  summary: analysis-report.md records 7 finding(s)
+  evidence_refs:
+  - e-035
+  details: The analysis-report.md artifact for this mission records 7 finding(s) in its structured frontmatter. Review
+    them to understand documented issues and decisions.
+- id: n-011
+  category: process
+  summary: WP02 required 2 --force override(s) during workflow
+  evidence_refs:
+  - e-027
+  details: WP WP02 required 2 operator-driven --force lane transition(s). Force overrides typically indicate the runtime
+    guard failed or the operator routed around it; investigate the underlying cause.
+- id: n-012
+  category: process
+  summary: WP03 required 2 --force override(s) during workflow
+  evidence_refs:
+  - e-028
+  details: WP WP03 required 2 operator-driven --force lane transition(s). Force overrides typically indicate the runtime
+    guard failed or the operator routed around it; investigate the underlying cause.
+- id: n-013
+  category: process
+  summary: WP04 required 2 --force override(s) during workflow
+  evidence_refs:
+  - e-029
+  details: WP WP04 required 2 operator-driven --force lane transition(s). Force overrides typically indicate the runtime
+    guard failed or the operator routed around it; investigate the underlying cause.
+- id: n-014
+  category: process
+  summary: WP05 required 2 --force override(s) during workflow
+  evidence_refs:
+  - e-030
+  details: WP WP05 required 2 operator-driven --force lane transition(s). Force overrides typically indicate the runtime
+    guard failed or the operator routed around it; investigate the underlying cause.
+- id: n-015
+  category: process
+  summary: WP06 required 2 --force override(s) during workflow
+  evidence_refs:
+  - e-031
+  details: WP WP06 required 2 operator-driven --force lane transition(s). Force overrides typically indicate the runtime
+    guard failed or the operator routed around it; investigate the underlying cause.
+- id: n-016
+  category: process
+  summary: WP07 required 2 --force override(s) during workflow
+  evidence_refs:
+  - e-032
+  details: WP WP07 required 2 operator-driven --force lane transition(s). Force overrides typically indicate the runtime
+    guard failed or the operator routed around it; investigate the underlying cause.
+- id: n-009
+  category: process
+  summary: WP09 had 1 lane bounce(s) before approval
+  evidence_refs:
+  - e-025
+  details: WP WP09 moved backward across workflow lanes 1 time(s) outside the documented reviewer-feedback flow.
+- id: n-017
+  category: process
+  summary: WP09 required 1 --force override(s) during workflow
+  evidence_refs:
+  - e-033
+  details: WP WP09 required 1 operator-driven --force lane transition(s). Force overrides typically indicate the runtime
+    guard failed or the operator routed around it; investigate the underlying cause.
+- id: n-010
+  category: process
+  summary: WP10 had 3 lane bounce(s) before approval
+  evidence_refs:
+  - e-026
+  details: WP WP10 moved backward across workflow lanes 3 time(s) outside the documented reviewer-feedback flow.
+- id: n-018
+  category: process
+  summary: WP10 required 3 --force override(s) during workflow
+  evidence_refs:
+  - e-034
+  details: WP WP10 required 3 operator-driven --force lane transition(s). Force overrides typically indicate the runtime
+    guard failed or the operator routed around it; investigate the underlying cause.
+- id: n-001
+  category: review_loop
+  summary: WP01 required 1 rejection cycle(s) before approval
+  evidence_refs:
+  - e-017
+  details: WP WP01 was sent back to an earlier lane with documented review feedback 1 time(s).
+- id: n-002
+  category: review_loop
+  summary: WP03 required 1 rejection cycle(s) before approval
+  evidence_refs:
+  - e-018
+  details: WP WP03 was sent back to an earlier lane with documented review feedback 1 time(s).
+- id: n-003
+  category: review_loop
+  summary: WP04 required 1 rejection cycle(s) before approval
+  evidence_refs:
+  - e-019
+  details: WP WP04 was sent back to an earlier lane with documented review feedback 1 time(s).
+- id: n-004
+  category: review_loop
+  summary: WP05 required 1 rejection cycle(s) before approval
+  evidence_refs:
+  - e-020
+  details: WP WP05 was sent back to an earlier lane with documented review feedback 1 time(s).
+- id: n-005
+  category: review_loop
+  summary: WP06 required 1 rejection cycle(s) before approval
+  evidence_refs:
+  - e-021
+  details: WP WP06 was sent back to an earlier lane with documented review feedback 1 time(s).
+- id: n-006
+  category: review_loop
+  summary: WP07 required 1 rejection cycle(s) before approval
+  evidence_refs:
+  - e-022
+  details: WP WP07 was sent back to an earlier lane with documented review feedback 1 time(s).
+- id: n-007
+  category: review_loop
+  summary: WP10 required 2 rejection cycle(s) before approval
+  evidence_refs:
+  - e-023
+  details: WP WP10 was sent back to an earlier lane with documented review feedback 2 time(s).
+- id: n-008
+  category: review_loop
+  summary: WP11 required 2 rejection cycle(s) before approval
+  evidence_refs:
+  - e-024
+  details: WP WP11 was sent back to an earlier lane with documented review feedback 2 time(s).
+gaps: []
+proposals: []
+evidence_refs:
+- id: e-001
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/meta.json
+- id: e-002
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/spec.md
+- id: e-003
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/plan.md
+- id: e-004
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks.md
+- id: e-005
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP01-pack-doctor-gate.md
+- id: e-006
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP02-curation-tool-and-nodes.md
+- id: e-007
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP03-merge-map-and-ledger-a-foundation.md
+- id: e-008
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP04-ledger-b-testing-writing.md
+- id: e-009
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP05-ledger-c-architecture-planning.md
+- id: e-010
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP06-ledger-d-language-stacks.md
+- id: e-011
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP07-ledger-e-internal-qa.md
+- id: e-012
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP08-apply-curation.md
+- id: e-013
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP09-remediate-and-derived.md
+- id: e-014
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP10-retire-python-rules.md
+- id: e-015
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP11-docs-and-changelog.md
+- id: e-016
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+- id: e-017
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M8A6DWJMC7DH29RFVESJS3XR
+- id: e-018
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M89QVNVVWGN9TFZAWD4060WR
+- id: e-019
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M89WDZVGKW18EY8YSMNC271X
+- id: e-020
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M89XQH5FK9NJWJ87T94GH1YD
+- id: e-021
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M89XP1ZDG6B4W71EW2VG6WSA
+- id: e-022
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M8A0AB9CWYR9AJ56PHR81EF5
+- id: e-023
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M8BKV6WVCZ9W9P4D6BEAKB8G..01M8CASQMQDAZNMVANC0Q44REW
+- id: e-024
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M8GENCJMJ3149HK9ZW0V2HJA..01M8HTJ94F0DNEBN0KC7DAJDNX
+- id: e-025
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M8J2KPMMBV9019A6FHGWNMFR
+- id: e-026
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M8J2MDF008BT4WN16D58B9Q7..01M8J2SY6E4EQK2PJT5PV783S1
+- id: e-027
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M89KG25VH8WXA5GJM6JAXGRV..01M89NEH2GQJ9XKXEDRFYH3H6B
+- id: e-028
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M89Q025TQP86QSAVQMKCQEBM..01M89TNXNKVVVFZG9WHF1F3KNJ
+- id: e-029
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M89W1Z2DEKFE4J59508FHB89..01M89WJNM48JNGRPJ8TCKBCTVA
+- id: e-030
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M89X4C3W8TEG44YD17VP0K7K..01M89Y408Q68N2YX95N81W3FF7
+- id: e-031
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M89XBRVM65V384RS090YCKKP..01M89XS2VAW22WW2G937S509B8
+- id: e-032
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M89Z0R4PYE026ETXMSPPZ8MQ..01M8A2JB0AW6D9FN984J113GMM
+- id: e-033
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M8J2KPMMBV9019A6FHGWNMFR
+- id: e-034
+  kind: event_range
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/status.events.jsonl
+  range: 01M8J2MDF008BT4WN16D58B9Q7..01M8J2SY6E4EQK2PJT5PV783S1
+- id: e-035
+  kind: file
+  path: kitty-specs/pack-doctor-alignment-01M88RH1/analysis-report.md
+generator_version: '1.0'
+provenance_history: []

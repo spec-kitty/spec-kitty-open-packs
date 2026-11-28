@@ -1,0 +1,125 @@
+{
+  "rows": {
+    "#343": {
+      "evidence_ref": "FR-016 fixture expectations (WP01) and SC-001/FR-018 closing measurement (WP09); closes when the charter-main track is green",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Charter main fails the packs",
+      "verdict": "in-mission",
+      "wp": "WP09"
+    },
+    "#344": {
+      "evidence_ref": "<auto-classified: no action required>",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "<auto-classified: pr_or_commit_ref>",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#345": {
+      "evidence_ref": "FR-001..FR-006, FR-019 (WP01); the service-v<version> release pin is deferred to the first release after this mission (C-002, operator ruling 2026-11-25), stated in the PR body per SC-004",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Align with the charter release that carries pack-doctor: jar, lock field, command line, report and refusals",
+      "verdict": "in-mission",
+      "wp": "WP01"
+    },
+    "#346": {
+      "evidence_ref": "FR-013: pack-doctor judges preset items (WP09 measurement); the Python preset rules retire in WP10 T051",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Preset items are judged against their pack's own closure: `preset_item_not_held`, `preset_item_undeclared`",
+      "verdict": "in-mission",
+      "wp": "WP10"
+    },
+    "#347": {
+      "evidence_ref": "FR-011, FR-012: remediate restamp (WP09 T044-T046), rederive via remediate (WP01 T003)",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "A stale manifest hash is `manifest_stale` on every surface; restamp with `pack-doctor remediate`",
+      "verdict": "in-mission",
+      "wp": "WP09"
+    },
+    "#348": {
+      "evidence_ref": "FR-014, FR-015 (WP10 T050-T056)",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Retire the Python rules that pack-doctor now judges; keep the house rules",
+      "verdict": "in-mission",
+      "wp": "WP10"
+    },
+    "#349": {
+      "evidence_ref": "FR-005 (WP01 T004-T005)",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Parse pack-doctor's report: the standard-output JSON and the `--report` file",
+      "verdict": "in-mission",
+      "wp": "WP01"
+    },
+    "#350": {
+      "evidence_ref": "FR-007..FR-010: curation tool and ledger 00 (WP02), ledgers A-E (WP03-WP07), apply (WP08)",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Adopt the `anti_pattern` kind of the packs contract: files, `rejects` edges, no inline entries (ADR-0052)",
+      "verdict": "in-mission",
+      "wp": "WP08"
+    },
+    "#636": {
+      "evidence_ref": "spec-kitty-charter epic for slices 2-4, cited only for context in FR-015 (the specializes_from cycle house rule); the operator ruled its slices DO NOT DISPATCH, so no work is owed here",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "<fill at WP-implementation time>",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#647": {
+      "evidence_ref": "<auto-classified: no action required>",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "<auto-classified: pr_or_commit_ref>",
+      "verdict": "not-applicable",
+      "wp": null
+    }
+  },
+  "schema_version": 1
+}

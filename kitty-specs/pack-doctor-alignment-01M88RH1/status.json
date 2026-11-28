@@ -1,0 +1,203 @@
+{
+  "event_count": 129,
+  "last_event_id": "01M8J4VNGDKF4NS2438D76M7B6",
+  "materialized_at": "2026-11-28T22:36:50.573542+00:00",
+  "mission_number": "",
+  "mission_slug": "pack-doctor-alignment-01M88RH1",
+  "mission_type": "",
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 11,
+    "for_review": 0,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 0
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 1,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M8J4TXJ8E6E8B0X5B1XB45RX",
+      "last_transition_at": "2026-11-28T22:36:26.056991+00:00",
+      "review_result": {
+        "reference": "review-cycle://pack-doctor-alignment-01M88RH1/WP01-pack-doctor-gate/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 19868,
+      "shell_pid_created_at": "1795638951.01"
+    },
+    "WP02": {
+      "actor": "merge",
+      "agent": "claude",
+      "force_count": 2,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01M8J4V067TXAKB5PDSD19Q5QG",
+      "last_transition_at": "2026-11-28T22:36:28.743945+00:00",
+      "review_result": {
+        "feedback_path": "/home/user/spec-kitty-open-packs/.worktrees/pack-doctor-alignment-01M88RH1-coord/kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP02-curation-tool-and-nodes/review-cycle-1.md",
+        "reference": "review-cycle://pack-doctor-alignment-01M88RH1/WP02-curation-tool-and-nodes/review-cycle-1.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 2218,
+      "shell_pid_created_at": "1795611050.77"
+    },
+    "WP03": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 3,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M8J4V2M7VACVH6YC35XSSMRR",
+      "last_transition_at": "2026-11-28T22:36:31.239205+00:00",
+      "review_result": {
+        "reference": "review-cycle://pack-doctor-alignment-01M88RH1/WP03-merge-map-and-ledger-a-foundation/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 4882,
+      "shell_pid_created_at": "1795620896.85"
+    },
+    "WP04": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 3,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M8J4V4YHS40F30KAQFQKACVG",
+      "last_transition_at": "2026-11-28T22:36:33.617773+00:00",
+      "review_result": {
+        "feedback_path": "/home/user/spec-kitty-open-packs/.worktrees/pack-doctor-alignment-01M88RH1-coord/kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP04-ledger-b-testing-writing/review-cycle-2.md",
+        "reference": "review-cycle://pack-doctor-alignment-01M88RH1/WP04-ledger-b-testing-writing/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 607,
+      "shell_pid_created_at": "1795627339.9"
+    },
+    "WP05": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 3,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M8J4V7BN1W9XF226E64AZD0H",
+      "last_transition_at": "2026-11-28T22:36:36.085796+00:00",
+      "review_result": {
+        "feedback_path": "/home/user/spec-kitty-open-packs/.worktrees/pack-doctor-alignment-01M88RH1-coord/kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP05-ledger-c-architecture-planning/review-cycle-2.md",
+        "reference": "review-cycle://pack-doctor-alignment-01M88RH1/WP05-ledger-c-architecture-planning/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 13509,
+      "shell_pid_created_at": "1795629890.32"
+    },
+    "WP06": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 3,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M8J4V9M0V187WA4GNZAQ8VJN",
+      "last_transition_at": "2026-11-28T22:36:38.400657+00:00",
+      "review_result": {
+        "feedback_path": "/home/user/spec-kitty-open-packs/.worktrees/pack-doctor-alignment-01M88RH1-coord/kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP06-ledger-d-language-stacks/review-cycle-2.md",
+        "reference": "review-cycle://pack-doctor-alignment-01M88RH1/WP06-ledger-d-language-stacks/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 5511,
+      "shell_pid_created_at": "1795628892.59"
+    },
+    "WP07": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 3,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M8J4VBXK63V1WNYY5B7WVN35",
+      "last_transition_at": "2026-11-28T22:36:40.756002+00:00",
+      "review_result": {
+        "feedback_path": "/home/user/spec-kitty-open-packs/.worktrees/pack-doctor-alignment-01M88RH1-coord/kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP07-ledger-e-internal-qa/review-cycle-2.md",
+        "reference": "review-cycle://pack-doctor-alignment-01M88RH1/WP07-ledger-e-internal-qa/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 194,
+      "shell_pid_created_at": "1795634553.57"
+    },
+    "WP08": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 0,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M8J4VE60QW99E4ZKT9FV6ZPT",
+      "last_transition_at": "2026-11-28T22:36:43.072255+00:00",
+      "review_result": {
+        "feedback_path": "/home/user/spec-kitty-open-packs/.worktrees/pack-doctor-alignment-01M88RH1-coord/kitty-specs/pack-doctor-alignment-01M88RH1/tasks/WP08-apply-curation/review-cycle-1.md",
+        "reference": "review-cycle://pack-doctor-alignment-01M88RH1/WP08-apply-curation/review-cycle-1.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 3696,
+      "shell_pid_created_at": "1795634831.42"
+    },
+    "WP09": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 1,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M8J4VGK6WRR0RFH3ST89MYV3",
+      "last_transition_at": "2026-11-28T22:36:45.542849+00:00",
+      "review_result": {
+        "reference": "auto-approval:WP09:20261128",
+        "reviewer": "Claude",
+        "verdict": "approved"
+      },
+      "shell_pid": 2591,
+      "shell_pid_created_at": "1795644237.63"
+    },
+    "WP10": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 5,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M8J4VK2G7GGE1ND34M8MNCZ7",
+      "last_transition_at": "2026-11-28T22:36:48.080483+00:00",
+      "review_result": {
+        "reference": "auto-approval:WP10:20261128",
+        "reviewer": "Claude",
+        "verdict": "approved"
+      },
+      "shell_pid": 10966,
+      "shell_pid_created_at": "1795710490.93"
+    },
+    "WP11": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 2,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M8J4VNGDKF4NS2438D76M7B6",
+      "last_transition_at": "2026-11-28T22:36:50.573542+00:00",
+      "review_result": {
+        "reference": "review-cycle://pack-doctor-alignment-01M88RH1/WP11-docs-and-changelog/review-cycle-3.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 21045,
+      "shell_pid_created_at": "1795894766.8"
+    }
+  }
+}
