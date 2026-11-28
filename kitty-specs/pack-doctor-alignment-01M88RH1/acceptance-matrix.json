@@ -108,11 +108,11 @@
       "criterion_id": "FR-011",
       "description": "Verify FR-011 is satisfied",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "257cfd42 restamps the manifests and 2796e4d2 is the canonical rewrite, in separate commits (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:19.474408+00:00",
+      "notes": "Comments and the pack.yaml headers are lost, as decision 01M8A5ZNJTETCBFCC4H5G0VHQ6 accepts."
     },
     {
       "criterion_id": "FR-012",
