@@ -138,11 +138,11 @@
       "criterion_id": "FR-014",
       "description": "Verify FR-014 is satisfied",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "The retired rules are gone, and test_validate_pack_schemas.py:171,187 assert their absence (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:36.467888+00:00",
+      "notes": "The three profile_reference parts are kept by decision 01M8BMA2EFXXS3DGD8CHGGBR2J (#356, charter#673)."
     },
     {
       "criterion_id": "FR-015",
