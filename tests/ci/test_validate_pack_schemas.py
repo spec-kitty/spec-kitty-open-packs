@@ -615,7 +615,8 @@ class ValidatorExitCodes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.write_contract(root)
-            pack = self.write_pack(root, {"README.md": "# Title\n", "presets/p.yaml": "id: q\n", "pack.yaml": None})
+            files = {"README.md": "# Title\n", "presets/p.yaml": "id: q\n", "pack.yaml": None}
+            pack = self.write_pack(root, {**files, validator.MANIFEST_NAME: None})
             code, output = self.run_validator(root, str(pack))
             self.assertEqual(code, validator.EXIT_INVALID)
             self.assertIn("pack/pack.yaml: missing: a pack with a README.md or a pack-manifest.yaml needs its descriptor", output)

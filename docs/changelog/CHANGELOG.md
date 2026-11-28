@@ -56,7 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Deferred.** The release pin waits on the first `service-v*` release that carries pack-doctor; the
     release track does not replace a `main` pin, so that move is made by hand (#345, #350). Three
     agent-profile reference rules stay in Python until a pinned pack-doctor judges them (#348 stays open
-    for them; #356). #343 closes on the next green nightly run against charter `main`.
+    for them; #356). #343 stays open until the follow-up Mission brings the gate up to charter `main`.
 
 - **The packs follow charter `main` at `33f3ad4`** (epic #287; #316, #309, #313). `charter.lock.yaml`
   moves from the `service-v0.1.0-rc.1` release to `33f3ad46e9e33e895d4cd3a077d928d91b4f025f`, charter

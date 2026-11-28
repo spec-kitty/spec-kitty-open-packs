@@ -65,8 +65,9 @@ list of `{kind, id, path, content_hash}` and, when the pack ships presets, a `pr
 bytes with CRLF and lone CR read as LF, and `manifest_hash` is the SHA-256 of the manifest's
 RFC 8785 canonical JSON without `manifest_hash`. The charter's pack-doctor judges the manifest in the
 pack gate: a stale hash is `manifest_stale`, and lists that differ from those the pack's files derive are
-`manifest_membership`. After adding, removing or changing a listed file, restamp the manifests with the
-pinned charter's `pack-doctor remediate`, which derives the lists and stamps the hashes; see
+`manifest_membership`. A pack with no manifest at all is refused by the schema pass, a house rule,
+since pack-doctor treats the manifest as optional. After adding, removing or changing a listed file,
+restamp the manifests with the pinned charter's `pack-doctor remediate`, which derives the lists and stamps the hashes; see
 [Validate a pack](../guides/validate-a-pack.md#pack-manifests) for the command. Never edit the hashes by
 hand.
 
