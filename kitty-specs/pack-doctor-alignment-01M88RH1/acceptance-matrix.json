@@ -78,10 +78,10 @@
       "criterion_id": "FR-008",
       "description": "Verify FR-008 is satisfied",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "Every non-00 ledger row has a rejects edge from its owner, pack-qualified across packs; 0 missing; 299 edges (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:49:02.544382+00:00",
       "notes": "TODO: replace with a real acceptance criterion"
     },
     {
