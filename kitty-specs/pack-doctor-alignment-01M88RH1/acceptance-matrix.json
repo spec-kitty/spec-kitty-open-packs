@@ -188,11 +188,11 @@
       "criterion_id": "FR-019",
       "description": "Verify FR-019 is satisfied",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "evidence": "git grep -i pack[-_]check over .github and scripts gives only \"whole-pack check\"; the guides name pack-doctor (independent verifier subagent, lane-e 77c894bc)",
+      "pass_fail": "pass",
+      "verified_by": "claude::implementer-ivan",
+      "verified_at": "2026-11-28T20:50:05.634430+00:00",
+      "notes": "The legacy anchor in validate-a-pack.md:306 is deliberate: it keeps the ADR 2026-11-19-3 link working."
     },
     {
       "criterion_id": "FR-020",
