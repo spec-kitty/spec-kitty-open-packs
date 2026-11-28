@@ -383,7 +383,8 @@
         "Resubmitted unchanged for re-review of the stamp",
         "Re-submit so the submission is recorded on the current lane (BULK_EDIT_REVIEW_RANGE_UNAVAILABLE)",
         "Resubmitted unchanged",
-        "Re-submit at the lane head that carries the restored window commits"
+        "Re-submit at the lane head that carries the restored window commits",
+        "Resubmitted; no content change since the approval at 3db36a20"
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
