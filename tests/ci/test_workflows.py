@@ -297,44 +297,84 @@ class CharterServiceJob(unittest.TestCase):
         java = [step for step in job["steps"] if str(step.get("uses", "")).startswith("actions/setup-java@")]
         self.assertEqual([step["with"]["java-version"] for step in java], ["25"])
 
-    def test_it_gates_every_pack_on_pack_check_from_the_pin_and_keeps_the_report(self) -> None:
-        # #252: the charter's whole-pack check, pack-check, from the pinned release (digest-checked), replaces driftTest.
+    def test_it_gates_every_pack_on_pack_doctor_from_the_pin_and_keeps_the_report(self) -> None:
+        # #252, #345: the charter's whole-pack check, pack-doctor, from the pinned release (digest-checked), replaces
+        # driftTest.
         _, job = job_named(self.workflow, "Charter service validation")
         steps = job["steps"]
         runs = "\n".join(str(step.get("run", "")) for step in steps)
-        check = next(step for step in steps if "charter_pack_check.py" in str(step.get("run", "")))
-        self.assertEqual(check.get("id"), "pack_check")
+        check = next(step for step in steps if "charter_pack_doctor.py" in str(step.get("run", "")))
+        self.assertEqual(check.get("id"), "pack_doctor")
         self.assertNotIn("continue-on-error", check)
         self.assertIn("!cancelled()", check["if"])  # it runs even when obtaining the service jar failed
         # Obtaining the jar and running it are one step under `set -e`: a jar that cannot be had fails the gate.
         self.assertIn("set -euo pipefail", check["run"])
-        self.assertLess(check["run"].index("charter_pack_check_jar.sh"), check["run"].index("charter_pack_check.py --jar"))
-        self.assertIn("tests.ci.test_charter_pack_check.RealPackCheck", check["run"])
+        self.assertLess(check["run"].index("charter_pack_doctor_jar.sh"), check["run"].index("charter_pack_doctor.py --jar"))
+        self.assertIn("tests.ci.test_charter_pack_doctor.RealPackDoctor", check["run"])
+        self.assertIn('PACK_DOCTOR_JAR="$jar"', check["run"])
         upload = next(step for step in steps if str(step.get("uses", "")).startswith("actions/upload-artifact@"))
         self.assertGreater(steps.index(upload), steps.index(check))
         self.assertIn("always()", upload["if"])
-        self.assertEqual(upload["with"]["name"], "charter-pack-check-report")
-        self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/pack-check-report")
+        self.assertEqual(upload["with"]["name"], "charter-pack-doctor-report")
+        self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/pack-doctor-report")
         self.assertEqual(check["env"]["REPORT_DIR"], upload["with"]["path"])
-        # The service check still runs when pack-check is red, so one run reports both.
+        # The service check still runs when pack-doctor is red, so one run reports both.
         self.assertIn("!cancelled()", steps[-1]["if"])
+
+    def test_java_25_is_set_up_before_the_pin_moves(self) -> None:
+        # #347: apply restamps every pack with pack-doctor remediate, a Java 25 jar. A move without Java fails and
+        # every later step is skipped, so no check runs.
+        for name in ("Charter Pack validation", "Charter service validation"):
+            with self.subTest(job=name):
+                _, job = job_named(self.workflow, name)
+                assert_java_before_apply(self, job["steps"])
 
     def test_gradle_is_set_up_only_for_a_commit_pin(self) -> None:
         # A release pin downloads both jars; only a commit pin builds them from the pinned source.
         _, job = job_named(self.workflow, "Charter service validation")
         steps = job["steps"]
-        gradle = next(step for step in steps if str(step.get("uses", "")).startswith("gradle/actions/setup-gradle@"))
+        gradles = [step for step in steps if str(step.get("uses", "")).startswith("gradle/actions/setup-gradle@")]
+        self.assertEqual(len(gradles), 2)
+        for_move, for_pin = gradles
+        move = next(i for i, step in enumerate(steps) if step.get("id") == "move")
         pin = next(i for i, step in enumerate(steps) if step.get("id") == "pin")
-        self.assertGreater(steps.index(gradle), pin)
-        for release_tag, expected in (("", True), ("service-v0.1.0-rc.3", False)):
+        self.assertLess(steps.index(for_move), move)
+        self.assertGreater(steps.index(for_pin), pin)
+        # (the target's commit and release tag, the pin's release tag) -> (Gradle before the move, Gradle after it).
+        # Exactly one runs whenever anything is built: a move to a main target, or a commit pin on the PR gate.
+        cases = {("", "", ""): (False, True), ("", "", "service-v0.1.0-rc.3"): (False, False),
+                 ("d" * 40, "", ""): (True, False), ("d" * 40, "service-v9.0.0", "service-v9.0.0"): (False, False)}
+        for (commit, target_tag, pin_tag), expected in cases.items():
             ctx = contexts(pr_event())
-            ctx["steps"] = {"pin": {"outputs": {"release_tag": release_tag}}}
-            with self.subTest(release_tag=release_tag):
-                self.assertEqual(gh_expr.evaluate_if(gradle["if"], ctx), expected)
+            ctx["inputs"] = {"charter_commit": commit, "charter_release_tag": target_tag}
+            ctx["steps"] = {"pin": {"outputs": {"release_tag": pin_tag}}}
+            with self.subTest(commit=commit, target=target_tag, pin=pin_tag):
+                self.assertEqual((gh_expr.evaluate_if(for_move["if"], ctx), gh_expr.evaluate_if(for_pin["if"], ctx)),
+                                 expected)
+
+    def test_only_the_check_jobs_move_the_pin_with_allow_red(self) -> None:
+        # A red restamp is judged and reported by the checks; the bump, which commits the tree, never allows one.
+        for name in ("Charter Pack validation", "Charter service validation"):
+            with self.subTest(job=name):
+                _, job = job_named(self.workflow, name)
+                move = next(step for step in job["steps"] if step.get("id") == "move")
+                self.assertIn("--allow-red", move["run"])
+
+def assert_java_before_apply(case: unittest.TestCase, steps: list) -> None:
+    """A step running ``charter_pin.py apply`` follows a setup-java step for Java 25 in the same job, under the same
+    condition or none."""
+    apply = next((i for i, step in enumerate(steps) if "charter_pin.py apply" in str(step.get("run", ""))), None)
+    case.assertIsNotNone(apply, "the job has no step that runs charter_pin.py apply")
+    java = [i for i, step in enumerate(steps[:apply]) if str(step.get("uses", "")).startswith("actions/setup-java@")]
+    case.assertTrue(java, "no setup-java before the step that runs charter_pin.py apply")
+    setup = steps[java[-1]]
+    case.assertEqual(setup["with"]["java-version"], "25")
+    case.assertIn(setup.get("if"), (None, steps[apply].get("if")))
+
 
 TRACK = "charter-track.yml"
 TARGET = {"charter_commit": "d" * 40, "charter_release_tag": "service-v9.0.0", "charter_jar_sha256": "e" * 64,
-          "charter_pack_check_sha256": "f" * 64}
+          "charter_pack_doctor_sha256": "f" * 64}
 
 
 RELEASE_CRON = "41 5 * * *"
@@ -468,6 +508,15 @@ class CharterTrack(unittest.TestCase):
             with self.subTest(event=name):
                 ctx = track_contexts(event, {})
                 self.assertEqual(gh_expr.evaluate_if(self.jobs["resolve"]["if"], ctx, strict_event=True), runs)
+
+    def test_the_derive_job_sets_up_java_25_before_it_moves_the_pin(self) -> None:
+        # apply restamps with the release's pack-doctor remediate, a Java 25 jar (#347); the pin moves in derive.
+        assert_java_before_apply(self, self.jobs["derive"]["steps"])
+
+    def test_the_bump_never_carries_a_red_restamp(self) -> None:
+        for job in ("derive", "bump"):
+            with self.subTest(job=job):
+                self.assertNotIn("--allow-red", yaml.safe_dump(self.jobs[job]))
 
     def test_its_checks_are_the_required_checks_own_jobs_moved_to_the_target(self) -> None:
         checks = self.jobs["checks"]
@@ -604,9 +653,9 @@ class CharterTrackBumpBoundary(unittest.TestCase):
             env = {**os.environ, "RUNNER_TEMP": tmp, "ARTIFACT": str(work / "artifact"), "HEAD_SHA": "a" * 40,
                    "REPO": "spec-kitty/spec-kitty-open-packs", "BRANCH": branch,
                    "RELEASE_TAG": "service-v2.0.0", "COMMIT": "c" * 40, "CURRENT": "service-v1.0.0",
-                   "JAR_SHA256": "d" * 64, "PACK_CHECK_SHA256": "e" * 64, "RED": "12",
+                   "JAR_SHA256": "d" * 64, "PACK_DOCTOR_SHA256": "e" * 64, "RED": "12",
                    "RUN_URL": "https://example.invalid/run/1", "ATTEST_SERVICE": states[0],
-                   "ATTEST_PACK_CHECK": states[1]}
+                   "ATTEST_PACK_DOCTOR": states[1]}
             done = subprocess.run(["bash", "-c", self.build["run"]], env=env, capture_output=True, text=True, cwd=tmp)
             request = work / "request.json"
             body = work / "pr.md"
@@ -617,7 +666,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
     #: The lock a real bump of service-v2.0.0 writes (the stand-in resolve outputs below), comments and all.
     LOCK_TEXT = ("# The charter this repository's packs are proven against.\n"
                  f"commit: {'c' * 40}\nrelease_tag: service-v2.0.0\njar_sha256: {'d' * 64}\n"
-                 f"pack_check_sha256: {'e' * 64}\n")
+                 f"pack_doctor_sha256: {'e' * 64}\n")
     LOCK = base64.b64encode(LOCK_TEXT.encode()).decode()
 
     REAL = ["charter.lock.yaml", "docs/changelog/CHANGELOG.md", "packs/foundation.source.yaml",
@@ -639,7 +688,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
     def test_any_path_a_bump_does_not_write_fails_before_anything_is_pushed(self) -> None:
         for bad in ("../outside.md", "/etc/passwd", ".github/workflows/charter-track.yml", "scripts/ci/charter_pin.py",
                     "packs/../.github/x.yml", "docs/packs/sub/x.md", "packs/./foundation.source.yaml",
-                    "packs/foundation/pack-manifest.yaml/x", "charter.lock.yaml\n.github/x", "",
+                    "packs/foundation/.hidden.yaml", "packs/foundation/x/../../.github/x.yml", "packs/foundation/", "charter.lock.yaml\n.github/x", "",
                     "charter.lock.yaml\n", "docs/packs/foundation.md\u0007", "evil/charter.lock.yaml", ".github/packs/foundation.source.yaml",
                     "packs/foundation.source.yaml.bak"):
             for kind in ("addition", "deletion"):
@@ -649,6 +698,21 @@ class CharterTrackBumpBoundary(unittest.TestCase):
                     self.assertNotEqual(code, 0)
                     self.assertIsNone(request)
                     self.assertIn("::error::", output)
+
+    def test_a_remediate_rewrite_of_any_pack_file_is_an_addition_and_never_a_deletion(self) -> None:
+        # pack-doctor remediate rewrites every modelled file of a pack in canonical form (#347), not only its manifest.
+        rewrites = ["packs/foundation/pack.yaml", "packs/foundation/directives/d.directive.yaml",
+                    "packs/foundation/anti_patterns/a.anti-pattern.yaml", "tests/fixtures/valid/example-pack/pack.yaml"]
+        code, output, request, _ = self.build_request([*self.REAL, *rewrites])
+        self.assertEqual(code, 0, output)
+        self.assertEqual([a["path"] for a in request["variables"]["input"]["fileChanges"]["additions"]],
+                         [*self.REAL, *rewrites])
+        for path in rewrites:
+            with self.subTest(deletion=path):
+                code, output, request, _ = self.build_request(self.REAL, deletions=[path])
+                self.assertNotEqual(code, 0)
+                self.assertIsNone(request)
+                self.assertIn("::error::", output)
 
     def test_the_lock_must_pin_exactly_what_was_checked(self) -> None:
         # Squad review: the derive artifact is untrusted, so the lock it carries could pin another jar, tag or commit
@@ -661,7 +725,7 @@ class CharterTrackBumpBoundary(unittest.TestCase):
             finally:
                 self.LOCK = saved
         cases = {"another jar": self.LOCK_TEXT.replace("d" * 64, "f" * 64),
-                 "another pack-check": self.LOCK_TEXT.replace("e" * 64, "f" * 64),
+                 "another pack-doctor": self.LOCK_TEXT.replace("e" * 64, "f" * 64),
                  "another release": self.LOCK_TEXT.replace("service-v2.0.0", "service-v1.0.0"),
                  "another commit": self.LOCK_TEXT.replace("c" * 40, "b" * 40),
                  "a value missing": self.LOCK_TEXT.replace(f"jar_sha256: {'d' * 64}\n", ""),
@@ -801,8 +865,8 @@ class CharterTrackBumpBoundary(unittest.TestCase):
                      "GH_TOKEN": "job", "PR_TOKEN": "pat", "REPO": "spec-kitty/spec-kitty-open-packs",
                      "BRANCH": "charter/service-release-service-v2.0.0", "RELEASE_TAG": "service-v2.0.0",
                      "COMMIT": "c" * 40, "CURRENT": "service-v1.0.0", "JAR_SHA256": "d" * 64,
-                     "PACK_CHECK_SHA256": "e" * 64, "RED": "", "RUN_URL": "https://example.invalid/run/1",
-                     "ATTEST_SERVICE": "verified", "ATTEST_PACK_CHECK": "verified",
+                     "PACK_DOCTOR_SHA256": "e" * 64, "RED": "", "RUN_URL": "https://example.invalid/run/1",
+                     "ATTEST_SERVICE": "verified", "ATTEST_PACK_DOCTOR": "verified",
                      "GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(work / "summary.md")}
             env = {**os.environ, **given, "PATH": f"{work / 'bin'}:{os.environ['PATH']}"}
             # The three steps run back to back: no other step can touch the build's files before the push and open.
@@ -865,10 +929,10 @@ class CharterTrackBumpBoundary(unittest.TestCase):
             "COMMIT": "${{ needs.resolve.outputs.commit }}",
             "RELEASE_TAG": "${{ needs.resolve.outputs.release_tag }}",
             "JAR_SHA256": "${{ needs.resolve.outputs.jar_sha256 }}",
-            "PACK_CHECK_SHA256": "${{ needs.resolve.outputs.pack_check_sha256 }}",
+            "PACK_DOCTOR_SHA256": "${{ needs.resolve.outputs.pack_doctor_sha256 }}",
             "CURRENT": "${{ needs.resolve.outputs.current }}",
             "ATTEST_SERVICE": "${{ needs.provenance.outputs.service }}",
-            "ATTEST_PACK_CHECK": "${{ needs.provenance.outputs.pack_check }}"})
+            "ATTEST_PACK_DOCTOR": "${{ needs.provenance.outputs.pack_doctor }}"})
         workflow = load(TRACK)
         for scope in (workflow, self.job):
             self.assertNotIn("env", scope)
@@ -1026,7 +1090,7 @@ class CharterTrackProvenance(unittest.TestCase):
         self.assertEqual(self.step["env"]["CHARTER"], "spec-kitty/spec-kitty-charter")
         # The states the bump body reports are the ones this step wrote, not a constant.
         build = next(s for s in self.jobs["bump"]["steps"] if s.get("id") == "build")
-        for output, env in (("service", "ATTEST_SERVICE"), ("pack_check", "ATTEST_PACK_CHECK")):
+        for output, env in (("service", "ATTEST_SERVICE"), ("pack_doctor", "ATTEST_PACK_DOCTOR")):
             self.assertEqual(self.job["outputs"][output], f"${{{{ steps.verify.outputs.{output} }}}}")
             self.assertEqual(build["env"][env], f"${{{{ needs.provenance.outputs.{output} }}}}")
 
@@ -1071,7 +1135,7 @@ class CharterTrackProvenance(unittest.TestCase):
                    "GITHUB_OUTPUT": str(out), "GITHUB_STEP_SUMMARY": str(summary), "GH_TOKEN": "job",
                    "GH_LOG": str(log), "CHARTER": "spec-kitty/spec-kitty-charter", "RELEASE_TAG": "service-v2.0.0",
                    "JAR_SHA256": digest("spec-kitty-charter-service-2.0.0.jar") if digest_ok else "0" * 64,
-                   "PACK_CHECK_SHA256": digest("pack-check-2.0.0.jar"),
+                   "PACK_DOCTOR_SHA256": digest("pack-doctor-2.0.0.jar"),
                    "FAIL_DOWNLOAD": download, "FAIL_ATTEST": attest}
             done = subprocess.run(["bash", "-c", self.step["run"]], env=env, capture_output=True, text=True, cwd=tmp)
             self.calls = log.read_text(encoding="utf-8").splitlines()
@@ -1080,8 +1144,8 @@ class CharterTrackProvenance(unittest.TestCase):
     def test_both_verified_with_the_signer_workflow_and_tag(self) -> None:
         code, out, _, summary = self.verify()
         self.assertEqual(code, 0)
-        self.assertEqual(out.splitlines(), ["service=verified", "pack_check=verified"])
-        self.assertIn("pack-check-2.0.0.jar", summary)
+        self.assertEqual(out.splitlines(), ["service=verified", "pack_doctor=verified"])
+        self.assertIn("pack-doctor-2.0.0.jar", summary)
         verifies = [call for call in self.calls if call.startswith("attestation verify")]
         self.assertEqual(len(verifies), 2)
         for call in verifies:
@@ -1089,8 +1153,8 @@ class CharterTrackProvenance(unittest.TestCase):
             self.assertIn("--source-ref refs/tags/service-v2.0.0", call)
 
     def test_a_missing_attestation_or_a_failed_download_warns_and_never_fails(self) -> None:
-        cases = {"no attestation": ({"attest": "pack-check"}, ["service=verified", "pack_check=unverified"]),
-                 "no download": ({"download": "service"}, ["service=unverified", "pack_check=verified"])}
+        cases = {"no attestation": ({"attest": "pack-doctor"}, ["service=verified", "pack_doctor=unverified"]),
+                 "no download": ({"download": "service"}, ["service=unverified", "pack_doctor=verified"])}
         for name, (kwargs, expected) in cases.items():
             with self.subTest(case=name):
                 code, out, stdout, _ = self.verify(**kwargs)
@@ -1102,7 +1166,7 @@ class CharterTrackProvenance(unittest.TestCase):
     def test_a_jar_that_is_not_the_pinned_file_is_an_integrity_failure(self) -> None:
         code, out, stdout, summary = self.verify(digest_ok=False)
         self.assertEqual(code, 1)
-        self.assertEqual(out.splitlines(), ["service=mismatch", "pack_check=verified"])
+        self.assertEqual(out.splitlines(), ["service=mismatch", "pack_doctor=verified"])
         self.assertIn("::error::", stdout)
         self.assertIn("mismatch", summary)
         self.assertFalse(any("attestation verify" in call and "service-2.0.0" in call for call in self.calls))

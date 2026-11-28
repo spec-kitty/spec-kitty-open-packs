@@ -6,15 +6,15 @@ name: Charter track
 #
 # Every track runs the required check's own jobs (validate-packs.yml, called with a charter target), so the
 # PR gate, the release track, the on-demand track and the nightly main track share every step: charter_service_jar.sh,
-# charter_pack_check_jar.sh with charter_pack_check.py (#252), charter_service_check.py and the schema pass. A called run first moves the pin and
+# charter_pack_doctor_jar.sh with charter_pack_doctor.py (#345), charter_service_check.py and the schema pass. A called run first moves the pin and
 # re-derives the pack manifests, digests and pack pages (scripts/ci/charter_pin.py apply).
 #
 # - release track (the daily schedule, or a dispatch with track=release): lists the charter's releases and
 #   takes the newest service-v* release or pre-release. When it is newer than the lock's release_tag, it
-#   runs the checks with that release's service and pack-check jars (each checked against its .sha256 asset) and
+#   runs the checks with that release's service and pack-doctor jars (each checked against its .sha256 asset) and
 #   commit set to the tag's commit. Only a run on main of this repository acts on the verdict:
 #     green: opens ONE pull request (branch charter/service-release-<tag>) that bumps release_tag, jar_sha256,
-#            pack_check_sha256 and commit with the re-derived files; an open bump pull request of an older release is closed;
+#            pack_doctor_sha256 and commit with the re-derived files; an open bump pull request of an older release is closed;
 #     red:   opens ONE issue labelled charter:release-red, or rewrites the open one, naming the release and
 #            the errors of the failing jobs. A scheduled run that cannot resolve the release says so there too.
 #   While a bump pull request for the newest release is open, or after one was closed unmerged, the track does
@@ -22,7 +22,7 @@ name: Charter track
 #   A lock without a release_tag (a main pin, taken on demand) is never replaced by this track.
 # - on-demand track (a dispatch with track=ref, the default, or the charter:head label on a pull request):
 #   builds the charter at charter_ref (default main; a branch, tag, pull/<n>/head or commit) from source and
-#   runs the same checks, pack-check (built from the same source) included. It reports in the job summary, never bumps the lock and uses
+#   runs the same checks, pack-doctor (built from the same source) included. It reports in the job summary, never bumps the lock and uses
 #   no secret.
 # - nightly main track (the nightly schedule, or a dispatch with track=main): the on-demand track against
 #   charter main, unattended (#311; operator ruling 2026-11-19 on #311). It replaces the nightly charter-main
@@ -49,7 +49,7 @@ name: Charter track
 #   choice for other uses. Without the secret the bump job fails, naming it, before it pushes.
 # Every other job uses only the workflow's own token, read-only apart from the issue jobs' issues: write.
 #
-# Provenance (#310). Before a bump, the read-only provenance job checks the release's service jar and pack-check jar:
+# Provenance (#310). Before a bump, the read-only provenance job checks the release's service jar and pack-doctor jar:
 # - a jar that is not the file the bump pins (another SHA-256) is an integrity failure: the job fails and no bump is
 #   derived or opened;
 # - its build attestation is verified against spec-kitty-charter's release workflow and the tag (gh attestation
@@ -124,7 +124,7 @@ jobs:
       commit: ${{ steps.target.outputs.commit }}
       release_tag: ${{ steps.target.outputs.release_tag }}
       jar_sha256: ${{ steps.target.outputs.jar_sha256 }}
-      pack_check_sha256: ${{ steps.target.outputs.pack_check_sha256 }}
+      pack_doctor_sha256: ${{ steps.target.outputs.pack_doctor_sha256 }}
       current: ${{ steps.target.outputs.current }}
       ref: ${{ steps.target.outputs.ref }}
     steps:
@@ -229,7 +229,7 @@ jobs:
       charter_commit: ${{ needs.resolve.outputs.commit }}
       charter_release_tag: ${{ needs.resolve.outputs.release_tag }}
       charter_jar_sha256: ${{ needs.resolve.outputs.jar_sha256 }}
-      charter_pack_check_sha256: ${{ needs.resolve.outputs.pack_check_sha256 }}
+      charter_pack_doctor_sha256: ${{ needs.resolve.outputs.pack_doctor_sha256 }}
 
   report:
     name: Report
@@ -297,7 +297,7 @@ jobs:
       attestations: read  # gh attestation verify reads the release jars' build attestations
     outputs:
       service: ${{ steps.verify.outputs.service }}
-      pack_check: ${{ steps.verify.outputs.pack_check }}
+      pack_doctor: ${{ steps.verify.outputs.pack_doctor }}
     steps:
       - name: Check both release jars and their build attestations
         id: verify
@@ -306,7 +306,7 @@ jobs:
           CHARTER: spec-kitty/spec-kitty-charter
           RELEASE_TAG: ${{ needs.resolve.outputs.release_tag }}
           JAR_SHA256: ${{ needs.resolve.outputs.jar_sha256 }}
-          PACK_CHECK_SHA256: ${{ needs.resolve.outputs.pack_check_sha256 }}
+          PACK_DOCTOR_SHA256: ${{ needs.resolve.outputs.pack_doctor_sha256 }}
         run: |
           # No `set -e`: each check records a state; only an integrity failure fails the job, at the end.
           set -uo pipefail
@@ -333,7 +333,7 @@ jobs:
             echo "- \`$jar\`: $state" >> "$GITHUB_STEP_SUMMARY"
           }
           check service "spec-kitty-charter-service-$version.jar" "$JAR_SHA256"
-          check pack_check "pack-check-$version.jar" "$PACK_CHECK_SHA256"
+          check pack_doctor "pack-doctor-$version.jar" "$PACK_DOCTOR_SHA256"
           exit "$failed"
 
   # Green on a newer release, on main: the pin tooling re-derives the packs here, with no write scope and no token in
@@ -362,16 +362,21 @@ jobs:
       - name: Install the schema validator's dependencies
         run: |
           pip install --only-binary :all: "pyyaml==6.0.3" "jsonschema==4.26.0"
+      # apply restamps every pack with the release's pack-doctor remediate (#347), a Java 25 jar downloaded here.
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "25"
       - name: Re-derive the packs at the release
         env:
           COMMIT: ${{ needs.resolve.outputs.commit }}
           RELEASE_TAG: ${{ needs.resolve.outputs.release_tag }}
           JAR_SHA256: ${{ needs.resolve.outputs.jar_sha256 }}
-          PACK_CHECK_SHA256: ${{ needs.resolve.outputs.pack_check_sha256 }}
+          PACK_DOCTOR_SHA256: ${{ needs.resolve.outputs.pack_doctor_sha256 }}
           CURRENT: ${{ needs.resolve.outputs.current }}
         run: |
           set -euo pipefail
-          python3 scripts/ci/charter_pin.py apply --commit "$COMMIT" --release-tag "$RELEASE_TAG" --jar-sha256 "$JAR_SHA256" --pack-check-sha256 "$PACK_CHECK_SHA256"
+          python3 scripts/ci/charter_pin.py apply --commit "$COMMIT" --release-tag "$RELEASE_TAG" --jar-sha256 "$JAR_SHA256" --pack-doctor-sha256 "$PACK_DOCTOR_SHA256"
           python3 scripts/ci/charter_pin.py changelog --release-tag "$RELEASE_TAG" --commit "$COMMIT" --previous "$CURRENT" --date "$(date -u +%F)"
           # Only the file changes travel on: the bump job builds the commit request itself, from fixed text.
           mkdir -p "$RUNNER_TEMP/charter-bump"
@@ -468,14 +473,14 @@ jobs:
           COMMIT: ${{ needs.resolve.outputs.commit }}
           RELEASE_TAG: ${{ needs.resolve.outputs.release_tag }}
           JAR_SHA256: ${{ needs.resolve.outputs.jar_sha256 }}
-          PACK_CHECK_SHA256: ${{ needs.resolve.outputs.pack_check_sha256 }}
+          PACK_DOCTOR_SHA256: ${{ needs.resolve.outputs.pack_doctor_sha256 }}
           CURRENT: ${{ needs.resolve.outputs.current }}
           ATTEST_SERVICE: ${{ needs.provenance.outputs.service }}
-          ATTEST_PACK_CHECK: ${{ needs.provenance.outputs.pack_check }}
+          ATTEST_PACK_DOCTOR: ${{ needs.provenance.outputs.pack_doctor }}
         run: |
           set -euo pipefail
           # The provenance job only lets a bump through with these states; anything else stops here.
-          for state in "$ATTEST_SERVICE" "$ATTEST_PACK_CHECK"; do
+          for state in "$ATTEST_SERVICE" "$ATTEST_PACK_DOCTOR"; do
             if [[ "$state" != verified && "$state" != unverified ]]; then
               echo "::error::unexpected provenance state '$state'; nothing is pushed"
               exit 1
@@ -504,7 +509,9 @@ jobs:
           # is relative, holds no . or .. segment and is never under .github/; a control character (a trailing
           # newline, which jq's $ would let through) is refused on its own. Only a generated pack page may be deleted
           # (a pack that is gone); the authored pages beside them (index, catalog-proposal) are never touched.
-          rewritten='^(charter\.lock\.yaml|docs/changelog/CHANGELOG\.md|packs/[A-Za-z0-9_-][A-Za-z0-9._-]*\.source\.yaml|(packs|tests/fixtures/valid)/[A-Za-z0-9_-][A-Za-z0-9._-]*/pack-manifest\.yaml)$'
+          # pack-doctor remediate rewrites every modelled file of a pack in canonical form, not only its manifest
+          # (#347), so any file inside a pack or a valid fixture may be rewritten; nothing there may be deleted.
+          rewritten='^(charter\.lock\.yaml|docs/changelog/CHANGELOG\.md|packs/[A-Za-z0-9_-][A-Za-z0-9._-]*\.source\.yaml|(packs|tests/fixtures/valid)/[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)+)$'
           page='^docs/packs/[A-Za-z0-9_-][A-Za-z0-9._-]*\.md$'
           authored='^docs/packs/(index|catalog-proposal)\.md$'
           refused="$(jq -r --arg rewritten "$rewritten" --arg page "$page" --arg authored "$authored" '
@@ -522,7 +529,7 @@ jobs:
           fi
           # The lock the commit carries must pin exactly what the gate checked and the provenance job re-checked:
           # this release, its commit and both digests. The artifact cannot pin anything else.
-          if ! jq -e --arg commit "$COMMIT" --arg tag "$RELEASE_TAG" --arg jar "$JAR_SHA256" --arg check "$PACK_CHECK_SHA256" '
+          if ! jq -e --arg commit "$COMMIT" --arg tag "$RELEASE_TAG" --arg jar "$JAR_SHA256" --arg doctor "$PACK_DOCTOR_SHA256" '
               [.additions[] | select(.path == "charter.lock.yaml")] as $locks
               | if ($locks | length) != 1 then false
                 # Only canonical base64: jq stops decoding at the first padding, GitHub may not, so the check and
@@ -536,7 +543,7 @@ jobs:
                     else
                       ([$lines[] | select(. != "" and (startswith("#") | not))] | sort)
                       == (["commit: " + $commit, "release_tag: " + $tag, "jar_sha256: " + $jar,
-                           "pack_check_sha256: " + $check] | sort)
+                           "pack_doctor_sha256: " + $doctor] | sort)
                     end
                 end
             ' "$changes" > /dev/null; then
@@ -566,14 +573,14 @@ jobs:
             echo "- \`release_tag\`: \`${CURRENT}\` → \`$RELEASE_TAG\`"
             echo "- \`commit\`: \`$COMMIT\` (the tag's commit)"
             echo "- \`jar_sha256\`: \`$JAR_SHA256\` (the release's service \`.sha256\` asset)"
-            echo "- \`pack_check_sha256\`: \`$PACK_CHECK_SHA256\` (the release's pack-check \`.sha256\` asset)"
+            echo "- \`pack_doctor_sha256\`: \`$PACK_DOCTOR_SHA256\` (the release's pack-doctor \`.sha256\` asset)"
             echo
             echo "The required checks ran both jars, each refused unless it matches its digest, and the commit pins"
             echo "exactly these values. Their build provenance (#310; a missing attestation warns, it does not block):"
             echo
             attested "the service jar" "$ATTEST_SERVICE"
-            attested "the pack-check jar" "$ATTEST_PACK_CHECK"
-            if [[ "$ATTEST_SERVICE" != verified || "$ATTEST_PACK_CHECK" != verified ]]; then
+            attested "the pack-doctor jar" "$ATTEST_PACK_DOCTOR"
+            if [[ "$ATTEST_SERVICE" != verified || "$ATTEST_PACK_DOCTOR" != verified ]]; then
               echo
               echo "**Check both digests by hand before merging:** compare them with the release page and its assets."
             fi
@@ -692,7 +699,7 @@ jobs:
               echo "Charter release \`$RELEASE_TAG\` (commit \`$COMMIT\`) fails the packs of \`main\` at \`$GITHUB_SHA\`,"
               echo "so the lock stays at \`$CURRENT\` (#253)."
               echo
-              echo "Run: $RUN_URL (pack-check report artifact: \`charter-pack-check-report\`)."
+              echo "Run: $RUN_URL (pack-doctor report artifact: \`charter-pack-doctor-report\`)."
               echo
               scripts/ci/charter_track_report.sh "$GITHUB_RUN_ID" || echo "(the run's jobs could not be listed; see the run)"
               echo
@@ -825,7 +832,7 @@ jobs:
               echo "This is unreleased charter: the lock stays at \`${CURRENT:-a main pin}\` and nothing is blocked (#311)."
               echo "Migrate the packs before charter releases the change, or raise it on the charter pull request that made it."
               echo
-              echo "Run: $RUN_URL (pack-check report artifact: \`charter-pack-check-report\`)."
+              echo "Run: $RUN_URL (pack-doctor report artifact: \`charter-pack-doctor-report\`)."
               echo
               scripts/ci/charter_track_report.sh "$GITHUB_RUN_ID" || echo "(the run's jobs could not be listed; see the run)"
               echo
