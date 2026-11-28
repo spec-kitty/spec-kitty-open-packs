@@ -381,7 +381,8 @@
         "Approved at 234a5639; nits folded in 3db36a20.",
         "Re-review: the approval stamp is no longer on the lane (signed rebuild of the CLI's coord merge); operator ruling 2026-11-28",
         "Resubmitted unchanged for re-review of the stamp",
-        "Re-submit so the submission is recorded on the current lane (BULK_EDIT_REVIEW_RANGE_UNAVAILABLE)"
+        "Re-submit so the submission is recorded on the current lane (BULK_EDIT_REVIEW_RANGE_UNAVAILABLE)",
+        "Resubmitted unchanged"
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
