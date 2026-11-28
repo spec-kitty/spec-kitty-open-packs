@@ -731,6 +731,53 @@
       "status": "resolved",
       "step_id": null,
       "summary_json": null
+    },
+    {
+      "created_at": "2026-11-28T19:08:13.241315Z",
+      "decision_id": "01M8HRXNHS6BR5NMN4JDW7FC7X",
+      "final_answer": "Add a house rule: validate_pack_schemas.py refuses a pack without pack-manifest.yaml (fix: pack-doctor remediate <pack>), with a test and a house-rule comment naming this decision; carried by WP11's fold as a recorded edit of WP10's file; the docs say it is enforced. (operator answer in the implementer session, 2026-11-28)",
+      "input_key": "manifest_presence",
+      "mission_id": "01M88RH1WRS5YA0FC3G7M3JJ49",
+      "mission_slug": "pack-doctor-alignment-01M88RH1",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Add a house rule",
+        "Accept, document it",
+        "Charter issue + accept"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "Since WP10 retired --derived-manifests, nothing refuses a pack with no pack-manifest.yaml (pack-doctor treats it as optional; the schema pass skips manifest checks without one). How is it handled?",
+      "rationale": null,
+      "resolved_at": "2026-11-28T19:08:15.978369Z",
+      "resolved_by": "operator (in the implementer session)",
+      "slot_key": "plan.retire.manifest_presence",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-11-28T19:08:18.656426Z",
+      "decision_id": "01M8HRXTV087JETYTTQ8121J4F",
+      "final_answer": "Yes: WP11's fold corrects the comment (give the node a file or drop it) as a recorded out-of-map edit; no behaviour change. (operator answer in the implementer session, 2026-11-28)",
+      "input_key": "fileless_node_comment",
+      "mission_id": "01M88RH1WRS5YA0FC3G7M3JJ49",
+      "mission_slug": "pack-doctor-alignment-01M88RH1",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Yes, fix in WP11",
+        "Leave the comment"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "validate_pack_schemas.py:75-76 tells authors to list a fileless graph node as a constituent, a fix the gate refuses. May WP11's fold correct it?",
+      "rationale": null,
+      "resolved_at": "2026-11-28T19:08:21.818005Z",
+      "resolved_by": "operator (in the implementer session)",
+      "slot_key": "plan.docs.fileless_node_comment",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
     }
   ],
   "mission_id": "01M88RH1WRS5YA0FC3G7M3JJ49",
