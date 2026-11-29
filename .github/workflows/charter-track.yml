@@ -511,7 +511,7 @@ jobs:
           # (a pack that is gone); the authored pages beside them (index, catalog-proposal) are never touched.
           # pack-doctor remediate rewrites every modelled file of a pack in canonical form, not only its manifest
           # (#347), so any YAML or Markdown file inside a pack or a valid fixture may be rewritten; nothing there may be
-          # deleted. Modelled files are YAML or Markdown: an asset, script or any other file is never one a bump writes.
+          # deleted. Modelled files are YAML or Markdown, so a script, image or any other file type is never one a bump writes.
           rewritten='^(charter\.lock\.yaml|docs/changelog/CHANGELOG\.md|packs/[A-Za-z0-9_-][A-Za-z0-9._-]*\.source\.yaml|(packs|tests/fixtures/valid)/[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*/[A-Za-z0-9_-][A-Za-z0-9._-]*\.(ya?ml|md))$'
           page='^docs/packs/[A-Za-z0-9_-][A-Za-z0-9._-]*\.md$'
           authored='^docs/packs/(index|catalog-proposal)\.md$'
