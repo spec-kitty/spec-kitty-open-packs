@@ -139,7 +139,8 @@ def _no_verdict(result: Result) -> list[str]:
 
 def report_faults(result: Result) -> list[str]:
     """What makes a report unreadable as this run's ``PackDoctorReport``: an unknown key, another tool, options
-    other than ``--full --round-trip``, ``checks`` that is not an ordered list of known checks, or a summary whose exit
+    other than ``--full --round-trip``, ``checks`` that is not an ordered list of known checks, ``problems`` or
+    ``skipped`` that is not a list, or a summary whose exit
     code is not the run's. Each fails closed."""
     document = result.report or {}
     faults = [f"pack-doctor's report holds a key this gate cannot read, so cannot judge: '{key}' "
@@ -150,6 +151,9 @@ def report_faults(result: Result) -> list[str]:
         faults.append(f"the report's checks is {ran!r}, not a list of check names")
     elif any(check not in CHECKS for check in ran) or ran != [check for check in CHECKS if check in ran]:
         faults.append(f"the report's checks {ran} are not a subset of {list(CHECKS)} in that order")
+    for key in ("problems", "skipped"):  # an empty value that is not a list ("", {}) would otherwise read as none
+        if key in document and not isinstance(document[key], list):
+            faults.append(f"the report's {key} is {document[key]!r}, not a list")
     tool = document.get("tool")
     name = tool.get("name") if isinstance(tool, dict) else None
     if name != TOOL:
