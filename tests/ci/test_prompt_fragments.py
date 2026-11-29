@@ -284,16 +284,6 @@ class PromptFragmentComposition(unittest.TestCase):
         self.enhancement.write_text(self.enhancement.read_text().replace("spdd:reasons-block", "spdd:other"), encoding="utf-8")
         self.assertIn("prompt_slot_missing", self.found())
 
-    def test_a_missing_step_or_an_unreadable_prompt_is_left_to_pack_doctor(self) -> None:
-        # Pack-doctor refuses a target step that does not exist (pack_reference_artifact_missing) and a prompt_path
-        # whose file cannot be read (artifact_schema_error), so the schema pass no longer judges either (#348;
-        # RealPackDoctor in test_charter_pack_doctor.py proves both against the jar).
-        self.fragment.write_text(self.fragment.read_text().replace("software-dev/specify", "software-dev/gone"), encoding="utf-8")
-        self.assertEqual(self.found(), "")
-        self.fragment.write_text(self.fragment.read_text().replace("software-dev/gone", "software-dev/specify"), encoding="utf-8")
-        (self.base / "missions" / "software-dev" / "steps" / "specify.prompt.md").unlink()
-        self.assertEqual(self.found(), "")
-
     def test_a_target_step_without_a_prompt_path_declares_no_slot(self) -> None:
         # The pinned mission-type schema writes prompt_path only "when the step has a prompt" and derives no default,
         # so a step without one declares no slot: the C38 house rule refuses every fragment aimed at it, even when a
