@@ -129,6 +129,11 @@ class JudgeTheSet(unittest.TestCase):
 
     def test_exit_0_with_a_problem_still_fails(self) -> None:
         self.assertTrue(self.judge(0, report(["a", "b"], problems=[problem("validation_failed")])))
+        # Landing review: a problems or skipped value that is empty but not a list is not a report the gate can read.
+        for key, value in (("problems", {}), ("problems", ""), ("skipped", {}), ("skipped", 0)):
+            with self.subTest(key=key, value=value):
+                failures = self.judge(0, {**report(["a", "b"]), key: value})
+                self.assertTrue(any(f"the report's {key} is" in line for line in failures), failures)
 
     def test_exit_0_without_a_parseable_report_fails(self) -> None:
         self.assertTrue(self.judge(0, None))
