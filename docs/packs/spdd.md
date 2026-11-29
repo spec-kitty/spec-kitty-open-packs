@@ -21,8 +21,8 @@ generated:
 
 - **Pack directory:** `packs/spdd`
 - **Pack level:** `org`
-- **Declared version:** `3.1.1`
-- **Content checksum (sha256):** `3e944e2c938c6f899d626c1b95a16b1c255232a4d75320af42d5691a97bffd55`
+- **Declared version:** `3.2.0`
+- **Content checksum (sha256):** `bdc2fc1e7d6e21c000832a3346fff7a7312fd50826346ee271af4c1a2598b41a`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

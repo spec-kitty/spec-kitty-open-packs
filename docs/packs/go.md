@@ -21,8 +21,8 @@ generated:
 
 - **Pack directory:** `packs/go`
 - **Pack level:** `org`
-- **Declared version:** `1.1.1`
-- **Content checksum (sha256):** `3c28393944d65cc4a6fc447e15ebe5733b2fdb1a3074836faac51975ecc4b4fb`
+- **Declared version:** `1.2.0`
+- **Content checksum (sha256):** `679b57c5fb26e49cd603aae081e8b64118062fab3085e9ef81368ee5e420c683`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -40,7 +40,7 @@ An opt-in org stack pack with general-purpose Go doctrine for teams that build i
 | `go-gwen` | agent profile | A Go implementer that requires `go-conventions` and self-reviews with `go-review-checks`. |
 | `go` | preset | Puts the three above in force. |
 
-**Depends on:** [`foundation`](foundation.md) `>=2.0,<4`, [`testing`](testing.md) `>=2.0,<4`
+**Depends on:** [`foundation`](foundation.md) `>=3.8,<4`, [`testing`](testing.md) `>=2.0,<4`
 
 ## Artifact inventory
 

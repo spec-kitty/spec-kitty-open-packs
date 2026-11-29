@@ -39,6 +39,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     guidance that held an entry rejects the anti-pattern with a `rejects` edge, pack-qualified across
     packs. **Upgrade:** a styleguide or procedure carrying `anti_patterns` is refused; move each entry to
     its own file and add the `rejects` edge.
+  - **Versions** (DIRECTIVE_018, minor). No artifact id is removed or renamed: the 15 file-less nodes keep
+    their ids, the inline entries were fields, and the anti-pattern files are additions, so every pack takes a
+    minor bump. The lockstep set (`foundation`, `writing`, `testing`, `refactoring`, `architecture`,
+    `planning-analysis`) moves 3.7.0 → 3.8.0 and `built-in` 5.7.0 → 5.8.0, with its exact pins on the members
+    (`==3.8.0`); `internal` 4.5.0 → 4.6.0, `python` 2.3.0 → 2.4.0, `java` 2.3.0 → 2.4.0, `javascript`
+    2.2.0 → 2.3.0, `go` 1.1.1 → 1.2.0, `rust` 1.1.1 → 1.2.0, `drupal` 2.2.0 → 2.3.0, `qa` 5.2.0 → 5.3.0,
+    `event-driven` 4.0.1 → 4.1.0, `cave-kitty` 2.4.0 → 2.5.0, `pack-authoring` 1.4.0 → 1.5.0 and `spdd`
+    3.1.1 → 3.2.0. A `rejects` edge now points at an anti-pattern file that exists only from the new
+    version, so each dependent raises its floor on that pack, within the same major: `go`, `java`,
+    `javascript` and `rust` require `foundation` `>=3.8,<4`, `python` requires `testing` `>=3.8,<4`, and
+    `internal` requires `planning-analysis`, `testing` and `writing` `>=3.8,<4`. **What to do:** nothing
+    in your packs; a consumer that pins `foundation` or `testing` at 3.7 must move to 3.8 to take these
+    packs.
   - **Manifests are stamped by `pack-doctor remediate`** (#347). `scripts/ci/charter_pin.py apply`
     restamps every pack with the pinned charter's `remediate`, which also rewrites every modelled file in
     canonical form: comments, the `pack.yaml` headers among them, are gone (operator ruling
