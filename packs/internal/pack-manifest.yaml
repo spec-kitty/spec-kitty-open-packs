@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 12f5fbe29d2a57cd74f56e8bc6bb8b53b82053c46578f8124f6e5ae1f09b82d6
+manifest_hash: 441e3a0a167b868cffee58afbfb2bcfa3d3e79c012c6d2484a1ce6c62aecd8a3
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -156,7 +156,7 @@ constituents:
 - kind: anti_pattern
   id: rewriting-history-to-make-every-commit-green
   path: anti_patterns/rewriting-history-to-make-every-commit-green.anti-pattern.yaml
-  content_hash: 7d59c76b41a1a4d5ff3c5581a26bad42461a7428005a1651b549ed4122b1fc9d
+  content_hash: 1e32ea747b1aa66864b0d86ffe9b0b2504cfaf7611ebcc8288b745f3e9a03708
 - kind: anti_pattern
   id: running-the-heavy-suites-in-mission
   path: anti_patterns/running-the-heavy-suites-in-mission.anti-pattern.yaml
