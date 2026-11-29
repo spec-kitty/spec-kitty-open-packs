@@ -713,6 +713,13 @@ class CharterTrackBumpBoundary(unittest.TestCase):
                 self.assertNotEqual(code, 0)
                 self.assertIsNone(request)
                 self.assertIn("::error::", output)
+        # Only YAML and Markdown are modelled: a script or an asset smuggled into a pack is refused.
+        for path in ("packs/foundation/x.py", "packs/foundation/assets/run.sh", "tests/fixtures/valid/example-pack/x.png"):
+            with self.subTest(addition=path):
+                code, output, request, _ = self.build_request([*self.REAL, path])
+                self.assertNotEqual(code, 0)
+                self.assertIsNone(request)
+                self.assertIn("::error::", output)
 
     def test_the_lock_must_pin_exactly_what_was_checked(self) -> None:
         # Squad review: the derive artifact is untrusted, so the lock it carries could pin another jar, tag or commit

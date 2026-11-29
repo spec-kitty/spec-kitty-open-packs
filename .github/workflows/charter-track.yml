@@ -510,8 +510,9 @@ jobs:
           # newline, which jq's $ would let through) is refused on its own. Only a generated pack page may be deleted
           # (a pack that is gone); the authored pages beside them (index, catalog-proposal) are never touched.
           # pack-doctor remediate rewrites every modelled file of a pack in canonical form, not only its manifest
-          # (#347), so any file inside a pack or a valid fixture may be rewritten; nothing there may be deleted.
-          rewritten='^(charter\.lock\.yaml|docs/changelog/CHANGELOG\.md|packs/[A-Za-z0-9_-][A-Za-z0-9._-]*\.source\.yaml|(packs|tests/fixtures/valid)/[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)+)$'
+          # (#347), so any YAML or Markdown file inside a pack or a valid fixture may be rewritten; nothing there may be
+          # deleted. Modelled files are YAML or Markdown: an asset, script or any other file is never one a bump writes.
+          rewritten='^(charter\.lock\.yaml|docs/changelog/CHANGELOG\.md|packs/[A-Za-z0-9_-][A-Za-z0-9._-]*\.source\.yaml|(packs|tests/fixtures/valid)/[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*/[A-Za-z0-9_-][A-Za-z0-9._-]*\.(ya?ml|md))$'
           page='^docs/packs/[A-Za-z0-9_-][A-Za-z0-9._-]*\.md$'
           authored='^docs/packs/(index|catalog-proposal)\.md$'
           refused="$(jq -r --arg rewritten "$rewritten" --arg page "$page" --arg authored "$authored" '
