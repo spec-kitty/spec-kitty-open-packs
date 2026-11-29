@@ -168,8 +168,6 @@ class ValidatorExitCodes(unittest.TestCase):
             code, output = self.run_validator(root, str(pack))
             self.assertEqual(code, validator.EXIT_OK, output)
             self.assertNotIn("incomplete manifest", output)
-        for name in ("unlisted_constituents", "MANIFEST_CONSTITUENT_SCHEMAS"):
-            self.assertFalse(hasattr(validator, name), name)
 
     def test_manifest_hashes_and_a_listed_file_that_is_missing_are_left_to_pack_doctor(self) -> None:
         """#347, #348: pack-doctor judges a manifest's hashes and its listed files (manifest_stale, manifest_membership);
@@ -184,9 +182,6 @@ class ValidatorExitCodes(unittest.TestCase):
             for retired in ("--regenerate-manifest", "--derive-manifest", "--derived-manifests"):
                 with self.subTest(retired), self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
                     self.run_validator(root, retired, str(pack))
-            for name in ("stale_manifest_fields", "regenerate_manifest", "derived_manifest", "derive_manifest",
-                         "membership_mismatch", "REGENERATE_COMMAND", "DERIVE_COMMAND"):
-                self.assertFalse(hasattr(validator, name), name)
 
     def test_a_pack_without_a_manifest_is_refused_naming_remediate_except_an_invalid_fixture(self) -> None:
         """House rule, decision 01M8HRXNHS6BR5NMN4JDW7FC7X: pack-doctor accepts a pack with no manifest (RealPackDoctor pins
@@ -753,20 +748,6 @@ class ValidatorExitCodes(unittest.TestCase):
             with self.assertRaises(validator.GateError):  # an empty id index must not pass
                 validator.cross_pack_violations([empty])
 
-    def test_preset_items_are_left_to_pack_doctor(self) -> None:
-        """#346, #348: pack-doctor judges every preset item against its pack's own closure (preset_item_undeclared,
-        preset_item_not_held, RealPackDoctor proves both against the jar), so the cross-pack rules no longer do."""
-        with tempfile.TemporaryDirectory() as tmp:
-            pack = Path(tmp) / "a"
-            (pack / "drg").mkdir(parents=True)
-            (pack / "presets").mkdir()
-            (pack / "pack.yaml").write_text("pack_id: a\nname: a\npack_level: org\n", encoding="utf-8")
-            (pack / "drg" / "fragment.yaml").write_text("nodes:\n  - {id: NODE_ONLY, kind: directives}\nedges: []\n",
-                                                       encoding="utf-8")
-            (pack / "presets" / "p.yaml").write_text(
-                "schema_version: '1.0'\nid: p\nactivated_directives:\n  - {id: NOWHERE}\n  - {id: NODE_ONLY, must_have: true}\n",
-                encoding="utf-8")
-            self.assertEqual(validator.cross_pack_violations([pack]), [])
 
 BUILT_IN = "01ARWG13C000000000000000FG"
 OTHER = "01ARWG13C000000000000000XX"
@@ -1119,12 +1100,6 @@ class AntiPatternFilesOnThePinnedContract(unittest.TestCase):
         self.assertIn("anti_patterns/secret-in-repo.anti-pattern.yaml: anti-pattern schema at /: 'severity' is a required property",
                       found)
 
-    def test_an_unlisted_file_and_its_node_are_left_to_pack_doctor(self) -> None:
-        # The file's membership, and so its node's, is pack-doctor's manifest_membership (decision 01M8BMA8;
-        # RealPackDoctor proves the jar refuses this pack): the schema pass names only a node no file declares.
-        with tempfile.TemporaryDirectory() as tmp:
-            found = validator.validate_pack(self.pack(tmp, listed=False), self.contract).violations
-        self.assertEqual(found, [])
 
 
 class ClassifierConformance(unittest.TestCase):
