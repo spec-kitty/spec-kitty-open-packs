@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: c0741017999de3afdb15054ff39448afc64f32859693f994b9956c37b2d19032
+manifest_hash: 143e37eba7ca2bf3e33a627afaed6b83268cd76cb4015232025b2bca481d1f65
 constituents:
 - kind: agent_profile
   id: debugger-debbie
@@ -68,7 +68,7 @@ constituents:
 - kind: anti_pattern
   id: multiple-whens-in-one-scenario
   path: anti_patterns/multiple-whens-in-one-scenario.anti-pattern.yaml
-  content_hash: 7139fbc9d7b8d6d46d0a70b6a5d361921f889eb608e2b41c871c35dc3a9b8612
+  content_hash: 400fc98873e8e47cc365f1ecbce5bd8fceb55037e0b1d0e2116b8fe5596113ee
 - kind: anti_pattern
   id: orphaned-step-definitions
   path: anti_patterns/orphaned-step-definitions.anti-pattern.yaml
@@ -96,7 +96,7 @@ constituents:
 - kind: anti_pattern
   id: shared-mutable-state-between-scenarios
   path: anti_patterns/shared-mutable-state-between-scenarios.anti-pattern.yaml
-  content_hash: d5b6517f6b53c22d52603d427efc7fba56f696245aed1020f58061632f898fa4
+  content_hash: 97dce30aec0628b10b1fab9cb0da08256f05e2bfed9b9b7e5d90cbc388ed1532
 - kind: anti_pattern
   id: side-script-investigation
   path: anti_patterns/side-script-investigation.anti-pattern.yaml
