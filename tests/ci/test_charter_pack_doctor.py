@@ -816,6 +816,27 @@ class RealPackDoctor(unittest.TestCase):
                                                   "pack-manifest.yaml: leaves out constituent anti_pattern:secret-in-repo at "
                                                   "anti_patterns/secret-in-repo.anti-pattern.yaml, which the pack holds")])])
         self.assertEqual(report["summary"]["exit_code"], 1)
+        # The retired Python membership rule also refused a listed file the pack does not hold, and an entry listed
+        # twice (landing review): both are manifest_membership's too.
+        directive = "directive:EXAMPLE_001_SECRET_HANDLING at directives/example-001-secret-handling.directive.yaml"
+        for case, detail in (("listed-not-held", f"lists constituent {directive}, which the pack does not hold"),
+                             ("listed-twice", f"lists constituent {directive} twice")):
+            with self.subTest(case):
+                def broken(case: str = case) -> list[Path]:
+                    pack = self.scratch() / case / "example-pack"
+                    shutil.copytree(ROOT / "tests" / "fixtures" / "valid" / "example-pack", pack)
+                    if case == "listed-not-held":
+                        (pack / "directives" / "example-001-secret-handling.directive.yaml").unlink()
+                    else:
+                        yaml = schema_pass().yaml
+                        manifest = yaml.safe_load((pack / "pack-manifest.yaml").read_text(encoding="utf-8"))
+                        manifest["constituents"].append(dict(manifest["constituents"][0]))
+                        (pack / "pack-manifest.yaml").write_text(yaml.safe_dump(manifest, sort_keys=False), encoding="utf-8")
+                    return [pack]
+                report = self.judge(case, broken)
+                violations = [(v["code"], v["detail"]) for p in report["problems"] for v in p.get("violations") or []]
+                self.assertIn(("manifest_membership", f"pack-manifest.yaml: {detail}"), violations, gate.problem_lines(report))
+                self.assertEqual(report["summary"]["exit_code"], 1)
 
     def test_a_graph_node_no_file_declares_is_left_to_open_packs(self) -> None:
         # The kept unlisted_nodes (decision 01M8BMA8): manifest_membership derives its lists from the files the pack
