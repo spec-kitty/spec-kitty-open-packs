@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: d0b8eee706df038e3ea52d24c4a0884e66dfe226e01e75f2cc6cbbb6e1d78790
+manifest_hash: dc0f81f68376838227add10c9b7ff6eb13c91f1ae0b59abcd7bfe1759660372c
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -124,7 +124,7 @@ constituents:
 - kind: anti_pattern
   id: storage-or-wire-format-on-domain-types
   path: anti_patterns/storage-or-wire-format-on-domain-types.anti-pattern.yaml
-  content_hash: 2e2b7859caccdb225ddd64dd5421fb8cae4ebd63e984c2933ac6d96d3d7031d3
+  content_hash: f38d262aae011ab0ee81e53b4b43033093683f423ca86bbcd6c3457d2c5bf825
 - kind: anti_pattern
   id: trusting-a-biased-delegate
   path: anti_patterns/trusting-a-biased-delegate.anti-pattern.yaml
@@ -136,7 +136,7 @@ constituents:
 - kind: anti_pattern
   id: unowned-asynchronous-work
   path: anti_patterns/unowned-asynchronous-work.anti-pattern.yaml
-  content_hash: 5ef912467cbf7260dce3c0a7f106ac175d275c3a2db72509d071a4c1f58ad9d8
+  content_hash: f89141a61da684add02a462f11ca2fe80825493ff4e4ccf51e324a60a43f4774
 - kind: anti_pattern
   id: unvalidated-examples
   path: anti_patterns/unvalidated-examples.anti-pattern.yaml

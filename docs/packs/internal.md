@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/internal`
 - **Pack level:** `org`
 - **Declared version:** `4.5.0`
-- **Content checksum (sha256):** `d3af7a610c5739eb8559fea9ef6163281dd0b785eca88a5431652c6637c1471d`
+- **Content checksum (sha256):** `b96e13e9363416fa70fe0a8a69043f59066f46fb37c0fc8ff6bad3059f375eab`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
