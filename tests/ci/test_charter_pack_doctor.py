@@ -1108,6 +1108,12 @@ class RealPackDoctor(unittest.TestCase):
              artifact_missing("base::directive:B_404")),
             ("own-pack-qualifier", "directive-references", ("top::T_001", "base::B_404"),
              artifact_missing("base::directive:B_404")),
+            # The same acceptance for a bare reference held only by a pack outside top's depends_on closure: O_001 is
+            # held by other, which top does not depend on, and the jar accepts it (spec-kitty/spec-kitty-charter#685;
+            # ruling 01M8SJ36Y18B648M35W63E3MEB extends 01M8M3NHYPEKR3B1NMKQ0C0SPE to this case). The sibling
+            # base::B_404 is again the only problem.
+            ("held-only-outside-the-closure", "directive-references", ("O_001", "base::B_404"),
+             artifact_missing("base::directive:B_404")),
             # The control kept from the old test: the jar reads the profile file, since a value that is not a list is
             # refused there, at PACK.
             ("not-a-list", "directive-references", "5",
@@ -1150,7 +1156,7 @@ class RealPackDoctor(unittest.TestCase):
                     self.assert_clean(report)
                     continue
                 self.assert_refused(report, expected.code, expected.detail, expected.pointer, expected.violation)
-                if case in ("held-by-no-pack", "own-pack-qualifier"):  # FR-008: the reference under test is in no problem
+                if case in ("held-by-no-pack", "own-pack-qualifier", "held-only-outside-the-closure"):  # FR-008: the reference under test is in no problem
                     # By its id alone: the jar writes a reference in its long form (top::directive:T_001).
                     self.assertNotIn(references[0].rpartition("::")[2], json.dumps(report["problems"]))
                 if expected.says is not None:
