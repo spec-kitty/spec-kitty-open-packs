@@ -77,7 +77,7 @@ class PromptSlotValidation(unittest.TestCase):
 
 def with_manifest(pack: Path) -> None:
     """An unversioned descriptor and a manifest: the house rule of decision 01M8HRXNHS6BR5NMN4JDW7FC7X refuses a pack
-    without a manifest, and a manifest needs its descriptor. The contracts here model neither, so both only warn."""
+    without a manifest. The contracts here model neither file, so both only warn."""
     (pack / "pack.yaml").write_text("pack_id: x\n", encoding="utf-8")
     (pack / validator.MANIFEST_NAME).write_text("schema_version: '1.0'\nconstituents: []\n", encoding="utf-8")
 
