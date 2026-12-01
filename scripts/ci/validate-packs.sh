@@ -10,8 +10,13 @@
 # and judges every pack in its own job (scripts/ci/charter_service_check.py).
 #
 #   1. Every file of every pack under packs/ (built-in included) and of tests/fixtures/valid/
-#      validates against the schema the contract maps it to, and every asset sidecar names, by a
-#      path relative to assets/, a payload the pack holds. A file is classified as the charter does
+#      validates against the schema the contract maps it to. The pass refuses a symbolic link or any
+#      other entry that is not a regular file or directory: its read guard, so it never reads a file
+#      outside the pack (decisions 01M8SNNT5FWVS6TWVA55TCZC1W, 01M8SPC3274JKBSQ8Z3R0GWZ92; pack-doctor
+#      refuses a link as pack_entry_linked). The per-file rules pack-doctor judges at PACK (a preset id
+#      that is its file stem, a pack.yaml beside a README.md or manifest, the asset sidecar payloads, the
+#      step enhancements' ids, slots and companions, the prompt slots and the fragment markers) are
+#      pack-doctor's only (ruling 01M8SJ3BTTP00SNQ9Y8FGBC6WB). A file is classified as the charter does
 #      (a root case variant of a ruled file is retired; Markdown nothing models falls to `ignored`):
 #      a file no rule models is warned as `file_not_held` (#309), and so is an ignored file other than a README.md
 #      note (operator ruling R34, #331: a stray file warns; a skill body its skill's body_path names is held), in

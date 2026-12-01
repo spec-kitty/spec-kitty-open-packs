@@ -152,8 +152,9 @@ jobs:
   # expected-code file names. It also gates every pack on the charter's whole-pack check, pack-doctor (#345):
   # `validate --round-trip --full`, each pack, the closure, the references, the relations and the round trip, from the
   # pack-doctor jar of the pin (the release's on a release pin, built from the pinned commit on a commit pin). The
-  # per-pack schema pass above stays as the fast pre-check and keeps only the house rules
-  # (docs/guides/validate-a-pack.md). A stray file only warns (R34, #331).
+  # per-pack schema pass above stays as the fast pre-check and keeps the per-file schema validation, its read
+  # guard against symbolic links and the house rules (docs/guides/validate-a-pack.md). A stray file only warns
+  # (R34, #331).
   charter-service:
     name: Charter service validation
     # Skipped on a paused pull request; the gate then fails.

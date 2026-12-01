@@ -104,9 +104,10 @@ check, `Validate packs gate`, needs both.
 [`scripts/ci/validate-packs.sh`](../../scripts/ci/validate-packs.sh), which:
 
 1. validates every pack under `packs/` (`packs/built-in` included) and `tests/fixtures/valid/`
-   against the charter schemas, checks that every asset sidecar names, by a `path` relative to
-   `assets/`, a payload the pack holds, and runs the two manifest house rules (see
-   [Pack manifests](#pack-manifests));
+   against the charter schemas, refuses a symbolic link or any other entry that is not a regular file
+   or directory (its read guard, see [The read guard](#the-read-guard)), and runs the two manifest
+   house rules (see [Pack manifests](#pack-manifests)). The other per-file rules are pack-doctor's
+   (see [The per-file rules](#the-per-file-rules));
 2. checks that every pack under `tests/fixtures/invalid/` **fails** schema validation, so a
    validator that passes everything turns the job red (a fixture marked `precheck: accepted` in its
    `expected-code` file is well formed file by file, so it must pass here and is refused by the
@@ -332,9 +333,10 @@ causes the refusal. What pack-doctor refuses is retired from the schema pass: th
 | A step enhancement whose target step's prompt is missing | refused: `artifact_schema_error` at the target's mission type file (`PACK`) | pack-doctor |
 | A manifest whose lists differ from those the files derive (an unlisted anti-pattern file included) | refused: `manifest_membership` | pack-doctor |
 | A stale `content_hash` or `manifest_hash` in `pack-manifest.yaml` | refused: `manifest_stale` | pack-doctor |
-| An agent-profile reference that is bare and held only by another pack, qualified with a pack outside the `depends_on` closure, or qualified with a pack that does not hold it. pack-doctor reads all five reference lists and their `excluding` values; the real-jar tests cover `directive-references`, `tactic-references` and `collaboration.operating-procedures` | refused: `pack_reference_unqualified`, `pack_reference_pack_missing`, `pack_reference_artifact_missing` (`REFERENCES`) | pack-doctor |
+| An agent-profile reference that is bare and held only by another pack of the writer's `depends_on` closure, qualified with a pack outside that closure, or qualified with a pack that does not hold it. pack-doctor reads all five reference lists and their `excluding` values; the real-jar tests cover `directive-references`, `tactic-references` and `collaboration.operating-procedures` | refused: `pack_reference_unqualified`, `pack_reference_pack_missing`, `pack_reference_artifact_missing` (`REFERENCES`) | pack-doctor |
 | A directive reference written as a short code (`010`, `foundation::003`) | refused: `validation_failed`, holding `artifact_schema_error` at `#/directive-references/<n>/code` (`PACK`) | pack-doctor |
 | An agent-profile reference that is bare and held by no pack, or qualified with the profile's own pack | accepted ([spec-kitty-charter#685](https://github.com/spec-kitty/spec-kitty-charter/issues/685)) | no one: retired by operator ruling `01M8M3NHYPEKR3B1NMKQ0C0SPE` |
+| An agent-profile reference that is bare and held only by a pack outside the writer's `depends_on` closure | accepted ([spec-kitty-charter#685](https://github.com/spec-kitty/spec-kitty-charter/issues/685)) | no one: retired by operator ruling `01M8SJ36Y18B648M35W63E3MEB`, which extends `01M8M3NHYPEKR3B1NMKQ0C0SPE` |
 | A cycle among agent profiles' `specializes_from` edges within one closure | refused: `specialization_cycle` (`RELATIONS`) | pack-doctor |
 | A `specializes_from` cycle between packs that are never in one closure | accepted: from each root, the other pack's profile is a bare endpoint the root does not hold ([spec-kitty-charter#685](https://github.com/spec-kitty/spec-kitty-charter/issues/685)) | no one: retired by operator ruling `01M8M3NX792SNKX0EYTHMNTS36` |
 | An id declared by a pack of another level | accepted: a layer override | `--cross-pack` |
@@ -342,6 +344,14 @@ causes the refusal. What pack-doctor refuses is retired from the schema pass: th
 | A graph node that no file of the pack declares, left out of the manifest | accepted: `manifest_membership` derives its lists from the files | the schema pass (`unlisted_nodes`) |
 | A pack without a `pack-manifest.yaml` | accepted: the manifest is optional to the charter | the schema pass (decision `01M8HRXNHS6BR5NMN4JDW7FC7X`) |
 | A prompt-fragment slot the target step's prompt does not declare | accepted | `--cross-pack` |
+| A preset whose `id` is not its file stem | refused: `validation_failed`, holding `artifact_schema_error` at `presets/<stem>.yaml#/id` (`PACK`) | pack-doctor |
+| A pack with a `README.md` or a `pack-manifest.yaml` and no `pack.yaml` | refused: `validation_failed`, holding `pack_unreadable` at `pack.yaml` (`PACK`) | pack-doctor |
+| An asset sidecar whose `path` names no payload the pack holds under `assets/` | refused: `validation_failed`, holding `asset` at the sidecar: `payload assets/<path> does not exist`, or `asset path '<path>' escapes the pack's assets/ root` (`PACK`) | pack-doctor |
+| A step enhancement whose `id` is not its file stem, that fills a slot more than once, or whose companion fragment does not exist | refused: `validation_failed`, holding `artifact_schema_error` at the enhancement's `#/id`, or `prompt_fragment_invalid` (`PACK`) | pack-doctor |
+| A step prompt slot that is malformed (an invalid id, declared twice, nested, an end marker with no start, an end marker closing another slot, no end marker) or that holds text | refused: `validation_failed`, holding `prompt_slot_malformed` or `prompt_slot_not_empty` (`PACK`). Under a descriptor with no `schema_version`, a slot holding text is a `prompt_slot_not_empty` warning, and the gate fails on it | pack-doctor |
+| A slot marker in a prompt fragment | refused: `validation_failed`, holding `prompt_fragment_invalid` (`PACK`) | pack-doctor |
+| An HTML comment that names `:start` or `:end` without ending in it (`<!-- see x:end of the list -->`), in a step prompt or a prompt fragment | accepted: the charter reads it as text | no one: retired by operator ruling `01M8SNNQNV1398X8HQ7T98XS26` |
+| A symbolic link in a pack, to a file or a directory, inside the pack or outside it | refused: `validation_failed`, holding `pack_entry_linked`: `<entry>: is a symbolic link; a pack holds no links` (`PACK`) | pack-doctor, and the schema pass's read guard |
 
 **Directive references.** The `code` of a `directive-references` entry in an agent profile is the directive's
 id, written `[<pack>::]DIRECTIVE_NNN`: bare for a directive of the profile's own pack (`DIRECTIVE_010`), and
@@ -375,21 +385,57 @@ The schema pass also keeps two per-pack house rules, a missing manifest and the 
 
 Everything else across packs is pack-doctor's, the agent-profile references and the `specializes_from` cycles
 included. These Python rules are retired:
-- the three agent-profile reference rules pack-doctor now refuses at `REFERENCES` (a bare reference only
-  another pack holds, a qualifier outside the `depends_on` closure, a named pack that does not hold the
-  reference). Each has a real-jar test of the refusal;
+- the three agent-profile reference rules pack-doctor now refuses at `REFERENCES` (a bare reference held
+  only by another pack of the closure, a qualifier outside the `depends_on` closure, a named pack that does
+  not hold the reference). Each has a real-jar test of the refusal;
 - by operator ruling `01M8M3NHYPEKR3B1NMKQ0C0SPE`, the two stricter agent-profile reference rules, which
   were never charter rules (charter
   [`kitty-specs/pack-doctor-coverage-01M7YMQK/research/rule-coverage.md`](https://github.com/spec-kitty/spec-kitty-charter/blob/acb4b140b0a69172556ad168fe66f54be82297d5/kitty-specs/pack-doctor-coverage-01M7YMQK/research/rule-coverage.md)
   row 6): a bare reference that no pack holds, and a reference qualified with the profile's own pack.
   pack-doctor accepts both;
+- by operator ruling `01M8SJ36Y18B648M35W63E3MEB`, which extends `01M8M3NHYPEKR3B1NMKQ0C0SPE`, the refusal
+  of a bare reference held only by a pack outside the writer's `depends_on` closure. pack-doctor accepts it;
 - by operator ruling `01M8M3NX792SNKX0EYTHMNTS36`, the `specializes_from` cycle rule. It pooled every pack's
   edges, so it also refused a cycle between packs that are never composed together. pack-doctor refuses a
-  cycle within one closure (`specialization_cycle`, at `RELATIONS`) and accepts one across closures.
+  cycle within one closure (`specialization_cycle`, at `RELATIONS`) and accepts one across closures;
+- by operator ruling `01M8SJ3BTTP00SNQ9Y8FGBC6WB`, the schema pass's per-file copies of charter rules (see
+  [The per-file rules](#the-per-file-rules));
+- by operator ruling `01M8SNNQNV1398X8HQ7T98XS26`, the slot-word comment rule. It refused an HTML comment that
+  names `:start` or `:end` without ending in it, in a step prompt or a prompt fragment. The charter takes a
+  comment as a slot marker only when its trimmed text ends in `:start` or `:end`, so it reads this one as
+  text, and pack-doctor accepts the pack.
 
 `RealPackDoctor` pins the charter's acceptance of each case the retired house rules refused that pack-doctor accepts. Its tests cite
 [spec-kitty/spec-kitty-charter#685](https://github.com/spec-kitty/spec-kitty-charter/issues/685), the charter
-issue both operator rulings asked for.
+issue the reference and cycle rulings asked for. A `--cross-pack` test checks that nothing is reported for
+an own-pack-qualified profile reference, a bare profile reference no pack holds, or a two-profile
+`specializes_from` cycle, so a retired rule cannot come back under another name.
+
+#### The per-file rules
+
+Operator ruling `01M8SJ3BTTP00SNQ9Y8FGBC6WB` retires the schema pass's copies of the per-file rules that
+pack-doctor's `PACK` check judges. Each copy was deleted after a `RealPackDoctor` test showed the pinned jar
+refuses the case, with the same pack without the fault as its control. These rules are now judged only by
+pack-doctor (see the rows in [What pack-doctor covers](#what-pack-doctor-covers-and-what-stays-here)):
+
+- a preset's `id` is its file stem: `artifact_schema_error` at `presets/<stem>.yaml#/id`;
+- a pack with a `README.md` or a `pack-manifest.yaml` has a `pack.yaml`: `pack_unreadable` at `pack.yaml`.
+  The pack-doctor gate also refuses any directory under `packs/` without a `pack.yaml`;
+- an asset sidecar names, by a `path` relative to `assets/`, a payload the pack holds: `asset`;
+- a step enhancement's `id` is its file stem, it fills each slot once, and each companion it names exists:
+  `artifact_schema_error` at `#/id`, and `prompt_fragment_invalid`;
+- a step prompt's slot markers are well formed and each slot is empty: `prompt_slot_malformed` and
+  `prompt_slot_not_empty` (a warning under a descriptor with no `schema_version`, on which the gate fails);
+- a prompt fragment holds no slot marker: `prompt_fragment_invalid`.
+
+#### The read guard
+
+The schema pass refuses a symbolic link in a pack, to a file or a directory, and any entry that is not a
+regular file or a directory. This is the pass's own read guard, not a house rule. Without it, the pass would
+follow a link to a file and read and validate the file it points at, outside the pack too, and would pass a link
+to a directory silently (decision
+`01M8SNNT5FWVS6TWVA55TCZC1W`, amended by `01M8SPC3274JKBSQ8Z3R0GWZ92`). pack-doctor refuses the same links at
+`PACK` as `pack_entry_linked`, which `test_a_symlinked_entry_is_refused_as_pack_entry_linked` pins.
 
 ### What the service owns
 
