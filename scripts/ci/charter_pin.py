@@ -136,7 +136,7 @@ def tag_commit(tag: str) -> str:
 
 #: The two jars of a ``service-v<version>`` release the lock pins, each beside a ``<jar>.sha256`` asset.
 SERVICE_JAR = "spec-kitty-charter-service-{version}.jar"
-PACK_DOCTOR_JAR = "pack-doctor-{version}.jar"  # the pack-doctor CLI (#345), on every release from service-v<next>
+PACK_DOCTOR_JAR = "pack-doctor-{version}.jar"  # the pack-doctor CLI (#345): only on releases cut after the charter added it
 
 
 def jar_digest(tag: str, jar: str = SERVICE_JAR) -> str:
