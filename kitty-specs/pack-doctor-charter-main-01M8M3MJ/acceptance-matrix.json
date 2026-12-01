@@ -138,10 +138,10 @@
       "criterion_id": "FR-014",
       "description": "The #357 curation records stay true (--check green, unaccounted rejects edge refused), and the release-bump wording names YAML and Markdown.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): apply_curation.py --root . --check -> exit 0; pytest kitty-specs/pack-doctor-alignment-01M88RH1/curation/test_apply_curation.py -> 48 passed; negative control on a git-archive copy (re-added procedure:issue-triage-pass -> planning-analysis::anti_pattern:child-ticket-checklist-in-the-epic-body rejects edge) -> exit 1 'no ledger row accounts for this rejects edge'; NI-002 diff vs f608be11 of the 5 anti-pattern files empty (read-only); release-bump wording 'YAML and Markdown only' in CHANGELOG.md l.104 and validate-a-pack.md l.504-507. Record ic02-curation.md",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:53:15.529948+00:00",
       "notes": "pytest kitty-specs/pack-doctor-alignment-01M88RH1/curation/test_apply_curation.py; `apply_curation.py --root . --check` exit 0; kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic02-curation.md; the changelog bump sentence."
     },
     {
