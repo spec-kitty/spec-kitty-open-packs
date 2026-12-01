@@ -16,7 +16,7 @@ The sources are the pre-spec squad (2026-11-29: researcher, architect and planne
 ## R2: The directive-code rewrite is mechanical, and valid at both pins
 
 - **Decision:** rewrite `[<pack>::]NNN` → `[<pack>::]DIRECTIVE_NNN` with the qualifier kept. Do not add the kind infix. This is delivered by PR #361 (decision `01M8S5Y6GQKTNWR9NJZGMYMV6V`).
-- **Writer parity:** `git diff f6f21e4c acb4b140` is empty for every file `remediate` writes through, so the restamp is identical at both pins.
+- **Writer parity, measured:** `remediate` at `f6f21e4c` and at `4a88dc66` leaves every pack byte-identical on #361's tree. The YAML emitter, the bindings and `Remediate` itself are unchanged between the pins. Read-side code changed (`FilesystemPackStore`, `StoreRead`, `FileSystemPackInspector`, `CompositionFactsBuilder`, `PackFileKind`), so the claim rests on the measurement. IC-04's `apply` reporting every pack unchanged (NFR-004) is the proof at the new pin.
 - **Rationale:**
   - **The schemas:**
     - Charter main's `agent-profile.schema.json` patterns `DirectiveRef.code` as `^([a-z0-9]+(-[a-z0-9]+)*::)?(directive:)?[A-Z][A-Z0-9_-]*$`.
@@ -50,7 +50,7 @@ The sources are the pre-spec squad (2026-11-29: researcher, architect and planne
 
 ## R5: The classifier mirror must follow #661
 
-- **Decision:** port #661's steps 3, 5 and 6 (the `classifier-cases.yaml` header) into `classify`, using the existing folded `_exact`. The conformance test asserts at least 100 cases, and 7 changelog paths not in the cases become house cases. `file-kinds.yaml` changed only in comments since `f6f21e4c`.
+- **Decision:** port #661's steps 3, 5 and 6 (the `classifier-cases.yaml` header) into `classify`, using the existing folded `_exact`. The conformance test asserts at least 100 cases, and the 7 changelog paths not in the cases (listed in plan IC-04) become house cases. `file-kinds.yaml` changed only in comments since `f6f21e4c`.
 - **Rationale:**
   - Charter main's `classifier-cases.yaml` holds 100 cases; at `f6f21e4c` it held 81.
   - Today's mirror under main's contract fails 18 of the 100, for example `core/assets/a.Directive.yaml`, `core/Assets/.DS_Store` and `core/Mission_Step_Contract.graph.yaml`.

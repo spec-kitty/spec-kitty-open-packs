@@ -82,8 +82,8 @@ kitty-specs/pack-doctor-charter-main-01M8M3MJ/
 ### Source Code (repository root)
 
 ```
-packs/<11 packs>/agent_profiles/*.agent.yaml     # FR-001: 24 files, directive codes only
-packs/<11 packs>/pack-manifest.yaml, packs/*.source.yaml, docs/packs/*.md   # FR-002: restamp and derive
+packs/<11 packs>/agent_profiles/*.agent.yaml     # FR-001: delivered by PR #361 (not in this Mission's diffs)
+packs/<11 packs>/pack-manifest.yaml, packs/*.source.yaml, docs/packs/*.md   # FR-002: delivered by PR #361
 charter.lock.yaml                                # FR-004
 scripts/ci/charter_pack_doctor.py                # FR-005: CHECKS, report_faults, judge_set, judge_invalid
 scripts/ci/validate_pack_schemas.py              # FR-007, FR-009, FR-010 retirements; FR-011 classify and _exact
@@ -120,8 +120,8 @@ Each IC writes its evidence to its own new file under `measurements/` (`ic02-*.m
 
 ### Prerequisite: PR #361 (FR-001, FR-002)
 
-- **Status:** delivered in its own PR, held as a draft by R2 pending S1.
-- **How #358 gets it:** `feat/pack-doctor-charter-main` merges #361's branch until #361 is on `main`.
+- **Status:** delivered in its own PR, ready on green (R2's hold dropped, decision `01M8S6WVJAGBM78QBN8NAT34G2`).
+- **How #358 gets it:** `feat/pack-doctor-charter-main` merges #361's branch while #361 is based on `f608be11`, and rebases onto it if #361 moves (C-010).
 - **Evidence** (the PR body, copied into `measurements/ic01-pr361.md` by IC-03): NFR-003 (24 files, 101 values), the old-pin gate, RealPackDoctor, the service check and validate-packs green at `f6f21e4c`, charter main 0 violations with five checks, and `remediate` idempotent at both pins.
 
 ### IC-02: Fold the #357 landing-review findings
@@ -137,7 +137,7 @@ Each IC writes its evidence to its own new file under `measurements/` (`ic02-*.m
 
 - **Requirements:** FR-005, the parts valid at both pins; US1 scenarios 2–4.
 - **Fault messages:** split by kind (missing, order, unknown). Today one message merges unknown and order.
-- **`skipped[].check`:** fail closed on a name outside `CLOSURE, REFERENCES, RELATIONS` (the charter's `skipped[].check` enum).
+- **`skipped[].check`:** fail closed on a name outside the pinned charter's enum. At `f6f21e4c` that is `CLOSURE, REFERENCES`; IC-04 widens it to add `RELATIONS`, so no tolerance for two pins is added.
 - **Noise:** when `problems` is non-empty, word the "did not run" line as a consequence, not a second fault.
 - **Tests:** the expected check list stays a literal. This lands green at `f6f21e4c`.
 
@@ -158,9 +158,9 @@ Each IC writes its evidence to its own new file under `measurements/` (`ic02-*.m
 
 - **Requirements:** FR-004, FR-005 (the pin-bound part), FR-006, FR-011, NFR-005; US1 scenarios 1 and 5; US5.
 - **Lock:** `charter_pin.py apply --commit acb4b140…`. It re-derives the manifests, digests and pack pages; after #361 the packs are expected unchanged.
-- **Gate:** `CHECKS` gains RELATIONS in the charter's order, and the full set requires all five.
+- **Gate:** `CHECKS` gains RELATIONS in the charter's order, the full set requires all five, and the `skipped[].check` enum gains `RELATIONS`.
 - **Real-jar tests:**
-  - **Profile-reference table:** `test_pack_doctor_does_not_yet_judge_agent_profile_references` becomes its final shape: a table of (list, reference, expected) driven through one `referencing(source, reference)` builder, with one clean run per source as the same-fixture positive control. Its 5 existing directive-reference rows flip to charter main's answers. IC-05 only appends rows to this table.
+  - **Profile-reference table:** `test_pack_doctor_does_not_yet_judge_agent_profile_references` becomes its final shape: a table of (list, reference, expected) driven through one `referencing(source, reference)` builder, with one clean run per source as the same-fixture positive control. Its 5 existing directive-reference rows flip to charter main's answers: 3 refusals, and 2 acceptances, `held-by-no-pack` (`NOWHERE_001`) and `own-pack-qualifier` (`top::T_001`). IC-05 only appends rows, or adds to those two rows.
   - **Other old-pin answers:** every other test that pinned one is flipped or re-measured, and none is deleted without a replacement.
   - **Missing tripwires:** add the two not yet present, the re-declared id at another level (a `level` parameter on `pack()`) and the bare DRG endpoint no pack resolves (a table row). That makes all five house rules tripwired.
 - **Classifier port (FR-011):** `_exact` and `classify` follow #661's steps 3, 5 and 6 in `classifier-cases.yaml`'s header:
@@ -168,7 +168,7 @@ Each IC writes its evidence to its own new file under `measurements/` (`ic02-*.m
   - step 5: retired by the lower-cased run;
   - step 6: the `ignored` exception now keyed to "mapped".
 
-  `ClassifierConformance` asserts at least 100 cases and matches `expect` and `rule`. The 7 changelog paths the cases do not cover become house cases citing the charter's packs changelog. The hand-written `classify` assertions in `tests/ci/test_validate_pack_schemas.py` (about lines 491–566) are retired where a conformance case covers them, and the rest are re-derived, so the pin's cases are the only oracle. IC-04 also owns the `classify` comment, written for the end state.
+  `ClassifierConformance` asserts at least 100 cases and matches `expect` and `rule`. The 7 changelog paths the cases do not cover become house cases citing the charter's packs changelog: `core/Mission_Types/a.directive.yaml`, `core/Missions/mission-steps/a.skill.yaml`, `core/glossaries/x.Glossary-Pack.yaml`, `core/templates/.A.Tactic.yaml`, `core/missions/plan/.A.Tactic.yaml`, `core/missions/plan/steps/.X.Prompt.md` and `core/missions/plan/templates/Plan-Field-Declaration.yaml`. The hand-written `classify` assertions in `tests/ci/test_validate_pack_schemas.py` (about lines 491–566) are retired where a conformance case covers them, and the rest are re-derived, so the pin's cases are the only oracle. IC-04 also owns the `classify` comment, written for the end state.
 - **Prose:** IC-04 owns the four-check prose in `validate-packs.yml` (about line 149) and `charter_pack_doctor.py` (about line 16), and the lock comments.
 - **Evidence:** `measurements/ic04-pin.md` holds the before-and-after classifier verdicts over the packs and valid fixtures.
 - **Why atomic:** the lock, `CHECKS`, the flipped real-jar tests and the classifier port are each valid at one pin only. One case, `core/Mission-Steps/plan/specify.md`, flips between the pins.
@@ -180,12 +180,12 @@ Each IC writes its evidence to its own new file under `measurements/` (`ic02-*.m
   - `profile_reference_violations`, `PROFILE_REFERENCE_FIELDS`, `_reference_keys` and `profile_references`. No profile-reference parser remains, so FR-009's kind-infix clause has nothing to apply to. Review asserts that a grep for these names in `scripts/` returns nothing.
   - `specialization_cycle_violations`.
   - Their own tests: `test_a_specializes_from_cycle…`, `test_a_long_specialization_chain…`, and the profile-reference tests and the `profile_file` helper in `CompositionChecks`.
-  - Rows 877 and 878 of `test_cross_pack_runs_every_house_rule`, and its profile fixture.
+  - Two rows of `test_cross_pack_runs_every_house_rule`, the `"specializes_from cycle among agent profiles: a -> b -> a"` row and the `"bare tactic reference 'nowhere-held' …"` row, and its profile fixture.
 - **Keep:** `split_qualifier`, `graph_edges`, `held_artifacts`, `cross_pack_violations` and `--cross-pack`. They serve the three pooled house rules.
 - **Append rows to IC-04's table:**
   - the other two lists (`collaboration.operating-procedures` and one tactic, toolguide or styleguide list);
   - the short codes `003` and `foundation::003` (`artifact_schema_error`);
-  - FR-008's two acceptances, citing #685, with a sibling refusal (REFERENCES having run is already asserted by `judge`).
+  - FR-008: add the #685 citation and a sibling refusal (`base::B_404` on the same profile) to IC-04's two existing acceptance rows. Add no new acceptance rows. `judge` already asserts that REFERENCES ran.
 - **Cycles:** a within-closure `specialization_cycle` refusal with a positive control. A cross-closure pin uses bare endpoints, asserts RELATIONS is in `checks`, and cites #685.
 - **Owns every in-code string describing what it deletes:** the `--cross-pack` help (it lists exactly the 3 rules `cross_pack_violations` runs), the `cross_pack_violations` docstring, and the comments naming the retired test.
 - **Optional:** a pooled `known` set may replace the per-pack `held` index, if those lines are already being rewritten.

@@ -45,3 +45,20 @@ The lenses were architect-alphonso, researcher-robbie and randy-reducer (refacto
 | C8 | LOW | The pooled `known` set. | accepted (optional) | IC-05 |
 | C9 | LOW | `judge`'s strict checks assertion is an assumption at the new pin. | accepted | IC-03 records a REFERENCES-refused set's checks |
 | C10 | LOW | The retired-test comment dangles between WPs. | accepted | IC-05 owns it (C3) |
+
+## Re-check of 338d22fe
+
+- **randy-reducer: READY once the FR-008 bullet is reworded.** Accepted:
+  - IC-04 flips the two existing acceptance rows, and IC-05 adds the #685 citation and a sibling refusal to them, with no new rows.
+  - The delete-list rows are anchored by content.
+  - IC-02b uses the pinned `skipped` enum, and IC-04 widens it.
+- **researcher-robbie: READY.** Optional LOWs, all accepted:
+  - IC-02b uses the pinned enum.
+  - The 7 changelog paths are named in IC-04.
+  - data-model item 2 points at #361's evidence.
+- **architect-alphonso: CHANGES REQUESTED.** Accepted:
+  - MED, the R2 hold against the AGENTS.md alignment rule: asked the operator, who dropped R2 (decision `01M8S6WVJAGBM78QBN8NAT34G2`). C-010 and the plan match the decision: #361 is ready on green, and #358 still waits for #361 to be on `main`, because it builds on that content.
+  - LOW: #361 is merged into `feat` only while based on `f608be11`; otherwise `feat` rebases onto it.
+  - LOW: IC-02b uses the pinned enum.
+  - LOW: R2 writer parity is restated as a measurement, with NFR-004 as the proof.
+  - LOW: the Source Code list marks FR-001 and FR-002's files as delivered by #361.

@@ -46,7 +46,7 @@ This Mission defines no new data. It changes how existing charter-owned shapes a
 
 The record holds the following sections, each with its command, jar commit, date and output (or a link to an attached file):
 1. A-1: `git diff 4a88dc66 acb4b140` over the charter's contracts and pack-doctor.
-2. US2 scenario 2: the old-pin Python schema pass over the rewritten tree.
+2. US2 scenario 2: delivered by PR #361 (the old-pin gate and schema pass green), recorded in `measurements/ic01-pr361.md`.
 3. pack-doctor at `acb4b140` over the full set: its checks, `skipped`, and problems by code, each with an owner.
 4. The service check at `acb4b140`: registration, composition and non-vacuity.
 5. The #356 census: enhancers, `excluding` keys, pack-name length, and `pack_reference_unqualified`.
