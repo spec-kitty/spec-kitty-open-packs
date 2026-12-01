@@ -1,20 +1,20 @@
 {
-  "event_count": 29,
-  "last_event_id": "01M8SEM9S7FQ85T2XTE524R8CP",
-  "materialized_at": "2026-12-01T18:42:15.975411+00:00",
+  "event_count": 30,
+  "last_event_id": "01M8SEMCEXYCBW4VZQ18MS1TA9",
+  "materialized_at": "2026-12-01T18:42:18.717722+00:00",
   "mission_number": "",
   "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
   "mission_type": "software-dev",
   "schema_version": 2,
   "summary": {
-    "approved": 4,
+    "approved": 5,
     "blocked": 0,
     "canceled": 0,
     "claimed": 0,
     "done": 0,
     "for_review": 0,
     "in_progress": 0,
-    "in_review": 1,
+    "in_review": 0,
     "planned": 0
   },
   "work_packages": {
@@ -157,15 +157,20 @@
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "claude::implementer-ivan",
-      "lane": "in_review",
-      "last_event_id": "01M8SEM9S7FQ85T2XTE524R8CP",
-      "last_transition_at": "2026-12-01T18:42:15.975411+00:00",
+      "lane": "approved",
+      "last_event_id": "01M8SEMCEXYCBW4VZQ18MS1TA9",
+      "last_transition_at": "2026-12-01T18:42:18.717722+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
         "- 2026-12-01T18:37:28Z – claude::implementer-ivan – shell_pid=32291 – Implemented by scribe-sally: 41420e62 (T021 guide: pin acb4b140 everywhere, five checks, coverage table, directive references [<pack>::]DIRECTIVE_NNN, the 5 house rules and the retirements with rulings and #685, YAML/Markdown bump), 37c4c6a7 (T022 contribute-a-pack section 5; docs/contracts/index.md unchanged: it says nothing about directive references), 00cfaa24 (T023 validate-packs.sh header, comments only), b5195584 (T024 [Unreleased]: headline pin, #361 sub-bullet, the new acb4b140 sub-bullet with What to do, no version bump). Extra edits: the Deferred sub-bullet and the #343 sentence (C-007), and two guide sentences that stated retired facts. Gates: docs freshness, vocabulary (0 findings), gen_pack_reference --check (no drift), tests/docs 50 OK; validate-packs exit 0 and tests/ci 363 OK with CHARTER_CONTRACT_DIR (the sandbox got a 404 fetching the contract). Greps for f6f21e4c and four checks empty.",
         "Ready for review"
       ],
       "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://pack-doctor-charter-main-01M8M3MJ/WP05-docs-and-changelog/review-cycle-1.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
       "role": "reviewer",
       "shell_pid": 32291,
       "shell_pid_created_at": "1796149801.29",
