@@ -556,14 +556,13 @@ def parse_markdown(text: str) -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- prompt slots and fragments (ADR-0066)
 # A prompt's slot grammar and a fragment's markers are pack-doctor's PACK check (prompt_slot_malformed,
-# prompt_slot_not_empty, prompt_fragment_invalid; ruling 01M8SJ3BTTP00SNQ9Y8FGBC6WB). The schema pass reads the slots a
-# prompt declares for the C38 house rule, and keeps the one check below, which the charter does not judge.
+# prompt_slot_not_empty, prompt_fragment_invalid; ruling 01M8SJ3BTTP00SNQ9Y8FGBC6WB). The schema pass only reads the
+# slots a prompt declares, for the C38 house rule. A comment that names :start or :end mid-text is text to the charter,
+# which accepts it (ruling 01M8SNNQNV1398X8HQ7T98XS26).
 
 SLOT_ID = re.compile(r"[a-z][a-z0-9-]*:[a-z][a-z0-9-]*")
 _HTML_COMMENT = re.compile(r"<!--(.*?)-->", re.DOTALL)
 _SLOT_COMMENT = re.compile(r"\s*(\S+):(start|end)\s*")
-_SLOT_LIKE = re.compile(r":(?:start|end)\b")
-_MARKER_SUFFIXES = (":start", ":end")
 
 
 def declared_prompt_slots(text: str) -> set[str]:
@@ -574,20 +573,6 @@ def declared_prompt_slots(text: str) -> set[str]:
         if match is not None and match.group(2) == "start" and SLOT_ID.fullmatch(match.group(1)):
             slots.add(match.group(1))
     return slots
-
-
-# Not judged by pack-doctor at acb4b140: a house rule; needs an operator ruling. The charter's marker candidate is a
-# comment whose trimmed content ends in :start or :end (PromptSlots), so a comment that names one mid-text is text to
-# it, in a prompt and in a fragment, and the jar accepts the pack (RealPackDoctor pins that). The schema pass refuses it.
-def slot_word_comments(text: str) -> list[tuple[int, str]]:
-    """(line, comment) of each HTML comment that names a slot marker suffix (``:start``, ``:end``) without ending in
-    one, which the charter reads as text, not as a marker."""
-    found = []
-    for comment in _HTML_COMMENT.finditer(text):
-        body = comment.group(1).strip()
-        if _SLOT_LIKE.search(body) and not body.endswith(_MARKER_SUFFIXES):
-            found.append((text.count("\n", 0, comment.start()) + 1, comment.group(0)))
-    return found
 
 
 # --------------------------------------------------------------------------- validation
@@ -952,12 +937,6 @@ def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
         for error in errors:
             where = "/" + "/".join(str(part) for part in error.absolute_path)
             report.violations.append(f"{relative}: {rule.schema} schema at {where}: {_short(error.message)}")
-        if rule.schema == "mission-step-prompt":
-            report.violations += [f"{relative}: prompt_slot_malformed at line {line}: malformed slot marker {comment!r}"
-                                  for line, comment in slot_word_comments(text)]
-        elif rule.schema == "prompt-fragment":
-            report.violations += [f"{relative}: prompt_fragment_invalid at line {line}: a fragment cannot declare or fill a slot"
-                                  for line, _ in slot_word_comments(text)]
         if inside == MANIFEST_NAME and rule.schema == "pack-manifest" and not errors:
             manifest = document
     # House rule (not a charter rule): decision 01M8HRXNHS6BR5NMN4JDW7FC7X. Every pack and valid fixture carries the

@@ -22,18 +22,16 @@ SPDD_ID = "01M6Y9ACNAAD96XPNQS0XWP2FF"
 
 class PromptSlotValidation(unittest.TestCase):
     # The slot grammar is pack-doctor's (RealPackDoctor.test_a_malformed_or_filled_prompt_slot_is_refused_at_pack); the
-    # schema pass reads the declared slots for the C38 house rule and keeps one check the charter does not judge.
+    # schema pass reads the declared slots for the C38 house rule only.
     def test_empty_slot_is_declared(self) -> None:
         prompt = "before\n<!-- spdd:reasons-block:start -->\n \t\n<!-- spdd:reasons-block:end -->\nafter\n"
         self.assertEqual(validator.declared_prompt_slots(prompt), {"spdd:reasons-block"})
-        self.assertEqual(validator.slot_word_comments(prompt), [])
 
-    def test_only_a_comment_naming_a_slot_suffix_mid_text_is_a_slot_word(self) -> None:
-        # Not judged by pack-doctor at acb4b140 (a house rule pending an operator ruling): the charter reads such a
-        # comment as text. A comment ending in the suffix is a marker candidate, which the charter judges, valid or not.
-        text = ("<!-- see x:end of the list -->\n<!-- x:start. -->\n<!-- SPDD:x:start -->\n<!-- a b:end -->\n"
-                "<!-- x:a:start -->\n<!-- x:a:end -->\n<!-- decision_id: x -->\n<!-- x:started -->\n")
-        self.assertEqual(validator.slot_word_comments(text), [(1, "<!-- see x:end of the list -->"), (2, "<!-- x:start. -->")])
+    def test_a_comment_naming_a_slot_suffix_mid_text_declares_no_slot(self) -> None:
+        # The charter reads it as text and accepts it (ruling 01M8SNNQNV1398X8HQ7T98XS26;
+        # RealPackDoctor.test_a_slot_word_inside_a_comment_is_accepted_by_the_charter).
+        text = "<!-- see x:start of the list -->\n<!-- x:start. -->\n<!-- x:a:start -->\n<!-- x:a:end -->\n"
+        self.assertEqual(validator.declared_prompt_slots(text), {"x:a"})
 
 
 class PromptFragmentValidation(unittest.TestCase):
@@ -46,7 +44,6 @@ class PromptFragmentValidation(unittest.TestCase):
         text = "\n### REASONS Guidance\n\nKeep the canvas current.\n\n"
         model = validator.parse_markdown(text)
         self.assertEqual(list(self.schema_validator.iter_errors(model)), [])
-        self.assertEqual(validator.slot_word_comments(text), [])
 
     def test_a_blank_fragment_or_one_with_frontmatter_is_refused_by_its_schema(self) -> None:
         # A slot marker in a fragment is pack-doctor's prompt_fragment_invalid
