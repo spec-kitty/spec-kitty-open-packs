@@ -187,6 +187,30 @@
       "status": "resolved",
       "step_id": null,
       "summary_json": null
+    },
+    {
+      "created_at": "2026-12-01T16:10:23.127301Z",
+      "decision_id": "01M8S5Y6GQKTNWR9NJZGMYMV6V",
+      "final_answer": "Confirm split as described: a new branch off main carries only the rewrite plus a restamp with the pinned f6f21e4c remediate, so it passes main's old-pin gate; the main-pin answer (acb4b140/4a88dc66 jar) is shown in its PR body. Signed, changelog in the unreleased entry, Refs #356 and Refs #343 only, its own adversarial review comment, ready on green, dispatcher told. #358 rebases on top; the Mission's FR-001/FR-002 are delivered by that PR.",
+      "input_key": "split_rewrite_pr",
+      "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",
+      "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Confirm split as described",
+        "Confirm, restamp at acb4b140",
+        "Don't split"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "Split FR-001 (the directive-code rewrite) and FR-002 (restamp) out into their own PR to main, landed first (operator ruling I0 relayed by the dispatcher, 2026-12-01: charter main's GET /offering answers 500 pack_unreadable until the short codes are rewritten)?",
+      "rationale": null,
+      "resolved_at": "2026-12-01T16:10:25.972680Z",
+      "resolved_by": "operator (relayed by the dispatcher as I0, confirmed in the implementer session)",
+      "slot_key": "plan.landing.split_rewrite_pr",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
     }
   ],
   "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",

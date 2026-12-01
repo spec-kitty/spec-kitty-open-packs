@@ -17,7 +17,7 @@ This Mission defines no new data. It changes how existing charter-owned shapes a
 |---|---|
 | top-level keys | exactly `tool, inputs, checks, packs, skipped, problems, summary` (unchanged) |
 | `checks` | an ordered subsequence of `PACK, CLOSURE, REFERENCES, RELATIONS, ROUND_TRIP`. The full set lists all five. An invalid fixture's run may list a subset. |
-| `skipped[].check` | one of the five names. For the full set, `skipped` is empty. |
+| `skipped[].check` | one of `CLOSURE`, `REFERENCES`, `RELATIONS` (the charter's enum). `skipped` is absent when empty; for the full set it is absent. |
 | `problems`, `skipped` | lists (a non-list fails closed; #357 landing) |
 | `summary.exit_code` | equals the process exit |
 
@@ -42,7 +42,7 @@ This Mission defines no new data. It changes how existing charter-owned shapes a
 - `unlisted_nodes` (`01M8BMA8`);
 - a missing manifest (`01M8HRXN`).
 
-## Measurement record (`measurements/charter-main.md`)
+## Measurement records (`measurements/`, one new file per IC)
 
 The record holds the following sections, each with its command, jar commit, date and output (or a link to an attached file):
 1. A-1: `git diff 4a88dc66 acb4b140` over the charter's contracts and pack-doctor.

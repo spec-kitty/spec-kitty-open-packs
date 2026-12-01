@@ -12,6 +12,8 @@ unset GITHUB_TOKEN             # a session token makes raw.githubusercontent ans
 ```bash
 bash scripts/ci/charter_pack_doctor_jar.sh       # pack-doctor jar at charter.lock.yaml's commit
 # service jar: the path validate-packs.yml's "Charter service validation" job uses
+# before the pin moves (IC-03): build both from a scratch clone of charter main at acb4b140
+#   (./gradlew :pack-doctor:packDoctorJar :deployable:bootJar), and record the commit
 ```
 
 ## The gate and the real-jar tests
@@ -26,7 +28,7 @@ python3 scripts/ci/charter_service_check.py --jar <service.jar>
 
 ```bash
 bash scripts/ci/validate-packs.sh
-python3 -m pytest tests/ci tests/docs tests/vocabulary -q
+for d in tests/release tests/vocabulary tests/ci tests/docs tests/assets; do python3 -m unittest discover -s $d; done   # as the gate runs them
 bash scripts/ci/check-pack-digests.sh
 python3 scripts/ci/check_vocabulary.py
 python3 scripts/docs/check_docs_freshness.py --base origin/main

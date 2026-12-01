@@ -20,6 +20,21 @@ exceptions:
   - path: "scripts/ci/validate-packs.sh"
     action: manual_review
     reason: "Its header names the gate's checks and the house rules (FR-012); no category matches a shell file, and every change is reviewed per WP"
+  - path: "packs/foundation/anti_patterns/storage-or-wire-format-on-domain-types.anti-pattern.yaml"
+    action: do_not_change
+    reason: "C-009: restored by #357's landing; FR-014 makes the ledger row follow it"
+  - path: "packs/foundation/anti_patterns/unowned-asynchronous-work.anti-pattern.yaml"
+    action: do_not_change
+    reason: "C-009"
+  - path: "packs/testing/anti_patterns/multiple-whens-in-one-scenario.anti-pattern.yaml"
+    action: do_not_change
+    reason: "C-009"
+  - path: "packs/testing/anti_patterns/shared-mutable-state-between-scenarios.anti-pattern.yaml"
+    action: do_not_change
+    reason: "C-009"
+  - path: "packs/internal/anti_patterns/rewriting-history-to-make-every-commit-green.anti-pattern.yaml"
+    action: do_not_change
+    reason: "C-009"
   - path: "tests/fixtures/invalid/**"
     action: do_not_change
     reason: "C-009: the invalid fixtures and their expected-code files stay byte-identical to f608be11 unless the operator rules otherwise"
@@ -32,9 +47,12 @@ exceptions:
   - path: "kitty-specs/pack-doctor-alignment-01M88RH1/curation/**"
     action: manual_review
     reason: "FR-014: the previous Mission's ledger rows follow their restored files, and apply_curation.py --check gains the source-scoped orphan-edge rule"
+  - path: "kitty-specs/pack-doctor-charter-main-01M8M3MJ/**"
+    action: manual_review
+    reason: "This Mission's own records: a WP may modify its task file or plan; each IC's evidence is a new file under measurements/"
   - path: "kitty-specs/**"
     action: do_not_change
-    reason: "Past missions' records; this Mission's own records are exempt as its bookkeeping"
+    reason: "Past missions' records; only the previous Mission's curation folder (above) is editable, for FR-014"
   - path: "kitty-ops/**"
     action: do_not_change
     reason: "Op records are history"

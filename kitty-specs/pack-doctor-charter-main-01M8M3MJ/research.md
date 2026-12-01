@@ -8,13 +8,15 @@ The sources are the pre-spec squad (2026-11-29: researcher, architect and planne
 - **Rationale:**
   - `git diff --stat 4a88dc66 acb4b140` touches four files, all #677 (`RegistrationJobs.java`, `SlowUploadTest.java`, an ADR-0065 note and an Op record). It changes no contract, schema or pack-doctor.
   - The nightly builds charter `main`, so pinning HEAD lets the nightly go green after merge.
+  - **Consequence:** a lock with no `release_tag` is never replaced by the release track (`charter-track.yml`). The pin moves by hand until a `service-v*` release carries pack-doctor (#345 follow-up), and the nightly stays green only while charter `main`'s later commits are pack-neutral.
 - **Alternatives:**
   - `4a88dc66` exactly: the nightly would still build a newer main.
   - Waiting for a `service-v*` release: none exists past `rc.3`.
 
 ## R2: The directive-code rewrite is mechanical, and valid at both pins
 
-- **Decision:** rewrite `[<pack>::]NNN` → `[<pack>::]DIRECTIVE_NNN` with the qualifier kept. Do not add the kind infix.
+- **Decision:** rewrite `[<pack>::]NNN` → `[<pack>::]DIRECTIVE_NNN` with the qualifier kept. Do not add the kind infix. This is delivered by PR #361 (decision `01M8S5Y6GQKTNWR9NJZGMYMV6V`).
+- **Writer parity:** `git diff f6f21e4c acb4b140` is empty for every file `remediate` writes through, so the restamp is identical at both pins.
 - **Rationale:**
   - **The schemas:**
     - Charter main's `agent-profile.schema.json` patterns `DirectiveRef.code` as `^([a-z0-9]+(-[a-z0-9]+)*::)?(directive:)?[A-Z][A-Z0-9_-]*$`.
@@ -33,7 +35,8 @@ The sources are the pre-spec squad (2026-11-29: researcher, architect and planne
   - `REPORT_KEYS` is unchanged.
 - **Rationale:**
   - Charter main's `PackDoctorReport.yaml` adds RELATIONS to `checks.enum` and `skipped[].check.enum`, and raises `checks.maxItems` from 4 to 5. The top-level keys are unchanged.
-  - RELATIONS "is listed in `checks` only when at least one root was judged" (change note `2026-11-27-pack-doctor-judges-relations.md`).
+  - RELATIONS "is listed in `checks` only when at least one root was judged" (`docs/guides/check-packs.md`; the change note `2026-11-27-pack-doctor-judges-relations.md` says "listed only when at least one root was judged").
+  - `skipped[].check` is one of `CLOSURE`, `REFERENCES` or `RELATIONS`, and `skipped` is absent when empty (`ReportWriter`). A clean full set always lists all five checks, because every pack is a root.
   - On the invalid fixtures at `4a88dc66`, RELATIONS appears in `skipped` or is absent.
 - **Alternative:** a gate that tolerates either pin. Rejected, because it weakens fail-closed.
 
@@ -47,7 +50,7 @@ The sources are the pre-spec squad (2026-11-29: researcher, architect and planne
 
 ## R5: The classifier mirror must follow #661
 
-- **Decision:** port the lower-case run into `_exact` and `classify`. The conformance test asserts at least 100 cases.
+- **Decision:** port #661's steps 3, 5 and 6 (the `classifier-cases.yaml` header) into `classify`, using the existing folded `_exact`. The conformance test asserts at least 100 cases, and 7 changelog paths not in the cases become house cases. `file-kinds.yaml` changed only in comments since `f6f21e4c`.
 - **Rationale:**
   - Charter main's `classifier-cases.yaml` holds 100 cases; at `f6f21e4c` it held 81.
   - Today's mirror under main's contract fails 18 of the 100, for example `core/assets/a.Directive.yaml`, `core/Assets/.DS_Store` and `core/Mission_Step_Contract.graph.yaml`.
@@ -59,7 +62,7 @@ The sources are the pre-spec squad (2026-11-29: researcher, architect and planne
 - **Decision:** retire all five branches.
   - **The three copies:** the charter now refuses them (`pack_reference_unqualified`, `_pack_missing`, `_artifact_missing`; ADR-0064 d11; `check-packs.md` "Check what registration checks" item 2).
   - **The two house rules:** retired by operator ruling `01M8M3NHYPEKR3B1NMKQ0C0SPE`. Their acceptance is pinned, citing spec-kitty/spec-kitty-charter#685.
-- **Rationale:** C-003. The proofs cover three lists: directive references, operating procedures, and one tactic, toolguide or styleguide list. Charter main's `AgentProfile.selectionEntries` judges all five lists, and operating procedures take a separate path.
+- **Rationale:** C-003. The proofs cover three lists: directive references, operating procedures, and one tactic, toolguide or styleguide list. `AgentProfile.selectionEntries` lists all five, plus `excluding` values. All are judged on one path (`writtenReferences` → `CompositionFactsBuilder` → `PackRulesets.references`). Operating procedures differ in how they are read (a nested `collaboration` mapping), in their schema pattern, and in rebasing on merge.
 - **Note:** after retirement, a bare reference held only outside the closure is accepted. This is recorded in #685.
 
 ## R7: Retiring the specialization-cycle rule
@@ -70,6 +73,7 @@ The sources are the pre-spec squad (2026-11-29: researcher, architect and planne
 - **Rationale:**
   - Charter #632 (`db7c8327`) has `pack-doctor validate --full` judge `specialization_cycle` per closure.
   - Per `check-packs.md`, a cycle a dependent closes across its dependency is found from the dependent's root. A cycle across packs that are never in one closure exists only when ids are pooled unqualified.
+  - **Predicted answer**, from `ComposedRelations.specializations()`, which builds per closure: clean (exit 0, RELATIONS in `checks`, no problem). The test uses bare endpoints, because a qualified endpoint outside the closure is refused by REFERENCES first, and then RELATIONS never judges that root.
 
 ## R8: The #357 landing-review fixes
 
