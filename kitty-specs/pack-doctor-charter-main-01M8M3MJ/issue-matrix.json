@@ -133,7 +133,7 @@
       "wp": null
     },
     "#639": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "spec-kitty/spec-kitty-charter#639, cited for context; the charter owns it",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -141,7 +141,7 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
+      "verdict": "not-applicable",
       "wp": null
     },
     "#661": {
