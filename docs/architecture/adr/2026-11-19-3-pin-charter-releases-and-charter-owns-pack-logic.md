@@ -2,7 +2,7 @@
 title: 'ADR: The packs pin a charter release, and the charter owns the pack logic'
 description: The packs pin a charter release by default and charter main only on demand, superseding the 2026-11-16 lockstep; the charter owns the pack logic.
 doc_status: active
-updated: '2026-11-20'
+updated: '2026-12-01'
 related:
 - guides/validate-a-pack
 - plans/roadmap
@@ -182,3 +182,30 @@ the round trip.
   infrastructure skip (rc.3 crashes on a malformed `pack_version`: spec-kitty-charter#624).
 * Where pack-check is weaker than this repository's own rules, those rules stay. The guide lists them:
   [What pack-check covers and what stays here](../../guides/validate-a-pack.md#what-pack-check-covers-and-what-stays-here).
+
+## Amendment 2026-12-01: the charter's answer is the rule, also where it is weaker
+
+Mission `pack-doctor-charter-main-01M8M3MJ` (PR #358) moves the gate to charter `main` at `acb4b140`, where pack-doctor
+judges agent-profile references and specialization cycles. This amendment supersedes R32's second bullet ("Where
+pack-check is weaker than this repository's own rules, those rules stay") for the cases below. R32's first bullet stands.
+
+**Operator rulings (2026-11-29 and 2026-12-01).** For each case, pack-doctor's answer is the rule, and the Python copy
+is retired.
+* A bare agent-profile reference that no pack holds, and one qualified with the profile's own pack, are accepted
+  (ruling `01M8M3NHYPEKR3B1NMKQ0C0SPE`). So is a bare reference held only by a pack outside the writer's
+  `depends_on` closure (ruling `01M8SJ36Y18B648M35W63E3MEB`, which extends it).
+* A `specializes_from` cycle is refused within one closure (`specialization_cycle`); a cycle across closures, which
+  the pooled Python rule refused, is accepted (ruling `01M8M3NX792SNKX0EYTHMNTS36`).
+* The schema pass's per-file copies of rules pack-doctor's `PACK` check judges retire once a real-jar test proves the
+  refusal (ruling `01M8SJ3BTTP00SNQ9Y8FGBC6WB`).
+
+**Why.** The charter owns the pack logic (this ADR's ownership ruling). A stricter local copy makes a pack that the
+charter accepts fail only here, and it has to be kept in step with the charter by hand.
+
+**Confirmation.**
+* Each retired rule has a real-jar test in `tests/ci/test_charter_pack_doctor.py` that pins the charter's answer.
+* Each acceptance test cites spec-kitty/spec-kitty-charter#685, which asks whether REFERENCES should be stricter.
+  When the charter becomes stricter, those tests turn red, and the charter's new answer is the rule.
+* The rules the schema pass keeps are the house rules the charter leaves to this repository. The guide lists them,
+  with their rulings: [The house rules](../../guides/validate-a-pack.md#the-house-rules). R32's link now resolves to
+  [What pack-doctor covers and what stays here](../../guides/validate-a-pack.md#what-pack-doctor-covers-and-what-stays-here).
