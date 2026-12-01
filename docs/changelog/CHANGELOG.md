@@ -58,6 +58,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
       qualified with the profile's own pack) retire by operator ruling `01M8M3NHYPEKR3B1NMKQ0C0SPE`, and the
       pooled cycle rule by operator ruling `01M8M3NX792SNKX0EYTHMNTS36`. pack-doctor accepts those cases
       (spec-kitty/spec-kitty-charter#685), so a cycle between packs that are never in one closure now passes.
+      A bare profile reference held only by a pack outside the writer's `depends_on` closure is accepted too:
+      operator ruling `01M8SJ36Y18B648M35W63E3MEB` extends `01M8M3NHYPEKR3B1NMKQ0C0SPE` to it (#685).
+      pack-doctor refuses a bare reference only when it is held only by another pack of the closure.
+    - **Retired per-file copies.** By operator ruling `01M8SJ3BTTP00SNQ9Y8FGBC6WB`, the schema pass no
+      longer repeats the per-file rules pack-doctor judges at `PACK`. Each copy was deleted after a real-jar
+      test of the refusal: a preset `id` that is not its file stem (`artifact_schema_error`), a pack with a
+      `README.md` or a manifest and no `pack.yaml` (`pack_unreadable`), an asset sidecar naming no payload
+      the pack holds (`asset`), a step enhancement's `id`, repeated slot or missing companion
+      (`artifact_schema_error`, `prompt_fragment_invalid`), a malformed or filled prompt slot
+      (`prompt_slot_malformed`, `prompt_slot_not_empty`) and a slot marker in a prompt fragment
+      (`prompt_fragment_invalid`). The slot-word comment rule, which refused an HTML comment naming `:start`
+      or `:end` without ending in it, retires by operator ruling `01M8SNNQNV1398X8HQ7T98XS26`: the charter
+      reads such a comment as text and accepts the pack. The schema pass keeps its refusal of a symbolic
+      link as its read guard, not as a house rule (decision `01M8SNNT5FWVS6TWVA55TCZC1W`, amended by
+      `01M8SPC3274JKBSQ8Z3R0GWZ92`); pack-doctor refuses a link as `pack_entry_linked`.
     - **The house rules that remain.** `--cross-pack` judges three: an id declared at another level
       (ADR-0053 decision 6), a bare DRG endpoint that resolves to no node (DIV-007) and an undeclared
       prompt-fragment slot (C38). The schema pass judges two per pack: a missing manifest and a graph node no
