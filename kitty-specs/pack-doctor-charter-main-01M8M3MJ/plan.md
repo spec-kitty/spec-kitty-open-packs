@@ -184,8 +184,8 @@ Each IC writes its evidence to its own new file under `measurements/` (`ic02-*.m
 - **Keep:** `split_qualifier`, `graph_edges`, `held_artifacts`, `cross_pack_violations` and `--cross-pack`. They serve the three pooled house rules.
 - **Append rows to IC-04's table:**
   - the other two lists (`collaboration.operating-procedures` and one tactic, toolguide or styleguide list);
-  - the short codes `003` and `foundation::003` (`artifact_schema_error`);
-  - FR-008: add the #685 citation and a sibling refusal (`base::B_404` on the same profile) to IC-04's two existing acceptance rows. Add no new acceptance rows. `judge` already asserts that REFERENCES ran.
+  - the short codes `003` and `base::003` (`artifact_schema_error`). The fixture has no `foundation` pack, so `base::003` stands in for the spec's `foundation::003` form;
+  - FR-008: add the #685 citation and a sibling refusal (`base::B_404` on the same profile) to IC-04's two existing acceptance rows. Add no new acceptance rows. With the sibling present, those rows expect `assert_refused(pack_reference_artifact_missing, <the sibling's pointer>)`: exactly one problem, the sibling's, which shows the acceptance. `judge` already asserts that REFERENCES ran.
 - **Cycles:** a within-closure `specialization_cycle` refusal with a positive control. A cross-closure pin uses bare endpoints, asserts RELATIONS is in `checks`, and cites #685.
 - **Owns every in-code string describing what it deletes:** the `--cross-pack` help (it lists exactly the 3 rules `cross_pack_violations` runs), the `cross_pack_violations` docstring, and the comments naming the retired test.
 - **Optional:** a pooled `known` set may replace the per-pack `held` index, if those lines are already being rewritten.

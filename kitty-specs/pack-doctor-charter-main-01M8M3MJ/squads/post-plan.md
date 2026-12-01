@@ -62,3 +62,4 @@ The lenses were architect-alphonso, researcher-robbie and randy-reducer (refacto
   - LOW: IC-02b uses the pinned enum.
   - LOW: R2 writer parity is restated as a measurement, with NFR-004 as the proof.
   - LOW: the Source Code list marks FR-001 and FR-002's files as delivered by #361.
+- randy-reducer and architect-alphonso: READY at cb018d65. Notes for the task writer are folded into IC-05: the acceptance rows with a sibling expect exactly one problem, and the short-code row uses `base::003`.
