@@ -1,7 +1,7 @@
 {
-  "event_count": 27,
-  "last_event_id": "01M8SDY5QH11XRT2TZ5ACR3XXD",
-  "materialized_at": "2026-12-01T18:30:10.892255+00:00",
+  "event_count": 28,
+  "last_event_id": "01M8SEBQ0SH7YSGRGF8VE4G9S7",
+  "materialized_at": "2026-12-01T18:37:34.617728+00:00",
   "mission_number": "",
   "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
   "mission_type": "software-dev",
@@ -12,8 +12,8 @@
     "canceled": 0,
     "claimed": 0,
     "done": 0,
-    "for_review": 0,
-    "in_progress": 1,
+    "for_review": 1,
+    "in_progress": 0,
     "in_review": 0,
     "planned": 0
   },
@@ -157,10 +157,13 @@
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "claude::implementer-ivan",
-      "lane": "in_progress",
-      "last_event_id": "01M8SDY5QH11XRT2TZ5ACR3XXD",
-      "last_transition_at": "2026-12-01T18:30:10.892255+00:00",
+      "lane": "for_review",
+      "last_event_id": "01M8SEBQ0SH7YSGRGF8VE4G9S7",
+      "last_transition_at": "2026-12-01T18:37:34.617728+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "- 2026-12-01T18:37:28Z – claude::implementer-ivan – shell_pid=32291 – Implemented by scribe-sally: 41420e62 (T021 guide: pin acb4b140 everywhere, five checks, coverage table, directive references [<pack>::]DIRECTIVE_NNN, the 5 house rules and the retirements with rulings and #685, YAML/Markdown bump), 37c4c6a7 (T022 contribute-a-pack section 5; docs/contracts/index.md unchanged: it says nothing about directive references), 00cfaa24 (T023 validate-packs.sh header, comments only), b5195584 (T024 [Unreleased]: headline pin, #361 sub-bullet, the new acb4b140 sub-bullet with What to do, no version bump). Extra edits: the Deferred sub-bullet and the #343 sentence (C-007), and two guide sentences that stated retired facts. Gates: docs freshness, vocabulary (0 findings), gen_pack_reference --check (no drift), tests/docs 50 OK; validate-packs exit 0 and tests/ci 363 OK with CHARTER_CONTRACT_DIR (the sandbox got a 404 fetching the contract). Greps for f6f21e4c and four checks empty."
+      ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
       "shell_pid": 32291,
