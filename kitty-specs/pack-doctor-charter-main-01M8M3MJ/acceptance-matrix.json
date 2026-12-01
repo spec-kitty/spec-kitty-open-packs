@@ -28,10 +28,10 @@
       "criterion_id": "FR-003",
       "description": "charter main's pack-doctor and service check are run over the rewritten tree before the pin moves, with an owner per problem, 0 pack_reference_unqualified, and the round_trip_red answer.",
       "proof_type": "manual_qa",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "Re-ran ic03's commands on lane-c (pin moved, packs unchanged since ebfc6ec1 per rederive): java -jar <acb4b140 pack-doctor> validate --pack <20 roots> --round-trip --full -> exit 0, checks [PACK, CLOSURE, REFERENCES, RELATIONS, ROUND_TRIP], skipped absent, summary {packs: 20, violations: 0, warnings: 19 file_not_held}, 0 problems (so no owner needed; 0 pack_reference_unqualified; 0 round_trip_red); charter_service_check.py --jar <acb4b140 service> exit 0. Jar sha256s match ic03 (1a9aea27..., 42c11744...). Record measurements/ic03-charter-main.md (commands, jar commit and sha256, census, owners)",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:52:22.179242+00:00",
       "notes": "[evidenced-by-run] kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic03-charter-main.md (WP02): commands, jar commit and sha256, outputs, census."
     },
     {
