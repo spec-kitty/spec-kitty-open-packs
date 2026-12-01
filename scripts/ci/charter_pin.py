@@ -284,8 +284,9 @@ def remediate(jar: str, packs: list[str], allow_red: bool = False) -> dict[str, 
         print(done.stdout, file=sys.stderr)
         if not allow_red:
             raise PinError(f"pack-doctor remediate exited 1 (refused: {', '.join(refused) or 'none'}): the restamped "
-                           "tree is red. The new lock and the other packs' restamp are already written: restore the "
-                           "tree with `git checkout -- . && git clean -fd packs tests/fixtures/valid` before retrying")
+                           "tree is red. The new lock and the other packs' restamp are already written: put them back with "
+                           "`git restore -- charter.lock.yaml packs tests/fixtures/valid`, then delete only the files "
+                           "`git status --short packs tests/fixtures/valid` lists that the restamp added, before retrying")
         print(f"::warning::charter_pin.py: pack-doctor remediate exited 1 (refused: {', '.join(refused) or 'none'}); "
               "the gate judges the tree it left", file=sys.stderr)
     return outcomes
