@@ -168,10 +168,10 @@
       "criterion_id": "NFR-003",
       "description": "Exactly the code rewrite: 24 files and 101 values differ from f608be11, each [q::]NNN -> [q::]DIRECTIVE_NNN.",
       "proof_type": "manual_qa",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "Re-ran ic01's YAML-load comparison script (copied verbatim from measurements/ic01-pr361.md) in lane-c 90a1debf against f608be11 -> '24 files, 101 values changed against f608be11; 0 change(s) that are not [q::]NNN -> [q::]DIRECTIVE_NNN', exit 0",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:53:30.350153+00:00",
       "notes": "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md (the YAML-load comparison script and its output)."
     },
     {
