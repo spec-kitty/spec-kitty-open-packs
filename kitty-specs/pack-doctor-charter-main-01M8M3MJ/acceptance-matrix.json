@@ -58,10 +58,10 @@
       "criterion_id": "FR-006",
       "description": "RealPackDoctor tests charter main's real answers, and every remaining house rule has a tripwire.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): PACK_DOCTOR_JAR=<acb4b140 pack-doctor> unittest discover -s tests/ci -> OK, no skips; 20 RealPackDoctor tests ok incl. test_agent_profile_references_are_judged_by_pack_doctor, test_house_rules_are_left_to_open_packs, test_an_undeclared_prompt_slot_is_left_to_open_packs, test_a_graph_node_no_file_declares_is_left_to_open_packs, test_a_pack_without_a_manifest_is_left_to_open_packs",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:52:37.105965+00:00",
       "notes": "PACK_DOCTOR_JAR=<acb4b140 jar> python3 -m unittest tests.ci.test_charter_pack_doctor.RealPackDoctor (test_agent_profile_references_are_judged_by_pack_doctor, test_house_rules_are_left_to_open_packs and the existing tripwires)."
     },
     {
