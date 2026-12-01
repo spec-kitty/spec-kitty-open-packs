@@ -224,7 +224,7 @@ The operator delegated planning ("run the mission semi-autonomously; escalate si
   - WP01 and WP02 end green at `f6f21e4c`, and WP05 at `acb4b140`.
   - The classifier port lives in WP04, not WP03, because the two own disjoint files. So WP03 ends with one expected red: `tests/ci`'s failing set must equal, by name, the set WP02 recorded. WP04 clears it.
   - The lane tool gives WP03 and WP04 two chained lanes, `lane-a` then `lane-b`, because their files are disjoint. A recompute cannot join them, and the plan does not hand-edit `lanes.json`.
-  - So the red may exist only on `lane-a`'s branch and inside the consolidate merge. It must never reach `feat`. Nothing fast-forwards `feat` between the `lane-a` and `lane-b` merges, and consolidate merges both lanes before `feat` moves.
+  - So the red may exist on `lane-a`'s branch, and on the Mission branch between the `lane-a` and `lane-b` merges, but it must never reach `feat`. CI runs only on pull requests and on pushes to `main`, so a push of the Mission branch starts no run; `feat` is the pull request's head. Nothing fast-forwards `feat` between the `lane-a` and `lane-b` merges, and consolidate merges both lanes before `feat` moves.
 - **Landing steps (spec-kitty/spec-kitty#7860).**
   1. Before accept, fast-forward `feat` to the Mission branch, so the accept guard sees every record.
   2. Then check that `git log feat -- kitty-specs/pack-doctor-alignment-01M88RH1/curation kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements` shows WP01's and every record's commit.

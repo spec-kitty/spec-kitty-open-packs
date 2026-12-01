@@ -92,7 +92,7 @@ Requirements: FR-004, FR-005, FR-006, plus the real-jar halves of FR-007, FR-008
   - plan.md (IC-02b, IC-04 and IC-05; the real-jar parts);
   - research.md (R3, R6, R7);
   - data-model.md (the PackDoctorReport table, and the rules retired and their replacements);
-  - `measurements/ic03-charter-main.md` (WP02: the cross-closure answer, the REFERENCES-refused `checks`, and the expected failing set). If your lane worktree does not have it, read it with `git show feat/pack-doctor-charter-main:kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic03-charter-main.md`.
+  - `measurements/ic03-charter-main.md` (WP02: the cross-closure answer, the REFERENCES-refused `checks`, and the expected failing set). If your lane worktree does not have it, read it with `git show kitty/mission-pack-doctor-charter-main-01M8M3MJ:kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic03-charter-main.md`.
 - **Ownership:** this WP owns `charter_pack_doctor.py`, `test_charter_pack_doctor.py`, `charter.lock.yaml` and `validate-packs.yml`.
   - `charter_pin.py apply` also re-derives `packs/*/pack-manifest.yaml`, `packs/*.source.yaml` and `docs/packs/*.md`. **They are expected unchanged** after #361. If any changes, stop and report.
   - Do **not** touch `validate_pack_schemas.py` or its tests; WP04 owns them.
@@ -143,7 +143,7 @@ Do this first, at the old pin, and keep the suite green before moving the lock.
 1. `CHECKS = ("PACK", "CLOSURE", "REFERENCES", "RELATIONS", "ROUND_TRIP")`. Set `SKIPPABLE` to `CLOSURE, REFERENCES, RELATIONS`.
 2. The full set requires all five. An invalid fixture's run may list an ordered subset (US1 scenario 5): `unknown-dependency` gives `[PACK, CLOSURE, ROUND_TRIP]`.
 3. **US1 scenario 5, the skipped variant:** a stub test where an invalid fixture's report lists RELATIONS in `skipped[]` (with an ordered subset in `checks`) is accepted.
-4. The tests' `ALL_CHECKS` literal becomes the five names. So does the EndToEnd stand-in's own `checks` literal (`STUB`, around line 322); keep it a literal. Without it, `test_green_when_the_set_is_clean_and_every_invalid_fixture_is_refused_as_named` fails with "did not run RELATIONS". Re-run the stub tests: a four-check full-set report is now refused as "missing RELATIONS".
+4. The tests' `ALL_CHECKS` literal becomes the five names. So does the EndToEnd stand-in's own `checks` literal (`STUB`, around line 322); keep it a literal. Without it, `test_green_when_the_set_is_clean_and_every_invalid_fixture_is_refused_as_named` fails with "did not run RELATIONS". Re-run the stub tests: a four-check full-set report is now refused with "pack-doctor did not run RELATIONS".
 
 ### Subtask T012 - RealPackDoctor builders
 
@@ -170,7 +170,7 @@ Turn `test_pack_doctor_does_not_yet_judge_agent_profile_references` into `test_a
 
 Append rows. Do not restructure.
 1. The three refusals of T013, also on `collaboration.operating-procedures` and on `tactic-references` (US4 scenario 4).
-2. Short codes: `003` and `base::003` → `artifact_schema_error`, with the pointer `#/directive-references/<n>/code` (FR-009). The fixture has no `foundation` pack, so `base::003` stands in for the form.
+2. Short codes: `003` and `base::003` → `artifact_schema_error` (FR-009). Assert it as the not-a-list row does: problem `validation_failed`, holding the violation `artifact_schema_error` at `agent_profiles/<file>#/directive-references/<n>/code`. `assert_refused` matches the problem code, so do not pass `artifact_schema_error` as that code. The fixture has no `foundation` pack, so `base::003` stands in for the form.
 3. FR-008, citing spec-kitty/spec-kitty-charter#685: add a sibling `base::B_404` to the two acceptance rows' profiles. They then expect `assert_refused(pack_reference_artifact_missing, <the sibling's pointer>)`: exactly one problem, the sibling's, which shows the acceptance. **Passing the sibling's pointer is mandatory.** Without it, one problem holding two violations (the sibling and the reference under test) would also pass.
 4. FR-010:
    - **Within one closure:** a `specializes_from` cycle → RELATIONS `specialization_cycle`, with a positive control (the same fixture without the closing edge passes).

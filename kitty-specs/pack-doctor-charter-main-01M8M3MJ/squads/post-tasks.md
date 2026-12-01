@@ -64,3 +64,12 @@ The lenses were planner-priti, reviewer-renata and implementer-ivan. All three w
 | I17 | LOW | The grep matches `.pyc` files. | accepted | WP04 uses `git grep` |
 | I18 | LOW | `classify`'s callers are incomplete; the `CompositionChecks` docstring. | accepted | WP04 T016, T018 |
 | I19 | LOW | Synthetic asserts turn red with the port. | accepted | WP04 T016: T016 and T017.3 in one commit |
+
+## Re-check (c6586a91)
+
+- **planner-priti: READY.** P1's other remedy closes the risk: `feat` sees either no code lane or both. Two LOW fixes are folded:
+  - **P12:** WP03's fallback `git show` reads the Mission branch, not `feat`, because `feat` moves only before accept.
+  - **P13:** the plan's Merge bar says that the Mission branch may carry the red between the lane merges, and that this starts no CI run.
+- **implementer-ivan: READY.** I1 to I19 are folded, and all 7 house-case verdicts are confirmed against charter `acb4b140`'s rules (steps 1, 3 and 5). Its optional LOW fix and a wording nit are folded:
+  - **I20:** WP03 T014.2 asserts the short codes as the not-a-list row does: problem `validation_failed`, violation `artifact_schema_error` at the pointer.
+  - **I21:** T011.4 quotes the real message, "pack-doctor did not run RELATIONS".
