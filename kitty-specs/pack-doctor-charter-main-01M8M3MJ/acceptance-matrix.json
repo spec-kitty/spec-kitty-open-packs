@@ -158,10 +158,10 @@
       "criterion_id": "NFR-002",
       "description": "The charter service check at acb4b140 exits 0: every registration and composition is accepted, and every non-vacuity case is refused with its expected code.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...), locally: CHARTER_CONTRACT_DIR=<acb4b140 contracts/packs> python3 scripts/ci/charter_service_check.py --jar <acb4b140 service> -> exit 0: every pack registered and read back, 'the registered packs compose (20 in the offering)', all 5 invalid fixtures refused at registration and composition with expected codes, 'ok: the charter service accepts every pack and refuses every invalid fixture'. The service job's CI run on the PR head is confirmed at landing. Record ic04-pin.md",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:53:25.520614+00:00",
       "notes": "`python3 scripts/ci/charter_service_check.py --jar <acb4b140 service>` as recorded in kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic04-pin.md; the service job on the PR head."
     },
     {
