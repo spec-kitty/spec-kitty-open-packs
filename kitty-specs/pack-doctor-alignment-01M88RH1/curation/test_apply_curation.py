@@ -569,6 +569,14 @@ def test_check_reports_an_unaccounted_edge_from_a_ledger_procedure_in_a_per_kind
             in check_faults(repo, paths, mm, capsys))
 
 
+def test_a_ledger_written_edge_copied_into_another_pack_is_not_accounted_for(repo, capsys):
+    # The accounted key holds the pack: beta's own procedure edge, written into alpha's fragment, is not alpha's to hold.
+    paths, mm = ledgers(repo)
+    run(repo, paths, mm)
+    _add_edge(repo / "packs/alpha/drg/fragment.yaml", "procedure:beta-proc", "alpha::anti_pattern:float-money")
+    assert ("alpha: no ledger row accounts for this rejects edge procedure:beta-proc -> alpha::anti_pattern:float-money"
+            in check_faults(repo, paths, mm, capsys))
+
 def test_a_hand_written_edge_from_a_source_that_owns_no_row_is_left_alone(repo):
     # Tactics, paradigms and directives own no ledger row; their edges to ledger anti-patterns are hand-written.
     paths, mm = ledgers(repo)

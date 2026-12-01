@@ -383,12 +383,13 @@ entries:
     \ checks out\nAnd the customer requests a refund\nThen the refund is processed\n\n# python: Two Behaviours Wearing One Skeleton\n\
     def test_order_lifecycle():\n    order = make_order()\n    order.pay()\n    assert order.status == \"paid\"     # behaviour\
     \ 1\n    order.ship()\n    assert order.status == \"shipped\"  # behaviour 2 — split this out"
-  bad_example_source: bad_example
+  bad_example_source: bad_example of each member, verbatim, labelled by language
   good_example: "# gherkin\nGiven a cart containing one item\nWhen the customer checks out\nThen an order is created for that\
     \ item\n\n# python\ndef test_paying_marks_order_paid():\n    order = make_order()\n    assert order.status == \"new\"  \
     \    # assumption check\n    order.pay()\n    assert order.status == \"paid\""
   operator_question: null
-  landing_note: bad_example, good_example follow the file as landing commit 11b12181 (#357) restored it
+  landing_note: bad_example, good_example follow the file as landing commit 11b12181 (#357) restored it; each is
+    every member's example, verbatim, labelled by language
 - source: styleguides/quadruple-a-test-format.styleguide.yaml#/anti_patterns/1
   source_title: Two Behaviours Wearing One Skeleton
   pack: testing

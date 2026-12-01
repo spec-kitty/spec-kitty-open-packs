@@ -158,7 +158,8 @@ entries:
   merge_note: 'good_example: each member''s verbatim good_example, labelled by language, except the java comment on PaymentMapper:
     landing commit 11b12181 rewrote "PaymentStatus follows the fromByte pattern above", which pointed at java-conventions text
     a foundation file does not carry, as "PaymentStatus.fromByte maps the status byte"'
-  landing_note: description, good_example follow the file as landing commit 11b12181 (#357) restored it
+  landing_note: description, good_example follow the file as landing commit 11b12181 (#357) restored it; the description's
+    last sentence (offsets, padding and sign handling) is the java-conventions member's, verbatim
 - source: styleguides/rust-conventions.styleguide.yaml#/anti_patterns/8
   source_title: Storage Attributes on Domain Types
   pack: rust
@@ -211,7 +212,8 @@ entries:
   title_source: authored (decision 01M89PVM9PJBPPE46BSHQN1P0M)
   description_source: authored (decision 01M89PVM9PJBPPE46BSHQN1P0M), from the members' shared claim
   operator_question: null
-  landing_note: description follows the file as landing commit 11b12181 (#357) restored it
+  landing_note: description follows the file as landing commit 11b12181 (#357) restored it; "it leaks on shutdown, races
+    with tests" is the go-conventions member's, verbatim
 - source: styleguides/typescript-conventions.styleguide.yaml#/anti_patterns/2
   source_title: Floating Promise
   pack: javascript
