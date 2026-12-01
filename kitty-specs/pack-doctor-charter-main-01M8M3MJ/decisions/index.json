@@ -307,6 +307,52 @@
       "status": "resolved",
       "step_id": null,
       "summary_json": null
+    },
+    {
+      "created_at": "2026-12-01T20:45:23.003076Z",
+      "decision_id": "01M8SNNQNV1398X8HQ7T98XS26",
+      "final_answer": "Retire by ruling: the charter's answer is the rule. Delete slot_word_comments; the tripwire becomes a real-jar test pinning the charter's acceptance.",
+      "input_key": "slot_word_comments",
+      "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",
+      "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Retire by ruling",
+        "Keep as a house rule"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "An HTML comment containing ':start' or ':end' that does not end in it, in a step prompt or a prompt fragment: the retired Python slot rules refused it; charter acb4b140 reads it as text and accepts the pack. Retire it by ruling, or keep it as a house rule?",
+      "rationale": null,
+      "resolved_at": "2026-12-01T20:45:28.165781Z",
+      "resolved_by": null,
+      "slot_key": "plan.landing.slot-word-comments",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-01T20:45:25.551104Z",
+      "decision_id": "01M8SNNT5FWVS6TWVA55TCZC1W",
+      "final_answer": "Retire it too, after a real-jar proof that pack-doctor refuses a linked entry (pack_entry_linked).",
+      "input_key": "symlink_guard",
+      "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",
+      "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Keep as a read guard",
+        "Retire it too"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "The schema pass refuses a symlinked file; pack-doctor also refuses it (pack_entry_linked). Keep the guard as the pass's read guard, or retire it?",
+      "rationale": null,
+      "resolved_at": "2026-12-01T20:45:30.699729Z",
+      "resolved_by": null,
+      "slot_key": "plan.landing.symlink-guard",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
     }
   ],
   "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",
