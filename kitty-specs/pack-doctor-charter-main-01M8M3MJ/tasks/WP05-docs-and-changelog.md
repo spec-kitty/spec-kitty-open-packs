@@ -2,7 +2,6 @@
 work_package_id: WP05
 title: Docs and changelog
 dependencies:
-- WP01
 - WP04
 requirement_refs:
 - FR-012
@@ -62,7 +61,8 @@ Check `review_ref` with `spec-kitty agent tasks status --mission pack-doctor-cha
 The in-scope docs and the unreleased changelog describe the gate at charter main `acb4b140` (FR-012, FR-013, US6). The release-bump wording names YAML and Markdown (the docs part of FR-014).
 
 **Done when:**
-- No in-scope doc presents `f6f21e4c` as the current pin, says the gate runs four checks, or describes a retired rule as current. History entries in the changelog keep their text.
+- No in-scope doc presents `f6f21e4c` as the current pin, says the gate runs four checks, or describes a retired rule as current. Released history entries in the changelog keep their text. The `[Unreleased]` entry is not history: its pin and its at-the-pin sentences are rewritten.
+- The guide describes full-id directive references (FR-012, US6).
 - The docs gates pass:
   - `python3 scripts/docs/check_docs_freshness.py --base origin/main`;
   - `python3 scripts/ci/check_vocabulary.py`;
@@ -89,12 +89,13 @@ The in-scope docs and the unreleased changelog describe the gate at charter main
 
 ### Subtask T021 - `docs/guides/validate-a-pack.md`
 
-- **The pin:** `acb4b140` (decision `01M8M3N7MQJD7118YGNTF0W5M2`). Replace the `f6f21e4c` charter permalinks (around lines 177, 209, 313 and 351) with `acb4b140`.
+- **The pin:** `acb4b140` (decision `01M8M3N7MQJD7118YGNTF0W5M2`). Replace every `f6f21e4c` in the guide: the charter permalinks (around lines 177, 209, 313 and 351), the lock example's `commit:` (around line 389, the full `acb4b140b0a69172556ad168fe66f54be82297d5`), and "The pin is on charter `main` at `f6f21e4c`" (around line 408). Afterwards `grep -n f6f21e4c docs/guides/validate-a-pack.md` is empty.
 - **Five checks:** PACK, CLOSURE, REFERENCES, RELATIONS and ROUND_TRIP. RELATIONS is listed only when a root was judged.
 - **Coverage table:** agent-profile references are now judged by REFERENCES.
 - **Retired rules:** remove the "until pack-doctor judges them" list. Name the retirements, including the two stricter profile rules and the pooled specialization-cycle rule, by operator ruling, citing spec-kitty/spec-kitty-charter#685.
 - **House rules that remain:** the C38 slot, the re-declared id (ADR-0053 d6), the unheld DRG endpoint (DIV-007), `unlisted_nodes`, and the missing manifest.
 - **The release-bump bullet:** it accepts "any YAML or Markdown file inside a pack or valid fixture". Other file types are refused, and only a generated pack page may be deleted (FR-014).
+- **Full-id directive references (FR-012, US6):** in the agent-profile part of the coverage section, say that a `directive-references` `code` is the directive's id, written `[<pack>::]DIRECTIVE_NNN` (for example `DIRECTIVE_010`, `foundation::DIRECTIVE_003`). A short code (`010`, `foundation::003`) is refused by the schema with `artifact_schema_error`. Cite the charter's #673.
 
 ### Subtask T022 - `contribute-a-pack.md` §5 and `docs/contracts/index.md`
 
@@ -103,21 +104,26 @@ The in-scope docs and the unreleased changelog describe the gate at charter main
 
 ### Subtask T023 - `scripts/ci/validate-packs.sh` header
 
-The header (around lines 28–41) lists the schema pass's remaining house rules and says that pack-doctor judges the rest. Drop "until charter #636" and the profile-reference lines.
+The header (around lines 28--41) lists the schema pass's remaining house rules and says that pack-doctor judges the rest. Drop "until charter #636" and the profile-reference lines.
 
 ### Subtask T024 - Changelog
 
-1. Extend the unreleased Breaking entry with one sub-bullet, "The gate follows charter `main` at `acb4b140`". It covers:
+1. Rewrite the stale parts of the unreleased Breaking entry:
+   - the headline's pin ("the packs follow charter `main` at `f6f21e4c`") and the lock text's full commit become `acb4b140` (`acb4b140b0a69172556ad168fe66f54be82297d5`), with the ruling (decision `01M8M3N7MQJD7118YGNTF0W5M2`);
+   - in #361's sub-bullet, "The pinned charter accepts both forms, so nothing changes at the pin" is false after WP03. Say instead that the pinned charter refuses a short code, so the rewrite is required;
+   - every other sentence of the entry that states an `f6f21e4c` fact as current (for example "At `f6f21e4c` pack-doctor's round trip...", around line 76): restate it at `acb4b140`, or drop it if it no longer holds.
+2. Extend the entry with one sub-bullet, "The gate follows charter `main` at `acb4b140`". It covers:
    - five checks, with RELATIONS;
    - the classifier following #661;
    - the retired Python rules (profile references, the specialization cycle) and the house rules that remain;
    - **What to do:** a consumer that reads the report accepts `RELATIONS` in `checks` and `skipped`.
-2. FR-014: the existing bump sentence ("the bump accepts every pack file that `remediate` rewrites") gains "(YAML and Markdown only)".
-3. Bump `updated:`.
+3. FR-014: the existing bump sentence ("the bump accepts every pack file that `remediate` rewrites") gains "(YAML and Markdown only)".
+4. Bump `updated:`.
 
 ## Definition of Done
 
-- [ ] All four docs and the shell header are updated. No live doc names `f6f21e4c` as current.
+- [ ] All four docs and the shell header are updated. No live doc, and no sentence of the `[Unreleased]` entry, names `f6f21e4c` as current.
+- [ ] The guide names the full-id form and the short-code refusal.
 - [ ] The docs gates pass.
 - [ ] No closing keywords appear.
 - [ ] Every commit is signed.

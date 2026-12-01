@@ -13,7 +13,8 @@
       ],
       "write_scope": [
         "kitty-specs/pack-doctor-alignment-01M88RH1/curation/**",
-        "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/**"
+        "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md",
+        "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic03-charter-main.md"
       ],
       "predicted_surfaces": [
         "planning"
@@ -75,20 +76,20 @@
       ],
       "predicted_surfaces": [
         "api",
+        "artifact-rendering",
         "legacy-cleanup"
       ],
       "depends_on_lanes": [
-        "lane-b",
-        "lane-planning"
+        "lane-b"
       ],
       "parallel_group": 3
     }
   ],
-  "computed_at": "2026-12-01T16:33:31.567266+00:00",
+  "computed_at": "2026-12-01T16:47:29.170678+00:00",
   "computed_from": "dependency_graph+ownership",
   "planning_artifact_wps": [
     "WP01",
     "WP02"
   ],
-  "planning_commit_sha": "2cc55025fbaffdc60a73627d8355d3b1ef02e9b6"
+  "planning_commit_sha": "deb09802708afc14cfeb58a77905c89b12d2d153"
 }

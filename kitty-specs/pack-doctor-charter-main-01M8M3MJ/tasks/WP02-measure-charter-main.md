@@ -11,6 +11,7 @@ requirement_refs:
 - C-004
 - C-008
 - C-010
+- SC-003
 planning_base_branch: feat/pack-doctor-charter-main
 merge_target_branch: feat/pack-doctor-charter-main
 branch_strategy: Planning artifacts for this mission were generated on feat/pack-doctor-charter-main. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into feat/pack-doctor-charter-main unless the human explicitly redirects the landing branch.
@@ -33,7 +34,8 @@ create_intent:
 execution_mode: planning_artifact
 model: ''
 owned_files:
-- kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/**
+- kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md
+- kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic03-charter-main.md
 role: researcher
 tags: []
 task_type: implement
@@ -73,7 +75,7 @@ Two new files land under `kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurem
 
 Each file names the jar commit, the command and the date for every result.
 
-**C-004 stop:** if any problem is not a #356 or #632 shape, stop, write it in the record, and report it so the operator can rule. Do not fix by guess. This WP does not close while CLOSURE or REFERENCES reports any problem, because RELATIONS never judges a root whose closure failed REFERENCES (researcher B1).
+**C-004 stop:** this WP fixes nothing. If pack-doctor or the service reports **any** problem, stop, write it in the record with its owner, and report it so the operator can rule. A fix that would touch `packs/**` is always a stop. Do not fix by guess. This WP does not close while CLOSURE or REFERENCES reports any problem, because RELATIONS never judges a root whose closure failed REFERENCES (researcher B1).
 
 ## Context & Constraints
 
@@ -85,7 +87,7 @@ Each file names the jar commit, the command and the date for every result.
 - **The lane base carries PR #361**, merged at `2cc55025`. The profiles already use full ids.
 - **The lock still pins `f6f21e4c`.** Do **not** edit `charter.lock.yaml`; WP03 moves the pin.
 - **Environment:** run every Python and Java command with `_JAVA_OPTIONS= env -u GITHUB_TOKEN`, and run pack-doctor under `LC_ALL=C.UTF-8`.
-- **A `planning_artifact` WP:** only `measurements/**` is owned, and every file you write there is new (the bulk-edit gate allows additions).
+- **A `planning_artifact` WP:** it owns only its two new files, `ic01-pr361.md` and `ic03-charter-main.md`; the bulk-edit gate allows additions. The other files under `measurements/` are written at the reviews of WP01, WP03 and WP04 (plan, IC map).
 
 ## Branch Strategy
 
@@ -98,7 +100,7 @@ Each file names the jar commit, the command and the date for every result.
 
 1. Clone charter into a scratch directory outside the repository (for example `$TMPDIR/charter-acb4`): `git clone https://github.com/spec-kitty/spec-kitty-charter.git`, then `git checkout acb4b140b0a69172556ad168fe66f54be82297d5`.
 2. Build `./gradlew :pack-doctor:packDoctorJar :deployable:bootJar`. These are the same tasks `scripts/ci/charter_pack_doctor_jar.sh` and the service-jar step use. Record each jar's path and sha256.
-3. A-1: `git diff --stat 4a88dc66 acb4b140 -- contracts service/pack-doctor service/packs` must show no pack-facing change: only the 4 #677 files. Record the output.
+3. A-1: `git diff --stat 4a88dc66 acb4b140 -- contracts service/pack-doctor service/packs` must show no pack-facing change: only #677's files (the squad measured 2 on these paths; 4 over the whole repository). Record the output.
 
 ### Subtask T006 - `measurements/ic01-pr361.md`
 
@@ -109,21 +111,29 @@ Copy PR #361's evidence:
 - `remediate` idempotent at both pins;
 - `GET /offering` 500 before and all 20 packs composed after.
 
-Re-run the cheap ones on the lane tree to confirm: the NFR-003 comparison against `f608be11`, and `validate-packs.sh`. Link the PR and its review comment. This file carries US2 scenario 2's evidence.
+Re-run the cheap ones on the lane tree to confirm, and record each with its output:
+- **NFR-003 and SC-003:** a YAML-load comparison of every `packs/*/agent_profiles/*.agent.yaml` and `tests/fixtures/valid/*/agent_profiles/*.agent.yaml` against `git show f608be11:<path>`. Walk both loaded trees, and list each changed value's path, old and new. Expect exactly 24 files and 101 values, each `[q::]NNN` → `[q::]DIRECTIVE_NNN`. Paste the script you ran into the record. Also record `grep -rnE "code: ['\"]?([a-z0-9-]+::)?[0-9]{3}['\"]?$" packs tests/fixtures/valid --include='*.agent.yaml'` (expected empty).
+- **US2 scenario 2:** `bash scripts/ci/validate-packs.sh` at the old pin. Record the whole output, including the `--cross-pack` lines.
+
+Link the PR and its review comment. This file carries US2 scenario 2's evidence.
 
 ### Subtask T007 - `measurements/ic03-charter-main.md`: pack-doctor and service
 
-1. Run pack-doctor with the `acb4b140` jar: `java -jar <jar> validate --pack … (every packs/*/ and tests/fixtures/valid/*/) --round-trip --full --report <scratch>/report.yaml`. Record:
+1. Run pack-doctor with the `acb4b140` jar: `java -jar <jar> validate --pack ... (every packs/*/ and tests/fixtures/valid/*/) --round-trip --full --report <scratch>/report.yaml`. Record:
    - the exit code;
    - `checks`;
    - `skipped`, which is absent when empty;
    - problems by code;
-   - each pack's root verdict, to show which roots RELATIONS judged.
+   - which roots RELATIONS judged. The report's `packs[]` holds only `name`, `level` and `path`, so infer it: a root is judged when its closure has no CLOSURE or REFERENCES problem. Say that it is inferred.
 
-   The expected result (from #361's measurement) is exit 0, five checks, nothing skipped, 0 violations.
-2. Run `python3 scripts/ci/charter_service_check.py --jar <acb4 service jar>`. Record the registration, composition and non-vacuity lines. Assumption A-6: `unknown-dependency` composition is refused with `pack_dependency_unknown`.
+   The expected result (from #361's measurement) is exit 0, five checks, nothing skipped, 0 violations. Confirm that REFERENCES and RELATIONS are both in `checks` and that `skipped` is absent. Otherwise the census's 0 `pack_reference_unqualified` means nothing, and this is a stop.
+2. Run `CHARTER_CONTRACT_DIR=<scratch clone>/contracts/packs python3 scripts/ci/charter_service_check.py --jar <acb4 service jar>`. The variable makes its `file_not_held` policy use `acb4b140`'s classifier rules, not the lock's. Record the registration, composition and non-vacuity lines. Assumption A-6: `unknown-dependency` composition is refused with `pack_dependency_unknown`.
 3. A-4: confirm 0 `round_trip_red`.
-4. Give every problem an owner: a #356 or #632 shape is fixed by WP03 or WP04; any other shape is a **C-004 stop**.
+4. Give every problem an owner. Every problem is a **C-004 stop**, because this WP fixes nothing.
+5. **The expected red of WP03, by name.** Run the CI suite with today's mirror under the new contract:
+   `CHARTER_CONTRACT_DIR=<scratch clone>/contracts/packs python3 -m unittest discover -s tests/ci -v 2>&1 | tee <scratch>/ci-acb4.log`.
+   Record the exact list of failing and erroring test ids, including each `subTest` path, sorted, one per line. The prediction (research R5) is `ClassifierConformance` with 18 of 100 cases, and nothing else. WP03's definition of done compares its failing set with this list by name.
+   Also run `CHARTER_CONTRACT_DIR=... bash scripts/ci/validate-packs.sh` and record its exit code and any lines it prints for failing files. WP03 names the expected state of `validate-packs.sh` from this.
 
 ### Subtask T008 - Census, cross-closure answer, REFERENCES-refused shape
 
@@ -135,13 +145,19 @@ Re-run the cheap ones on the lane tree to confirm: the NFR-003 comparison agains
 
    Record each with the command.
 2. **Cross-closure cycle (US4 scenario 7, research R7):** in a scratch directory, build two org packs, A and B, that are never in one closure. Their agent profiles form a `specializes_from` cycle **with bare endpoints** (qualified endpoints are refused by REFERENCES first). Run pack-doctor over A and B. Record the exit code, `checks` (RELATIONS present?) and problems. The prediction is clean: exit 0, RELATIONS listed, no problem. Record the actual answer, because WP03's pin test uses it.
-3. **REFERENCES-refused shape (randy-reducer C9):** in a scratch set where REFERENCES refuses one profile reference, record `checks` and `skipped`. WP03's `judge` helper relies on this. If RELATIONS is then absent, say so.
+3. **Refused shapes (randy-reducer C9), for WP03's `judge`:** use the same three-pack shape WP03's builder makes (`base`, `other`, and `top` depending on `base`; see `profiled` in `tests/ci/test_charter_pack_doctor.py`). Every pack is a root, and RELATIONS is listed when any root's closure passes REFERENCES, so a one-pack set would give a different answer. Record `checks` and `skipped` for:
+   - a set where REFERENCES refuses one profile reference (`top`'s profile names `other::O_001`);
+   - a set where PACK refuses a short code (`top`'s profile writes `code: '003'`), the shape WP03's short-code rows meet.
+
+   State the rule each answer follows. If RELATIONS, REFERENCES or CLOSURE is then absent or skipped, say so.
 
 ## Definition of Done
 
 - [ ] Both measurement files exist, each with commands, the jar commit, dates and outputs.
 - [ ] Every problem has an owner, or the work stopped at C-004 and the stop is recorded.
-- [ ] A-1, A-3, A-4, A-5 and A-6 are each marked confirmed or refuted, with evidence.
+- [ ] A-1, A-2, A-3, A-4, A-5 and A-6 are each marked confirmed or refuted, with evidence. A-2 is checked by the old-pin `validate-packs.sh` run and by REFERENCES at `acb4b140`.
+- [ ] REFERENCES and RELATIONS are in the full set's `checks`, and `skipped` is absent.
+- [ ] The failing set of `tests/ci` under `acb4b140`'s contract is recorded by name.
 - [ ] No file outside `measurements/` changed. `charter.lock.yaml` is untouched.
 - [ ] Every commit is signed.
 

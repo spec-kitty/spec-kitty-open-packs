@@ -6,144 +6,311 @@
   "criteria": [
     {
       "criterion_id": "FR-001",
-      "description": "Verify FR-001 is satisfied",
-      "proof_type": "automated_test",
+      "description": "Every agent profile names each directive by its full id: 0 short directive codes remain in packs/ and tests/fixtures/valid/.",
+      "proof_type": "code_review",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "Delivered by PR #361. Evidence: kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md (the NFR-003 comparison and the short-code grep)."
     },
     {
       "criterion_id": "FR-002",
-      "description": "Verify FR-002 is satisfied",
-      "proof_type": "automated_test",
+      "description": "The packs are restamped at the pin: manifests, *.source.yaml digests and docs/packs pages match `charter_pin.py apply`.",
+      "proof_type": "code_review",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "Delivered by PR #361. Evidence: kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md; WP03's `apply` changes no pack (kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic04-pin.md)."
     },
     {
       "criterion_id": "FR-003",
-      "description": "Verify FR-003 is satisfied",
-      "proof_type": "automated_test",
+      "description": "charter main's pack-doctor and service check are run over the rewritten tree before the pin moves, with an owner per problem, 0 pack_reference_unqualified, and the round_trip_red answer.",
+      "proof_type": "manual_qa",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "[evidenced-by-run] kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic03-charter-main.md (WP02): commands, jar commit and sha256, outputs, census."
     },
     {
       "criterion_id": "FR-004",
-      "description": "Verify FR-004 is satisfied",
+      "description": "The lock pins charter main acb4b140b0a69172556ad168fe66f54be82297d5 with empty release keys.",
       "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "charter.lock.yaml; tests/ci/test_charter_pin.py and the gate at acb4b140; kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic04-pin.md."
     },
     {
       "criterion_id": "FR-005",
-      "description": "Verify FR-005 is satisfied",
+      "description": "The gate judges the five-check PackDoctorReport fail-closed: faults by kind (unknown, order, missing), the pinned skipped enum, RELATIONS required for the full set.",
       "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "tests/ci/test_charter_pack_doctor.py JudgeTheSet and JudgeAnInvalidFixture; `python3 scripts/ci/charter_pack_doctor.py --jar <acb4b140 jar>` exit 0 with five checks."
     },
     {
       "criterion_id": "FR-006",
-      "description": "Verify FR-006 is satisfied",
+      "description": "RealPackDoctor tests charter main's real answers, and every remaining house rule has a tripwire.",
       "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "PACK_DOCTOR_JAR=<acb4b140 jar> python3 -m unittest tests.ci.test_charter_pack_doctor.RealPackDoctor (test_agent_profile_references_are_judged_by_pack_doctor, test_house_rules_are_left_to_open_packs and the existing tripwires)."
     },
     {
       "criterion_id": "FR-007",
-      "description": "Verify FR-007 is satisfied",
+      "description": "The Python profile-reference rule is deleted after its real-jar proof.",
       "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "RealPackDoctor's profile-reference table (3 refusals on each list); the retired-name grep (NI-001) is empty; kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic05-retire.md."
     },
     {
       "criterion_id": "FR-008",
-      "description": "Verify FR-008 is satisfied",
+      "description": "Bare references held by no pack and own-pack qualifiers are accepted, shown by a sibling refusal (charter #685).",
       "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "RealPackDoctor rows held-by-no-pack and own-pack-qualifier: assert_refused(pack_reference_artifact_missing, <the sibling's pointer>)."
     },
     {
       "criterion_id": "FR-009",
-      "description": "Verify FR-009 is satisfied",
+      "description": "Short directive codes are refused with artifact_schema_error at #/directive-references/<n>/code; no profile-reference parser remains.",
       "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "RealPackDoctor rows `003` and `base::003`; kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic05-retire.md lists the remaining parsers."
     },
     {
       "criterion_id": "FR-010",
-      "description": "Verify FR-010 is satisfied",
+      "description": "The specialization-cycle rule is retired: a within-closure cycle is refused by RELATIONS specialization_cycle; the cross-closure answer is pinned.",
       "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "RealPackDoctor cycle rows, with the positive control and the cross-closure pin (bare endpoints, RELATIONS in checks)."
     },
     {
       "criterion_id": "FR-011",
-      "description": "Verify FR-011 is satisfied",
+      "description": "The Python classifier mirror matches charter main on all conformance cases, plus 7 house cases.",
       "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "tests/ci/test_validate_pack_schemas.py ClassifierConformance (>= 100 cases, expect and rule; 7 house cases); before-and-after verdicts in kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic05-retire.md."
     },
     {
       "criterion_id": "FR-012",
-      "description": "Verify FR-012 is satisfied",
-      "proof_type": "automated_test",
+      "description": "The --cross-pack help and the guide name exactly the 3 pooled house rules, and the guide describes full-id directive references.",
+      "proof_type": "code_review",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "scripts/ci/validate_pack_schemas.py --help; docs/guides/validate-a-pack.md (WP04, WP05 reviews)."
     },
     {
       "criterion_id": "FR-013",
-      "description": "Verify FR-013 is satisfied",
-      "proof_type": "automated_test",
+      "description": "The in-scope docs and the unreleased changelog describe the gate at acb4b140 with five checks.",
+      "proof_type": "code_review",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "docs/guides/validate-a-pack.md, contribute-a-pack.md, docs/contracts/index.md, docs/changelog/CHANGELOG.md; the docs gates; NI-005."
     },
     {
       "criterion_id": "FR-014",
-      "description": "Verify FR-014 is satisfied",
+      "description": "The #357 curation records stay true (--check green, unaccounted rejects edge refused), and the release-bump wording names YAML and Markdown.",
       "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "TODO: replace with a real acceptance criterion"
+      "notes": "pytest kitty-specs/pack-doctor-alignment-01M88RH1/curation/test_apply_curation.py; `apply_curation.py --root . --check` exit 0; kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic02-curation.md; the changelog bump sentence."
+    },
+    {
+      "criterion_id": "NFR-001",
+      "description": "The PR gate runs `validate --round-trip --full` over the full set from the pinned jar.",
+      "proof_type": "automated_test",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "validate-packs.yml pack-doctor job green on the PR head; the gate log lists five checks."
+    },
+    {
+      "criterion_id": "NFR-002",
+      "description": "The gate stays within its timeout; the real-jar tests add at most about 30 s.",
+      "proof_type": "manual_qa",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "CI job durations on the PR head, compared with main."
+    },
+    {
+      "criterion_id": "NFR-003",
+      "description": "Exactly the code rewrite: 24 files and 101 values differ from f608be11, each [q::]NNN -> [q::]DIRECTIVE_NNN.",
+      "proof_type": "manual_qa",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md (the YAML-load comparison script and its output)."
+    },
+    {
+      "criterion_id": "NFR-004",
+      "description": "`charter_pin.py apply` at acb4b140 leaves every pack unchanged.",
+      "proof_type": "manual_qa",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic04-pin.md: remediate's per-pack unchanged lines and an empty git diff of packs/."
+    },
+    {
+      "criterion_id": "NFR-005",
+      "description": "The classifier mirror is held to the pinned conformance cases only.",
+      "proof_type": "automated_test",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "ClassifierConformance fetches the cases from the pinned commit; the hand-written classify oracle is retired (WP04 history note)."
+    },
+    {
+      "criterion_id": "SC-001",
+      "description": "The PR gate at the new pin reports 0 violations over the full set, with five checks and none skipped.",
+      "proof_type": "automated_test",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "validate-packs.yml on the PR head; the gate's report."
+    },
+    {
+      "criterion_id": "SC-002",
+      "description": "The service check at the new pin accepts every pack and refuses every invalid fixture as expected; the expected-code files are unchanged.",
+      "proof_type": "automated_test",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "charter_service_check.py --jar <acb4b140 service> on the PR head; NI-003."
+    },
+    {
+      "criterion_id": "SC-003",
+      "description": "0 agent profiles hold a short directive code, and NFR-003's comparison holds.",
+      "proof_type": "manual_qa",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md; NI-006."
+    },
+    {
+      "criterion_id": "SC-004",
+      "description": "Every retired rule has a real-jar proof, and every remaining house rule has a tripwire.",
+      "proof_type": "code_review",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "RealPackDoctor (WP03 review); WP04's review checks each deletion against its proof."
+    },
+    {
+      "criterion_id": "SC-005",
+      "description": "After merge, the next nightly charter-main track run is green in all three jobs.",
+      "proof_type": "manual_qa",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "[evidenced-by-run] n-a for the PR: named by its run URL in the closeout. Not a gate on the PR."
+    },
+    {
+      "criterion_id": "SC-006",
+      "description": "The #356 items and #348's Done-when bullets each have their evidence in the measurement records, quoted in the PR body.",
+      "proof_type": "code_review",
+      "evidence": null,
+      "pass_fail": "pending",
+      "verified_by": null,
+      "verified_at": null,
+      "notes": "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md (item 1), ic03-charter-main.md (items 2, 3), ic05-retire.md (item 4, #348 bullets); the PR body."
     }
   ],
-  "negative_invariants": []
+  "negative_invariants": [
+    {
+      "invariant_id": "NI-001",
+      "description": "No retired Python rule, nor a comment naming one as live, remains in scripts/ or tests/ci/.",
+      "verification_method": "grep_absence",
+      "verification_command": "_reference_keys\\|PROFILE_REFERENCE_FIELDS\\|profile_references\\|profile_reference_violations\\|specialization_cycle_violations\\|profile_file\\|specializes_from cycle among\\|until pack-doctor judges\\|WP10 finding\\|does_not_yet_judge",
+      "scope": "scripts tests/ci",
+      "result": "deferred_to_consolidation",
+      "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
+      "deferred_to_phase": "POST_CONSOLIDATION"
+    },
+    {
+      "invariant_id": "NI-002",
+      "description": "The 5 anti-pattern files restored by #357's landing are byte-identical to f608be11 (C-009).",
+      "verification_method": "custom_command",
+      "verification_command": "git diff --quiet f608be11 -- packs/foundation/anti_patterns/storage-or-wire-format-on-domain-types.anti-pattern.yaml packs/foundation/anti_patterns/unowned-asynchronous-work.anti-pattern.yaml packs/testing/anti_patterns/multiple-whens-in-one-scenario.anti-pattern.yaml packs/testing/anti_patterns/shared-mutable-state-between-scenarios.anti-pattern.yaml packs/internal/anti_patterns/rewriting-history-to-make-every-commit-green.anti-pattern.yaml",
+      "result": "deferred_to_consolidation",
+      "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
+      "deferred_to_phase": "POST_CONSOLIDATION"
+    },
+    {
+      "invariant_id": "NI-003",
+      "description": "No invalid fixture's expected-code changed from f608be11 (C-009, SC-002).",
+      "verification_method": "custom_command",
+      "verification_command": "git diff --quiet f608be11 -- tests/fixtures/invalid",
+      "result": "deferred_to_consolidation",
+      "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
+      "deferred_to_phase": "POST_CONSOLIDATION"
+    },
+    {
+      "invariant_id": "NI-004",
+      "description": "No closing keyword names #343, #345, #348 or #356 in the Mission's commits (Refs only).",
+      "verification_method": "custom_command",
+      "verification_command": "python3 -c \"import re,subprocess,sys; log=subprocess.run(['git','log','--format=%B','f608be11..HEAD'],capture_output=True,text=True).stdout; sys.exit(1 if re.search(r'(?i)\\b(close[sd]?|fix(e[sd])?|resolve[sd]?)\\s+#(343|345|348|356)\\b',log) else 0)\"",
+      "result": "deferred_to_consolidation",
+      "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
+      "deferred_to_phase": "POST_CONSOLIDATION"
+    },
+    {
+      "invariant_id": "NI-005",
+      "description": "The in-scope docs and the validate-packs.sh header do not name charter f6f21e4c.",
+      "verification_method": "grep_absence",
+      "verification_command": "f6f21e4c",
+      "scope": "docs/guides/validate-a-pack.md docs/guides/contribute-a-pack.md docs/contracts/index.md scripts/ci/validate-packs.sh",
+      "result": "deferred_to_consolidation",
+      "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
+      "deferred_to_phase": "POST_CONSOLIDATION"
+    },
+    {
+      "invariant_id": "NI-006",
+      "description": "No agent profile holds a short directive code (SC-003).",
+      "verification_method": "custom_command",
+      "verification_command": "python3 -c \"import pathlib,re,sys; pat=re.compile(r'^\\s*-?\\s*code:\\s*[\\x27\\x22]?([a-z0-9-]+::)?[0-9]{3}[\\x27\\x22]?\\s*$',re.M); hits=[str(p) for root in ('packs','tests/fixtures/valid') for p in pathlib.Path(root).glob('*/agent_profiles/*.agent.yaml') if pat.search(p.read_text())]; print(*hits,sep='\\n'); sys.exit(1 if hits else 0)\"",
+      "result": "deferred_to_consolidation",
+      "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
+      "deferred_to_phase": "POST_CONSOLIDATION"
+    }
+  ]
 }

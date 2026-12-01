@@ -1,6 +1,6 @@
 ---
 work_package_id: WP01
-title: Fold the
+title: 'Fold the #357 curation findings'
 dependencies: []
 requirement_refs:
 - FR-014
@@ -85,24 +85,41 @@ This WP keeps the previous Mission's curation records true (FR-014; the #357 lan
 
 ### Subtask T001 - Ledger rows follow the 5 restored files
 
-1. Run `apply_curation.py --root . --check` and capture the 5 faults. Each names the ledger file, the row and the field that differs.
-2. For each fault, update **the ledger row** so it equals the anti-pattern file's current content. That is the `description`, `bad_example`, `good_example` or merged text, as the check compares it. Keep the row's grounding fields. If the restore changed the grounding's basis, add one sentence citing the landing commit (`11b12181` or `21ee9c4d`).
+1. Run `apply_curation.py --root . --check` and capture the 5 faults. Each names the ledger file, the row and the file ("... differs from the row"), not the field. The squad measured the fields that differ:
+   - ledger-a `storage-or-wire-format-on-domain-types`: `description`, `good_example`;
+   - ledger-a `unowned-asynchronous-work`: `description`;
+   - ledger-b `multiple-whens-in-one-scenario`: `bad_example`, `good_example`;
+   - ledger-b `shared-mutable-state-between-scenarios`: `description`;
+   - ledger-e `rewriting-history-to-make-every-commit-green`: `description`.
+
+   Confirm each by diffing the row against its file.
+2. For each fault, update **the ledger row** so it equals the anti-pattern file's current content. That is the `description`, `bad_example`, `good_example` or merged text, as the check compares it. Keep the row's grounding fields (`description_source`, `good_example_source`, `bad_example_source`), and re-check that each still grounds the restored text. If the restore changed the grounding's basis, add one sentence citing the landing commit (`11b12181` or `21ee9c4d`).
 3. Do **not** touch `packs/**`. Confirm with `git diff --stat -- packs/` (empty).
 4. **Validation:** `--check` reports none of those 5 faults.
 
 ### Subtask T002 - `--check` refuses an unaccounted `rejects` edge (source-scoped)
 
 1. Read how `apply_curation.py` builds its expected graph from the ledgers: the owner edge for each row, plus `also_rejects`.
-2. Add a check over every pack's DRG fragment (both graph layouts, as `apply_curation.py` already handles them). For each `rejects` edge whose **source** is a styleguide or procedure that **owns at least one ledger row**, require a ledger row that accounts for it: the row's owner edge, or an `also_rejects` entry. Otherwise report a fault naming the pack, the source, the target, and "no ledger row accounts for this rejects edge".
+2. Add a check over every pack's DRG fragment (both graph layouts, as `apply_curation.py` already handles them). For each `rejects` edge whose **source** is a styleguide or procedure that **owns at least one ledger row**, require a ledger row that accounts for it. A row accounts for an edge in any of these ways (see `owner_urn`, `edge_target` and `extra_edges`, about lines 374--503):
+   - the row's owner edge;
+   - an `also_rejects` entry;
+   - an `also_rejected_by` entry (an extra edge with its own owner, pack and reason).
+
+   Build the accounted set from exactly the edges `apply_curation.py` itself would write, so the check and the writer cannot disagree. Otherwise report a fault naming the pack, the source, the target, and "no ledger row accounts for this rejects edge".
 3. Do **not** scope by target. All 22 hand-written edges target ledger-created anti-patterns, so a target scope would refuse legitimate edges (post-spec R5 re-check).
 4. **Validation:** `--check` on the tree stays green.
 
 ### Subtask T003 - Tests: negative and positive controls
 
 In `test_apply_curation.py`, with pytest, as the file already is:
-1. **Negative control:** a fixture copy of the tree, or a minimal synthetic pair, that adds `procedure:issue-triage-pass` → `planning-analysis::anti_pattern:child-ticket-checklist-in-the-epic-body`. Assert `--check` fails with the new message.
-2. **Positive control:** a hand-written edge whose source owns no ledger row (for example a tactic → a ledger anti-pattern) passes.
-3. **Row-follows-file:** one test showing a row that differs from its file is reported. This exists already; keep it.
+1. **Negative control on the real tree:** copy the repository's `packs/` and the ledgers to a temporary directory, re-add the `35e0107c` edge `procedure:issue-triage-pass` → `planning-analysis::anti_pattern:child-ticket-checklist-in-the-epic-body` to `packs/internal/drg/fragment.yaml`, and run `--check --root <copy>`. Assert it fails, and that the fault names the pack (`internal`), the source and the target.
+2. **Negative control, styleguide source:** in the copy, add a `rejects` edge from a styleguide that owns a ledger row to an anti-pattern no row of it names. Assert the fault. (A rule that only looks at procedures, or at one id, fails this.)
+3. **Negative control, per layout:** one case for a `drg/fragment.yaml` pack and one for a per-kind `*.graph.yaml` pack. If the tree has only one layout among ledger-owning sources, build the other in the copy.
+4. **Positive controls:**
+   - a hand-written edge whose source owns no ledger row (for example a tactic → a ledger anti-pattern) passes;
+   - an edge that an `also_rejected_by` entry accounts for passes;
+   - the unmodified tree passes (the 22 hand-written edges).
+5. **Row-follows-file:** one test showing a row that differs from its file is reported. This exists already; keep it.
 
 ### Subtask T004 - Green on the tree
 
@@ -111,7 +128,7 @@ In `test_apply_curation.py`, with pytest, as the file already is:
 
 ## Definition of Done
 
-- [ ] `--check` exits 0 on the tree.
+- [ ] `--check` exits 0 on the tree. It is a manual tool, not run in CI, so the reviewer's run and the pytest are the evidence. The review records both in `measurements/ic02-curation.md`.
 - [ ] The negative control fails `--check`, and the positive control passes.
 - [ ] The 5 restored files are byte-identical to `f608be11`.
 - [ ] Only files under `kitty-specs/pack-doctor-alignment-01M88RH1/curation/` changed.
@@ -126,6 +143,8 @@ In `test_apply_curation.py`, with pytest, as the file already is:
 
 - The reviewer re-runs `--check`, the curation pytest, and the C-009 diff.
 - The reviewer mutates the tree to re-add the `35e0107c` edge, confirms red, then reverts.
+- The reviewer narrows the new rule (procedures only), and confirms the styleguide control fails.
+- The reviewer writes `measurements/ic02-curation.md` with the commands and outputs, and the orchestrator commits it on the Mission branch.
 - The reviewer checks that the row edits copy the files verbatim and add no new grounding claims.
 
 ## Progress & Status
