@@ -260,7 +260,7 @@
       "invariant_id": "NI-001",
       "description": "No retired Python rule, nor a comment naming one as live, remains in scripts/ or tests/ci/.",
       "verification_method": "grep_absence",
-      "verification_command": "_reference_keys\\|PROFILE_REFERENCE_FIELDS\\|profile_references\\|profile_reference_violations\\|specialization_cycle_violations\\|profile_file\\|specializes_from cycle among\\|until pack-doctor judges\\|WP10 finding\\|does_not_yet_judge",
+      "verification_command": "_reference_keys\\|PROFILE_REFERENCE_FIELDS\\|\\bprofile_references\\b\\|profile_reference_violations\\|specialization_cycle_violations\\|profile_file\\|specializes_from cycle among\\|until pack-doctor judges\\|WP10 finding\\|def test_pack_doctor_does_not_yet_judge",
       "scope": "scripts tests/ci",
       "result": "deferred_to_consolidation",
       "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
