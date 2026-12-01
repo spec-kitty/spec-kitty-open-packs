@@ -336,6 +336,13 @@ class CharterServiceJob(unittest.TestCase):
         gradles = [step for step in steps if str(step.get("uses", "")).startswith("gradle/actions/setup-gradle@")]
         self.assertEqual(len(gradles), 2)
         for_move, for_pin = gradles
+        # The schema job builds nothing but the move's pack-doctor: one Gradle step, before its move, under the same if.
+        _, schema = job_named(self.workflow, "Charter Pack validation")
+        schema_gradles = [i for i, step in enumerate(schema["steps"])
+                          if str(step.get("uses", "")).startswith("gradle/actions/setup-gradle@")]
+        self.assertEqual(len(schema_gradles), 1)
+        self.assertLess(schema_gradles[0], next(i for i, step in enumerate(schema["steps"]) if step.get("id") == "move"))
+        self.assertEqual(schema["steps"][schema_gradles[0]]["if"], for_move["if"])
         move = next(i for i, step in enumerate(steps) if step.get("id") == "move")
         pin = next(i for i, step in enumerate(steps) if step.get("id") == "pin")
         self.assertLess(steps.index(for_move), move)
