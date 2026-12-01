@@ -5,14 +5,16 @@
 #   - the "Charter service validation" job builds, or downloads, the charter service for the same
 #     `commit` and asks it to compose and register every pack (scripts/ci/charter_service_check.py).
 #   - the same job gates every pack on the charter's whole-pack check, pack-doctor (`validate --round-trip --full`:
-#     each pack, the closure, the references and the round trip; #345): the release's pack-doctor jar on a release
-#     pin, built from `commit` on a main pin (scripts/ci/charter_pack_doctor_jar.sh, scripts/ci/charter_pack_doctor.py).
+#     each pack, the closure, the references, the relations and the round trip; #345): the release's pack-doctor jar
+#     on a release pin, built from `commit` on a main pin (scripts/ci/charter_pack_doctor_jar.sh,
+#     scripts/ci/charter_pack_doctor.py).
 #
 # Pin policy (operator ruling, 2026-11-18): pin a charter release or pre-release tag by default; pin
 # charter `main` HEAD (a commit, with `release_tag` and both digests empty) only on demand.
 # .github/workflows/charter-track.yml (#253) proposes each newer release as one bump pull request, written
 # by scripts/ci/charter_pin.py apply, and runs the same checks against charter `main` on demand.
-# Pinned to charter `main` on demand by operator ruling, 2026-11-25 (#345).
+# Pinned to charter `main` on demand by operator ruling, 2026-11-25 (#345); moved to charter `main` acb4b140, where
+# pack-doctor adds the relations check, by operator ruling (decision 01M8M3N7MQJD7118YGNTF0W5M2, 2026-11-29; #358).
 #
 # commit       the spec-kitty-charter commit, 40 lowercase hex characters. Never a branch or a tag:
 #              a pin must name the same code tomorrow. On a release pin, the commit `release_tag` points
@@ -30,7 +32,7 @@
 #              states it; set with `release_tag`, empty while it is. The job refuses a jar with any other
 #              digest. A release cut before the charter added pack-doctor ships no
 #              pack-doctor jar, so cannot be pinned (#345).
-commit: f6f21e4c086cb37d42c7b93b903725e11bcaad8b
-release_tag:
-jar_sha256:
-pack_doctor_sha256:
+commit: acb4b140b0a69172556ad168fe66f54be82297d5
+release_tag: ""
+jar_sha256: ""
+pack_doctor_sha256: ""
