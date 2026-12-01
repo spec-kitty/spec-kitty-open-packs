@@ -794,6 +794,8 @@ def check(root: Path, rows: list[Row], merge_map: dict | None) -> list[str]:
                                 and _norm(edge.get("reason")) == _norm(update.get("from"))):
                             faults.append(f"{row.label}: {key} edge {edge.get('source')} -> {target} keeps the old reason")
 
+    faults.extend(unaccounted_rejects_edges(tree, packs, rows))
+
     # Every cross-pack anti-pattern edge, ledger-made or hand-written, stays inside the owner's closure.
     for key, pack in sorted(packs.items()):
         for _, target, relation in sorted(tree.edges(pack), key=str):
@@ -805,6 +807,33 @@ def check(root: Path, rows: list[Row], merge_map: dict | None) -> list[str]:
         faults.append("depends_on cycle: " + " -> ".join(cyc))
     faults.extend(check_map(rows, merge_map))
     return faults
+
+
+def accounted_edges(rows: list[Row]) -> set[tuple[str, str, str]]:
+    """(pack, source, target) of every rejects edge the ledgers write: each row's owner edge, and its also_rejects and
+    also_rejected_by edges (``extra_edges``), exactly as ``_apply_row`` and ``_apply_extras`` add them."""
+    out = set()
+    for row in rows:
+        try:
+            if row.source_parts[1] == "anti_patterns" and owner_urn(row):
+                out.add((row.get("pack"), owner_urn(row), edge_target(row)))
+            for pack_key, _, edge in extra_edges(row):
+                out.add((pack_key, edge["source"], edge["target"]))
+        except (Refusal, KeyError, AttributeError):
+            continue
+    return out
+
+
+def unaccounted_rejects_edges(tree: Tree, packs: dict[str, Pack], rows: list[Row]) -> list[str]:
+    """A rejects edge from a styleguide or procedure that owns a ledger row must be one the ledgers write (#357's landing
+    review: commit 35e0107c removed such an edge, and nothing noticed). Scoped by source only: hand-written edges from
+    tactics, paradigms and directives target ledger anti-patterns too, and own no row."""
+    owners = {owner_urn(row) for row in rows if str(owner_urn(row) or "").startswith(("styleguide:", "procedure:"))}
+    accounted = accounted_edges(rows)
+    return [f"{key}: no ledger row accounts for this rejects edge {source} -> {target}"
+            for key, pack in sorted(packs.items())
+            for source, target, relation in sorted(tree.edges(pack), key=str)
+            if relation == "rejects" and source in owners and (key, source, target) not in accounted]
 
 
 def check_map(rows: list[Row], merge_map: dict | None) -> list[str]:
