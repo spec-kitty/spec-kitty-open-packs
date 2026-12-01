@@ -487,6 +487,8 @@ class ValidatorExitCodes(unittest.TestCase):
             self.assertEqual(code, validator.EXIT_OK, output)
 
     def test_without_an_ignored_rule_stray_markdown_is_unmodelled(self) -> None:
+        # The function on an empty contract, with no `ignored` rule: the charter's table always has one, so no
+        # conformance case can show that the fallback comes only from the contract, never from the code.
         contract = validator.Contract(files=[], exclusions=[], retired=[], payloads=[])
         self.assertEqual(validator.classify(contract, "pack/docs/notes.md"), ("unmodelled", None))
 
@@ -502,34 +504,16 @@ class ValidatorExitCodes(unittest.TestCase):
             for name, shadowed in variants.items():
                 self.assertIn(f"pack/{name}: retired layout: differs only in letter case from '{shadowed}'", output)
             self.assertNotIn("not_held", output)
-            # Only a root file: deeper, a case variant is ordinary Markdown the fallback takes.
             contract = validator.contract_for(root / "contract")
-            self.assertEqual(validator.classify(contract, "pack/tactics/Readme.md")[0], "ignored")
-            self.assertEqual(validator.classify(contract, "pack/README.md")[0], "file")
             # The repository's non-vacuity fixture for FR-022 holds the variant, and only the variant.
             fixture = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "invalid" / "case-variant-readme"
             names = {path.name for path in fixture.iterdir()}
             self.assertIn("Readme.md", names)
             self.assertNotIn("README.md", names)
+            # The reason the gate prints names the rule's file. The cases leave the reason text out of the contract,
+            # so no case covers it.
             self.assertEqual(validator.classify(contract, "case-variant-readme/Readme.md")[1].reason,
                              "differs only in letter case from 'README.md'")
-
-    def test_the_ignored_rule_comes_after_every_other_rule(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            self.write_contract(root, RETIRED + 'exclusions:\n  - match: "*/missions/README.md"\n    reason: notes\n'
-                                'payloads:\n  - match: "*/templates/**/*"\n    kind: template\n    content_form: bytes\n')
-            contract = validator.contract_for(root / "contract")
-            for path, kind in (("p/README.md", "file"), ("p/missions/README.md", "excluded"), ("p/PROVENANCE.md", "retired"),
-                               ("p/templates/a.md", "payload"), ("p/docs/a.md", "ignored"), ("p/docs/A.MD", "ignored"),
-                               # folded onto an exclusion: still the fallback's
-                               ("p/Missions/README.md", "ignored"),
-                               # folded onto a files rule: refused, never swept up by the fallback
-                               ("p/toolguides/x.guide.MD", "unmodelled"), ("p/Templates/a.md", "unmodelled"),
-                               # a case variant is a root file only: `*/presets/*.yaml` anchors no root file
-                               ("p/Presets/x.yaml", "unmodelled")):
-                with self.subTest(path):
-                    self.assertEqual(validator.classify(contract, path)[0], kind)
 
     def test_a_retired_rule_beats_a_files_rule_unless_an_exclusion_matches_too(self) -> None:
         """Charter slice F (ADR-0077): the folded step contracts' graph fragment is a `**/*.graph.yaml` its retired rule
@@ -543,13 +527,13 @@ class ValidatorExitCodes(unittest.TestCase):
                                           "mission_step_contract.graph.yaml": "nodes: [{urn: 'mission_step_contract:x'}]\n",
                                           "tactic.graph.yaml": "nodes: []\n"})
             contract = validator.contract_for(root / "contract")
-            self.assertEqual(validator.classify(contract, "pack/mission_step_contract.graph.yaml")[0], "retired")
-            self.assertEqual(validator.classify(contract, "pack/tactic.graph.yaml")[0], "file")
             code, output = self.run_validator(root, str(pack))
             self.assertEqual(code, validator.EXIT_INVALID, output)
             self.assertEqual(output.count("retired layout"), 2, output)
             self.assertNotIn("schema at", output)
             # When an exclusion matches too, the retired rule does not take precedence: table order decides again.
+            # No case has a path that a files, an exclusions and a retired rule all take, as written or in lower
+            # case, so no case covers this part of step 1.
             excluded = validator.Contract(files=contract.files, exclusions=[validator.Rule(
                 validator.glob_to_regex("*/mission_step_contract.graph.yaml"), "*/mission_step_contract.graph.yaml",
                 reason="kept")], retired=contract.retired, payloads=[])
@@ -563,7 +547,6 @@ class ValidatorExitCodes(unittest.TestCase):
             self.write_contract(root, '  - match: "*/*.graph.yaml"\n    schema: tactic\n')
             pack = self.write_pack(root, {"drg/tactic.graph.yaml": "nodes: []\n", "tactic.graph.yaml": "nodes: []\n"})
             contract = validator.contract_for(root / "contract")
-            self.assertEqual(validator.classify(contract, "pack/drg/tactic.graph.yaml")[0], "unmodelled")
             self.assertTrue(validator.kind_mapped(contract, "graph"))
             code, output = self.run_validator(root, str(pack))
             self.assertEqual(code, validator.EXIT_OK, output)
@@ -638,44 +621,6 @@ class ValidatorExitCodes(unittest.TestCase):
         )
         with self.assertRaises(validator.MarkdownRefused):  # a plain space-only title is still empty
             validator.parse_markdown("## \u2003\n")
-
-    def test_a_specializes_from_cycle_among_agent_profiles_is_named_in_order(self) -> None:
-        """#286 (charter ADR-0078 decision 2): the specialization edges are acyclic; a profile may have several parents."""
-        def pack(root: Path, name: str, edges: str) -> Path:
-            (root / name / "drg").mkdir(parents=True)
-            (root / name / "pack.yaml").write_text(f"pack_id: {name}\nname: {name}\npack_level: org\n", encoding="utf-8")
-            (root / name / "drg" / "fragment.yaml").write_text(f"nodes: []\nedges: {edges}\n", encoding="utf-8")
-            return root / name
-
-        spec = "{{source: 'agent_profile:{}', target: '{}agent_profile:{}', relation: specializes_from}}"
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            # Several parents and a shared ancestor: acyclic, so nothing to report.
-            base = pack(root, "base", f"[{spec.format('ivan', '', 'generic')}]")
-            langs = pack(root, "langs", "[" + ", ".join((spec.format("gwen", "base::", "ivan"), spec.format("gwen", "base::", "generic"),
-                                                          spec.format("jenny", "base::", "ivan"))) + "]")
-            self.assertEqual(validator.specialization_cycle_violations([base, langs]), [])
-            # The positive control: two profiles that specialize each other, across packs and qualified.
-            loop = pack(root, "loop", f"[{spec.format('zed', 'base::', 'ivan')}, {spec.format('generic', 'loop::', 'zed')}]")
-            self.assertEqual(validator.specialization_cycle_violations([base, langs, loop]),
-                             ["specializes_from cycle among agent profiles: generic -> zed -> ivan -> generic"])
-            mutual = pack(root, "mutual", f"[{spec.format('bob', '', 'amy')}, {spec.format('amy', '', 'bob')}]")
-            self.assertEqual(validator.specialization_cycle_violations([mutual]),
-                             ["specializes_from cycle among agent profiles: amy -> bob -> amy"])
-            # Edges of another relation, or between other kinds, are not specialization edges.
-            other = pack(root, "other", "[{source: 'agent_profile:x', target: 'agent_profile:y', relation: requires}, "
-                                        "{source: 'agent_profile:y', target: 'agent_profile:x', relation: requires}]")
-            self.assertEqual(validator.specialization_cycle_violations([other]), [])
-
-    def test_a_long_specialization_chain_does_not_exhaust_the_recursion_limit(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "deep"
-            (root / "drg").mkdir(parents=True)
-            (root / "pack.yaml").write_text("pack_id: deep\nname: deep\npack_level: org\n", encoding="utf-8")
-            edges = "".join(f"  - {{source: 'agent_profile:p{i}', target: 'agent_profile:p{i + 1}', relation: specializes_from}}\n"
-                            for i in range(5000))
-            (root / "drg" / "fragment.yaml").write_text(f"nodes: []\nedges:\n{edges}", encoding="utf-8")
-            self.assertEqual(validator.specialization_cycle_violations([root]), [])
 
     def test_a_bare_vocabulary_edge_to_a_held_term_resolves(self) -> None:
         """A term is never declared: a vocabulary edge reaches it as term:<context-id>/<term-id> (charter ADR-0049)."""
@@ -755,9 +700,9 @@ CONSUMER = "01ARWG13C000000000000000YY"
 
 
 class CompositionChecks(unittest.TestCase):
-    """What ``--cross-pack`` still judges because the charter service does not: agent-profile references,
-    an id re-declared at another level, and the held-artifact rules those references resolve against. The
-    composition rules the service makes (descriptors, ``depends_on``, edge ends) are its job, in
+    """What ``--cross-pack`` still judges because the charter does not: an id re-declared at another level, a bare
+    edge end no pack resolves, an undeclared prompt-fragment slot, and the held-artifact rules a bare end resolves
+    against. The composition rules the service makes (descriptors, ``depends_on``, edge ends) are its job, in
     ``scripts/ci/charter_service_check.py``, and are no longer judged here."""
 
     CONTRACT = validator.Contract(
@@ -860,13 +805,10 @@ class CompositionChecks(unittest.TestCase):
         })
         consumer = self.consumer(
             "[{source: 'tactic:own', target: 'tactic:nowhere', relation: requires}, "
-            "{source: 'agent_profile:a', target: 'agent_profile:b', relation: specializes_from}, "
-            "{source: 'agent_profile:b', target: 'agent_profile:a', relation: specializes_from}, "
             "{source: 'step_enhancement:enh', target: 'built-in::action:dev/plan', relation: enhances}]",
             files={
                 "pack.yaml": self.descriptor(CONSUMER, "consumer", (BUILT_IN,), level="org"),
                 "tactics/again.tactic.yaml": "id: held\n",
-                "agent_profiles/p.agent.yaml": self.profile_file(tactic_id="nowhere-held"),
                 "missions/dev/enhancements/enh.step-enhancement.yaml": "id: enh\nprompt_fragments:\n- {slot: 'x:other', path: f.md}\n",
             })
         found = self.found(built_in, consumer)
@@ -874,8 +816,6 @@ class CompositionChecks(unittest.TestCase):
             "tactic:held: declared by packs of different levels",  # ADR-0053 decision 6
             "consumer/drg/fragment.yaml: edge target 'tactic:nowhere' resolves to no node of any pack",  # DIV-007
             "prompt_slot_missing at /prompt_fragments/0/slot",  # C38
-            "specializes_from cycle among agent profiles: a -> b -> a",  # ruling R-s remainder
-            "bare tactic reference 'nowhere-held' resolves to no artifact of any pack",  # rule-coverage.md row 6
         ):
             with self.subTest(expected):
                 self.assertIn(expected, found)
@@ -939,117 +879,6 @@ class CompositionChecks(unittest.TestCase):
         self.assertIn(("template", "held.md"), held)
         self.assertNotIn(("template", "filed.tactic.yaml"), held)
 
-    def profile_file(self, tactic_id: str = "own", styleguide_id: str | None = None,
-                     toolguide_id: str | None = None, directive_code: str | None = None,
-                     procedure: str | None = None) -> str:
-        """An agent profile naming the given reference ids (a directive by its ``code``);
-        ``None`` leaves a field out. The default tactic id is the consumer pack's own
-        tactic, which stays bare."""
-        parts = [f"tactic-references:\n  - id: {tactic_id}\n    rationale: r\n"]
-        if styleguide_id is not None:
-            parts.append(f"styleguide-references:\n  - id: {styleguide_id}\n    rationale: r\n")
-        if toolguide_id is not None:
-            parts.append(f"toolguide-references:\n  - id: {toolguide_id}\n    rationale: r\n")
-        if directive_code is not None:
-            parts.append(f"directive-references:\n  - code: {directive_code}\n    name: n\n    rationale: r\n")
-        if procedure is not None:
-            parts.append(f"collaboration:\n  operating-procedures:\n    - {procedure}\n")
-        return "".join(parts)
-
-    def test_a_bare_agent_profile_reference_held_only_by_a_dependency_fails_and_qualifying_fixes_it(self) -> None:
-        built_in = self.built_in()
-        self.write("built-in", {
-            "styleguides/held.styleguide.yaml": "id: held-style\n",
-            "toolguides/held.toolguide.yaml": "id: held-tool\n",
-            "procedures/held.procedure.yaml": "id: held-procedure\n",
-        })
-        bare = self.consumer(files={"agent_profiles/p.agent.yaml": self.profile_file(
-            tactic_id="held", styleguide_id="held-style", toolguide_id="held-tool", procedure="held-procedure")})
-        found = self.found(built_in, bare)
-        for kind, ref in (
-            ("tactic", "held"), ("styleguide", "held-style"),
-            ("toolguide", "held-tool"), ("procedure", "held-procedure"),
-        ):
-            with self.subTest(kind=kind):
-                self.assertIn(
-                    f"consumer/agent_profiles/p.agent.yaml: bare {kind} reference {ref!r} is held only by built-in; "
-                    "qualify it with that pack's name",
-                    found,
-                )
-        qualified = self.consumer(files={"agent_profiles/p.agent.yaml": self.profile_file(
-            tactic_id="built-in::held", styleguide_id="built-in::held-style",
-            toolguide_id="built-in::held-tool", procedure="built-in::held-procedure")})
-        self.assertEqual(self.found(built_in, qualified), "")
-
-    def test_a_bare_directive_code_held_only_by_a_dependency_fails_and_qualifying_fixes_it(self) -> None:
-        built_in = self.built_in()
-        self.write("built-in", {"directives/held.directive.yaml": "id: DIR_HELD\n"})
-        bare = self.consumer(files={"agent_profiles/p.agent.yaml": self.profile_file(directive_code="DIR_HELD")})
-        self.assertIn(
-            "consumer/agent_profiles/p.agent.yaml: bare directive reference 'DIR_HELD' is held only by built-in; "
-            "qualify it with that pack's name",
-            self.found(built_in, bare),
-        )
-        qualified = self.consumer(files={"agent_profiles/p.agent.yaml": self.profile_file(directive_code="built-in::DIR_HELD")})
-        self.assertEqual(self.found(built_in, qualified), "")
-
-    def test_a_directive_code_also_names_an_id_numbered_under_directive(self) -> None:
-        built_in = self.built_in()
-        self.write("built-in", {
-            "directives/numbered.directive.yaml": "id: DIRECTIVE_010\n",
-            "agent_profiles/own.agent.yaml": self.profile_file(tactic_id="held", directive_code="'010'"),
-        })
-        self.assertEqual(self.found(built_in), "")
-
-    def test_an_agent_profiles_own_references_stay_bare_and_one_no_pack_holds_is_refused(self) -> None:
-        built_in = self.built_in()
-        files = {
-            "styleguides/own.styleguide.yaml": "id: own-style\n",
-            "toolguides/own.toolguide.yaml": "id: own-tool\n",
-            "procedures/own.procedure.yaml": "id: own-procedure\n",
-            "agent_profiles/p.agent.yaml": self.profile_file(
-                tactic_id="own", styleguide_id="own-style", toolguide_id="own-tool", procedure="own-procedure"),
-        }
-        self.assertEqual(self.found(built_in, self.consumer(files=files)), "")
-        nowhere = self.consumer(files={"agent_profiles/p.agent.yaml": self.profile_file(tactic_id="nowhere")})
-        self.assertIn(
-            "consumer/agent_profiles/p.agent.yaml: bare tactic reference 'nowhere' resolves to no artifact of any pack",
-            self.found(built_in, nowhere),
-        )
-
-    def test_a_profile_reference_qualified_with_the_profiles_own_pack_is_refused(self) -> None:
-        built_in = self.built_in()
-        # the referrer looks like the real qa pack: directory `qa`, descriptor name `quality-assurance`
-        referrer = self.write("qa", {
-            "pack.yaml": self.descriptor(CONSUMER, "quality-assurance", (BUILT_IN,)),
-            "tactics/own.tactic.yaml": "id: own\n",
-            "drg/fragment.yaml": "nodes: []\nedges: []\n",
-        })
-        for qualifier in ("qa", "quality-assurance"):  # the directory name and the descriptor name
-            with self.subTest(qualifier=qualifier):
-                self.write("qa", {"agent_profiles/p.agent.yaml": self.profile_file(tactic_id=f"{qualifier}::own")})
-                found = self.found(built_in, referrer)
-                self.assertIn(
-                    f"qa/agent_profiles/p.agent.yaml: reference '{qualifier}::own' names this profile's own pack; "
-                    "references inside one pack stay bare",
-                    found,
-                )
-                self.assertNotIn("outside this pack's depends_on closure", found)
-        self.write("qa", {"agent_profiles/p.agent.yaml": self.profile_file(tactic_id="built-in::held")})
-        self.assertEqual(self.found(built_in, referrer), "")  # a dependency's qualifier keeps passing
-
-    def test_a_qualified_agent_profile_reference_outside_the_closure_or_unheld_fails(self) -> None:
-        built_in = self.built_in()
-        for label, depends_on, reference, expected in (
-            ("outside the closure", (), "built-in::held", "outside this pack's depends_on closure"),
-            ("no such pack", (BUILT_IN,), "nowhere::held", "outside this pack's depends_on closure"),
-            ("unheld by the named pack", (BUILT_IN,), "built-in::gone", "built-in does not hold tactic 'gone'"),
-        ):
-            with self.subTest(label):
-                profile = self.profile_file(tactic_id=reference)
-                found = self.found(built_in, self.consumer(files={"agent_profiles/p.agent.yaml": profile}, depends_on=depends_on))
-                self.assertIn(f"consumer/agent_profiles/p.agent.yaml: reference '{reference}'", found)
-                self.assertIn(expected, found)
 
 
 class AntiPatternFilesOnThePinnedContract(unittest.TestCase):
@@ -1104,10 +933,32 @@ class AntiPatternFilesOnThePinnedContract(unittest.TestCase):
 
 class ClassifierConformance(unittest.TestCase):
     """The charter's own classification cases at the pin (contracts/packs/conformance/classifier-cases.yaml): every
-    path is classified as the charter states, by the same rule (precedence of retired over files included)."""
+    path is classified as the charter states, by the same rule. They are the only oracle for the charter's rules: no
+    other test here asserts what a charter rule makes of a path."""
 
     EXPECT = {"file": "mapped", "payload": "mapped", "excluded": "excluded", "ignored": "excluded",
               "retired": "retired", "unmodelled": "unmodelled"}
+
+    # The paths the charter's packs changelog names under #661 that the cases do not hold (contracts/packs/CHANGELOG.md
+    # at acb4b140, the #661 entry), each with the verdict that entry and the rules of file-kinds.yaml at that commit give.
+    HOUSE_CASES = (
+        # "A file a `files` rule maps under a retired directory spelled in another letter case was read as its kind;
+        # it is refused as retired"
+        {"path": "core/Mission_Types/a.directive.yaml", "expect": "retired", "rule": "*/mission_types/*.yaml"},
+        {"path": "core/Missions/mission-steps/a.skill.yaml", "expect": "retired", "rule": "*/missions/mission-steps/**/*"},
+        # "`core/glossaries/x.Glossary-Pack.yaml` ... were unmodelled; they are refused as retired under their family's rule"
+        {"path": "core/glossaries/x.Glossary-Pack.yaml", "expect": "retired", "rule": "**/*.glossary-pack.yaml"},
+        # "... were excluded as hidden files; they are judged as their kind"
+        {"path": "core/templates/.A.Tactic.yaml", "expect": "mapped", "rule": "**/*.tactic.yaml",
+         "kind": "tactic", "schema": "schemas/tactic.schema.json", "content_form": "yaml"},
+        {"path": "core/missions/plan/.A.Tactic.yaml", "expect": "mapped", "rule": "**/*.tactic.yaml",
+         "kind": "tactic", "schema": "schemas/tactic.schema.json", "content_form": "yaml"},
+        {"path": "core/missions/plan/steps/.X.Prompt.md", "expect": "mapped", "rule": "*/missions/*/steps/*.prompt.md",
+         "kind": "mission-step-prompt", "schema": "schemas/mission-step-prompt.schema.json", "content_form": "markdown"},
+        # "were `template` or `asset-payload` payloads, held as bytes; they are excluded under their exclusion"
+        {"path": "core/missions/plan/templates/Plan-Field-Declaration.yaml", "expect": "excluded",
+         "rule": "**/templates/plan-field-declaration.yaml"},
+    )
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -1122,14 +973,31 @@ class ClassifierConformance(unittest.TestCase):
                 text = response.read().decode("utf-8")
         cls.cases = yaml.safe_load(text)["cases"]
 
+    def assert_case(self, case: dict[str, str]) -> None:
+        kind, rule = validator.classify(self.contract, case["path"])
+        self.assertEqual(self.EXPECT[kind], case["expect"])
+        self.assertEqual(rule.match if rule else None, case.get("rule"))
+        if case["expect"] == "mapped":
+            self.assertEqual(rule.content_form, case["content_form"])
+            if kind == "file":  # a files rule's kind is its schema name
+                self.assertEqual((rule.schema, f"schemas/{rule.schema}.schema.json"), (case["kind"], case["schema"]))
+            else:  # a payload has no schema; its kind is the payload rule's
+                self.assertNotIn("schema", case)
+                self.assertEqual(rule.kind, case["kind"])
+
     def test_every_case_is_classified_as_the_charter_states(self) -> None:
-        self.assertGreater(len(self.cases), 50)
+        self.assertGreaterEqual(len(self.cases), 100)
         for case in self.cases:
             with self.subTest(case["path"]):
-                kind, rule = validator.classify(self.contract, case["path"])
-                self.assertEqual(self.EXPECT[kind], case["expect"])
-                if "rule" in case:
-                    self.assertEqual(rule.match if rule else None, case["rule"])
+                self.assert_case(case)
+
+    def test_the_changelog_paths_no_case_holds_are_classified_as_the_changelog_states(self) -> None:
+        """House cases, citing spec-kitty/spec-kitty-charter contracts/packs/CHANGELOG.md at acb4b140 (#661)."""
+        held = {case["path"] for case in self.cases}
+        for case in self.HOUSE_CASES:
+            with self.subTest(case["path"]):
+                self.assertNotIn(case["path"], held)  # once the charter adds the case, this one is redundant
+                self.assert_case(case)
 
 
 class CompanionLintOnTheShippedPacks(unittest.TestCase):
