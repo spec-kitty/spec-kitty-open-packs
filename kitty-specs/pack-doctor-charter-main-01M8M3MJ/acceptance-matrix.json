@@ -188,10 +188,10 @@
       "criterion_id": "NFR-005",
       "description": "100 of charter main's 100 classifier conformance cases pass against the Python mirror, and the test asserts at least 100 cases at the pin.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): ClassifierConformance at acb4b140 (contract fetched at the pin) -> OK; the pin's conformance/classifier-cases.yaml holds 100 cases, all pass (test_every_case_is_classified_as_the_charter_states); the test asserts assertGreaterEqual(len(self.cases), 100)",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:53:40.124143+00:00",
       "notes": "tests/ci/test_validate_pack_schemas.py ClassifierConformance at acb4b140 (WP04 review)."
     },
     {
