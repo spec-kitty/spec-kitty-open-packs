@@ -131,7 +131,8 @@ entries:
   title: Storage or Wire Format on Domain Types
   description: Binding a core domain type directly to a storage schema or a wire format, through serialization or ORM attributes
     or an entity mapped onto a fixed record layout, so a change to one format silently changes business behaviour or breaks
-    the others.
+    the others. For a fixed layout, offsets, padding and sign handling leak into persistence code, so keep a codec for the layout
+    and map explicitly.
   severity: breaking
   severity_grounding: '"a field added to one breaks the others": a wrong result -> breaking; the rust member says "a wire-format
     change silently changes business behaviour"'
@@ -142,22 +143,22 @@ entries:
     \ sqlx::FromRow)]\npub struct Account {\n    #[serde(default)] // a missing field now means 0 to the business rules\n\
     \    pub balance: i64,\n}"
   bad_example_source: bad_example of each member, verbatim, labelled by language
-  good_example: "// java\nrecord PaymentLine(String reference, long amountCents, byte status) {}   // the layout, nothing\
-    \ else\n\nfinal class PaymentLineCodec {\n    PaymentLine read(ByteBuffer line) { /* offsets, padding and sign handling\
-    \ live here */ }\n    void write(PaymentLine payment, ByteBuffer out) { /* ... */ }\n}\n\nfinal class PaymentMapper {\
-    \                       // PaymentStatus follows the fromByte pattern above\n    Payment toDomain(PaymentLine line) {\n\
-    \        return new Payment(line.reference().strip(),\n                BigDecimal.valueOf(line.amountCents(), 2),\n  \
-    \              PaymentStatus.fromByte(line.status()));\n    }\n\n    PaymentEntity toEntity(Payment payment) { /* field\
-    \ by field, no layout knowledge */ }\n}\n\n@Entity\nclass PaymentEntity { @Id String reference; BigDecimal amount; @Enumerated(EnumType.STRING)\
-    \ PaymentStatus status; }\n\n// rust\npub struct Account { balance: Money }          // domain\n\n#[derive(Deserialize)]\n\
-    struct AccountRow { balance_minor: i64, currency: String } // adapter\n\nimpl TryFrom<AccountRow> for Account { /* validate\
-    \ and convert */ }"
+  good_example: "// java\nrecord PaymentLine(String reference, long amountCents, byte status) {}   // the layout, nothing else\n\
+    \nfinal class PaymentLineCodec {\n    PaymentLine read(ByteBuffer line) { /* offsets, padding and sign handling live here\
+    \ */ }\n    void write(PaymentLine payment, ByteBuffer out) { /* ... */ }\n}\n\nfinal class PaymentMapper {            \
+    \           // PaymentStatus.fromByte maps the status byte\n    Payment toDomain(PaymentLine line) {\n        return new\
+    \ Payment(line.reference().strip(),\n                BigDecimal.valueOf(line.amountCents(), 2),\n                PaymentStatus.fromByte(line.status()));\n\
+    \    }\n\n    PaymentEntity toEntity(Payment payment) { /* field by field, no layout knowledge */ }\n}\n\n@Entity\nclass\
+    \ PaymentEntity { @Id String reference; BigDecimal amount; @Enumerated(EnumType.STRING) PaymentStatus status; }\n\n// rust\n\
+    pub struct Account { balance: Money }          // domain\n\n#[derive(Deserialize)]\nstruct AccountRow { balance_minor: i64,\
+    \ currency: String } // adapter\n\nimpl TryFrom<AccountRow> for Account { /* validate and convert */ }"
   title_source: authored (decision 01M89PVM9PJBPPE46BSHQN1P0M)
   description_source: authored (decision 01M89PVM9PJBPPE46BSHQN1P0M), from the members' shared claim
   operator_question: null
-  merge_note: 'good_example: each member''s verbatim good_example, labelled by language. The java comment "PaymentStatus follows
-    the fromByte pattern above" points at java-conventions text a foundation file does not carry; it stays verbatim, since
-    no ruling allows an edit (review nit N3)'
+  merge_note: 'good_example: each member''s verbatim good_example, labelled by language, except the java comment on PaymentMapper:
+    landing commit 11b12181 rewrote "PaymentStatus follows the fromByte pattern above", which pointed at java-conventions text
+    a foundation file does not carry, as "PaymentStatus.fromByte maps the status byte"'
+  landing_note: description, good_example follow the file as landing commit 11b12181 (#357) restored it
 - source: styleguides/rust-conventions.styleguide.yaml#/anti_patterns/8
   source_title: Storage Attributes on Domain Types
   pack: rust
@@ -195,8 +196,8 @@ entries:
   merge_reason: 'both: "swallows its rejection, and the caller continues as if the work had finished" / "nobody waiting for
     it … and its errors vanish"'
   title: Unowned Asynchronous Work
-  description: Starting asynchronous work that nothing awaits or handles. Its failures vanish, it can outlive its caller,
-    and the caller continues as if the work had finished.
+  description: Starting asynchronous work that nothing awaits or handles. Its failures vanish, it can outlive its caller, it
+    leaks on shutdown, races with tests, and the caller continues as if the work had finished.
   severity: severe
   severity_grounding: '"its errors vanish": failures go unseen, the guidance''s purpose is defeated -> severe; the javascript
     member says "swallows its rejection"'
@@ -210,6 +211,7 @@ entries:
   title_source: authored (decision 01M89PVM9PJBPPE46BSHQN1P0M)
   description_source: authored (decision 01M89PVM9PJBPPE46BSHQN1P0M), from the members' shared claim
   operator_question: null
+  landing_note: description follows the file as landing commit 11b12181 (#357) restored it
 - source: styleguides/typescript-conventions.styleguide.yaml#/anti_patterns/2
   source_title: Floating Promise
   pack: javascript

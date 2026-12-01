@@ -379,22 +379,16 @@ entries:
   severity: smell
   severity_grounding: '"a failure no longer identifies which trigger broke": a diagnosis cost; the failure is still caught
     -> smell'
-  bad_example: 'Given an empty cart
-
-    When the customer adds an item
-
-    And the customer checks out
-
-    And the customer requests a refund
-
-    Then the refund is processed'
+  bad_example: "# gherkin: Multiple Whens in One Scenario\nGiven an empty cart\nWhen the customer adds an item\nAnd the customer\
+    \ checks out\nAnd the customer requests a refund\nThen the refund is processed\n\n# python: Two Behaviours Wearing One Skeleton\n\
+    def test_order_lifecycle():\n    order = make_order()\n    order.pay()\n    assert order.status == \"paid\"     # behaviour\
+    \ 1\n    order.ship()\n    assert order.status == \"shipped\"  # behaviour 2 — split this out"
   bad_example_source: bad_example
-  good_example: 'Given a cart containing one item
-
-    When the customer checks out
-
-    Then an order is created for that item'
+  good_example: "# gherkin\nGiven a cart containing one item\nWhen the customer checks out\nThen an order is created for that\
+    \ item\n\n# python\ndef test_paying_marks_order_paid():\n    order = make_order()\n    assert order.status == \"new\"  \
+    \    # assumption check\n    order.pay()\n    assert order.status == \"paid\""
   operator_question: null
+  landing_note: bad_example, good_example follow the file as landing commit 11b12181 (#357) restored it
 - source: styleguides/quadruple-a-test-format.styleguide.yaml#/anti_patterns/1
   source_title: Two Behaviours Wearing One Skeleton
   pack: testing
@@ -536,8 +530,10 @@ entries:
   merge_reason: 'both: tests that share state with another test fail for the wrong reason — "Scenario B relying on data created
     by Scenario A" / "Tests that share mutable state … fail non-deterministically depending on execution order"'
   title: Shared mutable state between scenarios
-  description: Scenario B relying on data created by Scenario A. When Scenario A is skipped or fails, Scenario B fails for
-    the wrong reason. Each scenario must establish its own preconditions via Given steps.
+  description: Tests or scenarios that share mutable state (static fields, common database rows without cleanup, module-level
+    variables) fail non-deterministically depending on execution order. Scenario B relying on data created by Scenario A fails
+    for the wrong reason when Scenario A is skipped or fails. Each test or scenario must establish its own preconditions, via
+    Given steps in a scenario.
   severity: severe
   severity_grounding: '"When Scenario A is skipped or fails, Scenario B fails for the wrong reason": false failures defeat
     the suite as a signal -> severe'
@@ -555,6 +551,7 @@ entries:
   good_example_source: good_example of merged member testing styleguides/testing-principles.styleguide.yaml#/anti_patterns/0,
     verbatim
   operator_question: null
+  landing_note: description follows the file as landing commit 11b12181 (#357) restored it
 - source: styleguides/testing-principles.styleguide.yaml#/anti_patterns/0
   source_title: Shared Mutable State Between Tests
   pack: testing
