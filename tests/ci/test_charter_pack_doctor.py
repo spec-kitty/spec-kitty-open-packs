@@ -18,6 +18,7 @@ import tempfile
 import textwrap
 import unittest
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "ci"))
@@ -25,7 +26,10 @@ sys.path.insert(0, str(ROOT / "scripts" / "ci"))
 import charter_pack_doctor as gate  # noqa: E402
 
 SCRIPT = ROOT / "scripts" / "ci" / "charter_pack_doctor.py"
-ALL_CHECKS = ["PACK", "CLOSURE", "REFERENCES", "ROUND_TRIP"]
+ALL_CHECKS = ["PACK", "CLOSURE", "REFERENCES", "RELATIONS", "ROUND_TRIP"]
+#: The gate's fault for each kind of bad ``checks`` (US1 scenarios 2 to 4): each is named on its own.
+UNKNOWN_CHECK = "which the charter does not define"
+CHECK_ORDER = "the report's checks are out of the charter's order"
 
 
 def report(names: list[str], *, problems: list | None = None, checks: list[str] | None = None,
@@ -101,12 +105,72 @@ class JudgeTheSet(unittest.TestCase):
                 self.assertTrue(any("inputs.options" in line for line in self.judge(0, document)))
 
     def test_checks_must_be_an_ordered_list_of_known_checks(self) -> None:
-        for checks in ("PACK CLOSURE REFERENCES ROUND_TRIP", ["CLOSURE", "PACK", "REFERENCES", "ROUND_TRIP"],
-                       [*ALL_CHECKS, "NEW_CHECK"]):
+        # Each kind of fault is named by its own message, not by one merged "not a subset ... in that order".
+        for checks, fault in (("PACK CLOSURE REFERENCES RELATIONS ROUND_TRIP", "not a list of check names"),
+                              (["CLOSURE", "PACK", "REFERENCES", "RELATIONS", "ROUND_TRIP"], CHECK_ORDER),
+                              ([*ALL_CHECKS, "NONSENSE"], f"the report lists check NONSENSE, {UNKNOWN_CHECK}")):
             with self.subTest(checks=checks):
                 document = report(["a", "b"])
                 document["checks"] = checks
-                self.assertTrue(any("the report's checks" in line for line in self.judge(0, document)))
+                failures = self.judge(0, document)
+                self.assertTrue(any(fault in line for line in failures), failures)
+
+    def test_checks_out_of_order_name_the_order_not_an_unknown_check(self) -> None:
+        # US1 scenario 3: every name is the charter's, so only the order is wrong.
+        document = report(["a", "b"], checks=["PACK", "CLOSURE", "REFERENCES", "ROUND_TRIP", "RELATIONS"])
+        failures = self.judge(0, document)
+        self.assertTrue(any(CHECK_ORDER in line for line in failures), failures)
+        self.assertFalse(any(UNKNOWN_CHECK in line for line in failures), failures)
+
+    def test_a_check_the_charter_does_not_define_is_named_not_the_order(self) -> None:
+        # US1 scenario 4, in checks: the name is unknown, and the known checks around it are in order.
+        failures = self.judge(0, report(["a", "b"], checks=["PACK", "CLOSURE", "NONSENSE", "REFERENCES", "RELATIONS",
+                                                             "ROUND_TRIP"]))
+        self.assertTrue(any(f"the report lists check NONSENSE, {UNKNOWN_CHECK}" in line for line in failures), failures)
+        self.assertFalse(any(CHECK_ORDER in line for line in failures), failures)
+
+    def test_checks_out_of_order_and_unknown_are_each_named_once(self) -> None:
+        failures = self.judge(0, report(["a", "b"], checks=["CLOSURE", "PACK", "NONSENSE", "REFERENCES", "RELATIONS",
+                                                             "ROUND_TRIP", "NONSENSE"]))
+        self.assertEqual(sum(UNKNOWN_CHECK in line for line in failures), 1, failures)
+        self.assertEqual(sum(CHECK_ORDER in line for line in failures), 1, failures)
+
+    def test_every_check_missing_from_the_full_set_is_named(self) -> None:
+        # US1 scenario 2: the full set runs every check, so each one left out is named.
+        for check in ALL_CHECKS:
+            with self.subTest(check=check):
+                failures = self.judge(0, report(["a", "b"], checks=[c for c in ALL_CHECKS if c != check]))
+                self.assertIn(f"pack-doctor did not run {check}; a verdict without it proves nothing", failures)
+                self.assertFalse(any(CHECK_ORDER in line or UNKNOWN_CHECK in line for line in failures), failures)
+
+    def test_a_check_left_out_after_a_refusal_is_its_consequence_not_a_second_fault(self) -> None:
+        # With a problem in the report, the checks pack-doctor then left out follow from it: they are listed under the
+        # refusal, worded as its consequence, and the refusal stays the only fault.
+        document = report(["a", "b"], checks=["PACK", "ROUND_TRIP"], problems=[problem("validation_failed")])
+        failures = self.judge(1, document)
+        self.assertIn("  CLOSURE not run, because pack-doctor refused the packs (see the problems above)", failures)
+        self.assertIn("  REFERENCES not run, because pack-doctor refused the packs (see the problems above)", failures)
+        self.assertIn("  RELATIONS not run, because pack-doctor refused the packs (see the problems above)", failures)
+        self.assertEqual([line for line in failures if not line.startswith("  ")],
+                         ["pack-doctor refused the packs (exit 1):"], failures)
+
+    def test_a_skipped_check_the_charter_does_not_define_fails(self) -> None:
+        # US1 scenario 4, in skipped[].check: the pinned charter's enum is CLOSURE, REFERENCES and RELATIONS.
+        for check in ("NONSENSE", "PACK", None):
+            with self.subTest(check=check):
+                document = report(["a", "b"], skipped=[{"check": check, "reason": "no facts"}])
+                failures = self.judge(0, document)
+                self.assertTrue(any(f"the report skips check {check!r}, which the charter does not define" in line
+                                    for line in failures), failures)
+        for check in ("CLOSURE", "REFERENCES", "RELATIONS"):
+            with self.subTest(check=check):
+                self.assertFalse(any("the report skips check" in line for line in self.judge(
+                    0, report(["a", "b"], skipped=[{"check": check, "reason": "no facts"}]))))
+
+    def test_a_four_check_report_of_the_full_set_is_refused_for_relations(self) -> None:
+        # US1 scenario 2: the report of the old pin, without RELATIONS, no longer passes for the full set.
+        failures = self.judge(0, report(["a", "b"], checks=["PACK", "CLOSURE", "REFERENCES", "ROUND_TRIP"]))
+        self.assertEqual(failures, ["pack-doctor did not run RELATIONS; a verdict without it proves nothing"])
 
     def test_a_boolean_exit_code_in_the_summary_fails(self) -> None:
         document = report(["a", "b"])
@@ -208,6 +272,50 @@ class JudgeAnInvalidFixture(unittest.TestCase):
             with self.subTest(fault=needle):
                 failures = self.judge(1, document, "retired")
                 self.assertTrue(any(needle in line for line in failures), failures)
+
+    def test_an_ordered_subset_with_the_rest_skipped_passes(self) -> None:
+        # A fixture refused at PACK lists only the checks it ran, and skips the rest: that refusal is read as usual.
+        refused = report(["x"], checks=["PACK", "ROUND_TRIP"], problems=[problem("validation_failed", "retired")],
+                         skipped=[{"check": "CLOSURE", "reason": "no facts"}, {"check": "REFERENCES", "reason": "no facts"}])
+        self.assertEqual(self.judge(1, refused, "retired"), [])
+
+    def test_a_fixture_run_that_leaves_relations_out_or_skips_it_passes(self) -> None:
+        # US1 scenario 5: a fixture's run may leave RELATIONS out of checks (unknown-dependency lists PACK, CLOSURE and
+        # ROUND_TRIP: no root's closure was judged), or list it in skipped with the checks before it (a pack that
+        # cannot be read), with an ordered subset in checks.
+        reason = "needs the composition facts; x cannot be read"
+        for checks, skipped, code in (
+                (["PACK", "CLOSURE", "ROUND_TRIP"], None, "pack_dependency_unknown"),
+                (["PACK", "ROUND_TRIP"], [{"check": check, "reason": reason}
+                                          for check in ("CLOSURE", "REFERENCES", "RELATIONS")], "retired")):
+            with self.subTest(checks=checks):
+                refused = report(["x"], checks=checks, skipped=skipped,
+                                 problems=[problem(code) if code == "pack_dependency_unknown"
+                                           else problem("validation_failed", code)])
+                self.assertEqual(self.judge(1, refused, code), [])
+
+    def test_an_unknown_check_in_checks_or_skipped_is_refused(self) -> None:
+        # US1 scenario 4: a refusal read from a report naming a check the charter does not define proves nothing.
+        refused = {"checks": report(["x"], checks=["PACK", "NONSENSE", "ROUND_TRIP"],
+                                    problems=[problem("validation_failed", "retired")]),
+                   "skipped": report(["x"], checks=["PACK", "ROUND_TRIP"], problems=[problem("validation_failed", "retired")],
+                                     skipped=[{"check": "NONSENSE", "reason": "no facts"}])}
+        for where, document in refused.items():
+            with self.subTest(where=where):
+                failures = self.judge(1, document, "retired")
+                self.assertTrue(any("NONSENSE" in line and "which the charter does not define" in line
+                                    for line in failures), failures)
+
+    def test_a_check_skipped_twice_or_both_run_and_skipped_is_refused(self) -> None:
+        # FR-005: the skipped list names each check it skips once, and never a check the run lists as run.
+        for where, checks, skipped, says in (
+                ("twice", ["PACK", "ROUND_TRIP"], ["RELATIONS", "RELATIONS"], "skips check RELATIONS more than once"),
+                ("both", ["PACK", "CLOSURE", "ROUND_TRIP"], ["CLOSURE"], "both runs and skips check CLOSURE")):
+            with self.subTest(where=where):
+                document = report(["x"], checks=checks, problems=[problem("validation_failed", "retired")],
+                                  skipped=[{"check": check, "reason": "no facts"} for check in skipped])
+                failures = self.judge(1, document, "retired")
+                self.assertTrue(any(says in line for line in failures), failures)
 
     def test_a_malformed_pack_version_is_a_problem_not_a_crash(self) -> None:
         # #343: rc.3 crashed on it (exit 2, charter#624); pack-doctor refuses it as pack_version_invalid (exit 1).
@@ -323,7 +431,7 @@ STUB = textwrap.dedent("""\
                      "violations": [{"pointer": "pack.yaml", "code": c, "detail": c} for c in codes]}] if codes else []
         answer["stdout"] = json.dumps({"tool": {"name": "pack-doctor", "version": "stub"},
             "inputs": {"packs": packs, "options": {"full": "--full" in sys.argv, "round_trip": "--round-trip" in sys.argv}},
-            "checks": ["PACK", "CLOSURE", "REFERENCES", "ROUND_TRIP"], "problems": problems,
+            "checks": ["PACK", "CLOSURE", "REFERENCES", "RELATIONS", "ROUND_TRIP"], "problems": problems,
             "packs": [{"name": os.path.basename(p.rstrip("/")), "level": "org", "path": p} for p in packs],
             "summary": {"packs": len(packs), "violations": len(codes), "warnings": 0, "notices": 0,
                         "exit_code": answer["exit"]}})
@@ -532,17 +640,48 @@ class JarScript(unittest.TestCase):
                     self.assertFalse((self.tmp / "work").exists() and list((self.tmp / "work").iterdir()))  # no download
 
 
-#: The codes the set run over this checkout may carry until the curation lands (#345 item 7, #350): the inline
-#: ``anti_patterns`` blocks, the file-less ``anti_pattern`` nodes, their knock-on substep delegations, and the round
-#: trip's knock-ons. WP08 (the curation) and WP09 (the restamp) clear them; the problem code wrapping them is
-#: ``validation_failed``.
-CURATION_CODES = {"validation_failed", "artifact_schema_error", "drg_schema_error", "substep_delegation_unresolved",
-                  "round_trip_red", "round_trip_written_unpaired"}
-
-
 #: Descriptor ids of the in-test packs below (any well-formed ULID; the packs are judged under their directory names).
 BASE_ID, TOP_ID, OTHER_ID = "01M6MF4FV4Y48NTGPEDEG5DQPS", "01M6MF4FV4Y48NTGPEDEG5DQPT", "01M6MF4FV4Y48NTGPEDEG5DQPV"
-DIRECTIVE = "id: {id}\nschema_version: '1.0'\ntitle: A rule\nintent: Say what the rule is for.\nenforcement: required\n"
+PARENT_ID, A_ID, B_ID = "01M6MF4FV4Y48NTGPEDEG5DQPW", "01M6MF4FV4Y48NTGPEDEG5DQPX", "01M6MF4FV4Y48NTGPEDEG5DQPY"
+#: The artifact files the in-test packs hold, by kind: (path, text), each formatted with the artifact's id (``artifact``).
+ARTIFACTS = {
+    "directive": ("directives/{slug}.directive.yaml",
+                  "id: {id}\nschema_version: '1.0'\ntitle: A rule\nintent: Say what the rule is for.\nenforcement: required\n"),
+    "tactic": ("tactics/{slug}.tactic.yaml", "id: {id}\nschema_version: '1.0'\nname: A tactic\nsteps:\n- title: Do the thing\n"),
+    "procedure": ("procedures/{slug}.procedure.yaml",
+                  "schema_version: '1.0'\nid: {id}\ntitle: A procedure\ndescription: Do things in order.\n"
+                  "entry_condition: The work is ready.\nexit_condition: The work is done.\nsteps:\n- title: Do the thing\n"),
+    "agent_profile": ("agent_profiles/{slug}.agent.yaml",
+                      "profile-id: {id}\nname: Tester\nrole: implementer\npurpose: Tests things.\n"
+                      "specialization:\n  primary-focus: tests\n"),
+}
+
+
+def artifact(kind: str, artifact_id: str, extra: str = "") -> dict[str, str]:
+    """One file of ``kind`` declaring ``artifact_id``, with ``extra`` YAML appended: ``{path: text}``."""
+    path, text = ARTIFACTS[kind]
+    return {path.format(slug=artifact_id.lower().replace("_", "-")): text.format(id=artifact_id) + extra}
+
+
+#: How an agent profile writes each list it names artifacts in (``referencing``): the list's key, and one item.
+SOURCES = {"directive-references": "- code: {}\n  name: A rule\n  rationale: Why it applies.\n",
+           "collaboration.operating-procedures": "- {}\n",
+           "tactic-references": "- id: {}\n  rationale: Why it applies.\n"}
+#: The fourth source of ``referencing``: the targets of graph edges from the profile, in its pack's fragment.
+EDGE = "graph-edge-target"
+
+
+class Refused(NamedTuple):
+    """A row's expected refusal (``RealPackDoctor.assert_refused``): one problem ``code`` whose detail holds ``detail``,
+    with its only violation at ``pointer`` (``violation``'s code when given, which ``says`` it), or none without a
+    pointer; ``checks`` is the measured check list when it is not every check (``judge``'s ``expected_checks``)."""
+
+    code: str
+    detail: str
+    pointer: str | None = None
+    violation: str | None = None
+    says: str | None = None
+    checks: list[str] | None = None
 
 
 def schema_pass():
@@ -584,16 +723,19 @@ class RealPackDoctor(unittest.TestCase):
                 self.assertIn(f"ok: pack-doctor refuses invalid fixture {fixture.name} as expected "
                               f"({gate.expected_pack_doctor(fixture)})", done.stdout)
 
-    def test_the_set_report_parses_and_holds_only_the_curation_codes(self) -> None:
+    def test_the_set_report_is_clean_and_ran_every_check(self) -> None:
+        # Formerly test_the_set_report_parses_and_holds_only_the_curation_codes, which allowed the curation's codes
+        # (#345 item 7, #350) until the curation landed. At acb4b140 the set has no problem at all (NFR-001).
         packs = gate.pack_dirs(ROOT / "packs") + gate.pack_dirs(ROOT / "tests" / "fixtures" / "valid")
         with tempfile.TemporaryDirectory() as tmp:
             result = gate.run(gate.java_command(None), Path(os.environ["PACK_DOCTOR_JAR"]), packs,
                               Path(tmp) / "packs.yaml")
-        self.assertIn(result.exit_code, (0, 1), result.stderr[-2000:])
+        self.assertEqual(result.exit_code, 0, result.stderr[-2000:])
         self.assertIsNotNone(result.report)
         self.assertEqual(gate.report_faults(result), [])
-        self.assertEqual(list(result.report["checks"])[:1], ["PACK"])
-        self.assertLessEqual(gate.codes(result.report), CURATION_CODES, gate.problem_lines(result.report)[:20])
+        self.assertEqual(result.report["checks"], ALL_CHECKS)
+        self.assertNotIn("skipped", result.report)
+        self.assertEqual(gate.codes(result.report), set(), gate.problem_lines(result.report)[:20])
 
     def test_the_gate_passes_this_checkout(self) -> None:
         done = self.gate_over_this_checkout()
@@ -612,8 +754,8 @@ class RealPackDoctor(unittest.TestCase):
 
     def test_a_stray_note_and_an_unmodelled_stray_file_pass_as_notices(self) -> None:
         # Operator ruling on #331: a stray file warns, never fails. At the pinned charter (spec-kitty-charter#631 is in
-        # f6f21e4c) the round trip skips the files the store does not hold, so notes.txt passes too, as a file_not_held
-        # notice, where the earlier pin refused it as round_trip_red.
+        # acb4b140, as it was in f6f21e4c) the round trip skips the files the store does not hold, so notes.txt passes
+        # too, as a file_not_held notice, where the pin before f6f21e4c refused it as round_trip_red.
         for name in ("notes.md", "notes.txt"):
             with self.subTest(name=name):
                 done = self.run_with_stray(name)
@@ -637,10 +779,14 @@ class RealPackDoctor(unittest.TestCase):
             self.root = Path(temporary.name)
         return self.root
 
-    def pack(self, name: str, pack_id: str, files: dict[str, str], depends_on: tuple[str, ...] = ()) -> Path:
-        """``root/<case>/<name>``: a well-formed org pack holding ``files``, with an empty graph unless they give one."""
+    def pack(self, name: str, pack_id: str, files: dict[str, str], depends_on: tuple[str, ...] = (),
+             level: str = "org", parent_pack: str | None = None) -> Path:
+        """``root/<case>/<name>``: a well-formed pack at ``level`` holding ``files``, with an empty graph unless they give
+        one, depending on ``depends_on`` and naming ``parent_pack`` as its parent when given."""
         descriptor = (f"schema_version: '1.0'\npack_id: {pack_id}\npack_version: 1.0.0\nname: {name}\n"
-                      "pack_level: org\npack_drg: drg/fragment.yaml\n")
+                      f"pack_level: {level}\npack_drg: drg/fragment.yaml\n")
+        if parent_pack:
+            descriptor += f"parent_pack: {parent_pack}\n"
         if depends_on:
             descriptor += "depends_on:\n" + "".join(f"- pack_id: {dep}\n  range: '>=1.0,<2'\n" for dep in depends_on)
         pack = self.scratch() / self.case / name
@@ -649,35 +795,51 @@ class RealPackDoctor(unittest.TestCase):
             (pack / relative).write_text(text, encoding="utf-8")
         return pack
 
-    def judge(self, case: str, build) -> dict:
-        """The report of ``pack-doctor validate --round-trip --full`` over the packs ``build()`` makes under ``case``."""
+    def judge(self, case: str, build, expected_checks: list[str] | None = None) -> dict:
+        """The report of ``pack-doctor validate --round-trip --full`` over the packs ``build()`` makes under ``case``.
+
+        It ran every check, nothing skipped, unless ``expected_checks`` names the checks the measured answer runs (a pack
+        refused at PACK runs PACK and ROUND_TRIP): then it ran exactly those, and skipped every other one, by name."""
         self.case = case
         packs = build()
         result = gate.run(gate.java_command(None), Path(os.environ["PACK_DOCTOR_JAR"]), packs, self.scratch() / f"{case}.yaml")
         self.assertIn(result.exit_code, (0, 1), result.stderr[-2000:])
         self.assertIsNotNone(result.report, result.stderr[-2000:])
         self.assertEqual(gate.report_faults(result), [])
-        self.assertEqual(result.report["checks"], ALL_CHECKS, result.report.get("skipped"))  # nothing skipped: judged
+        if expected_checks is None:
+            self.assertEqual(result.report["checks"], ALL_CHECKS, result.report.get("skipped"))  # nothing skipped: judged
+            self.assertNotIn("skipped", result.report)
+        else:
+            self.assertEqual(result.report["checks"], expected_checks, result.report.get("skipped"))
+            skipped = [entry["check"] for entry in result.report.get("skipped") or []]
+            self.assertEqual(skipped, [check for check in ALL_CHECKS if check not in expected_checks
+                                       and check not in ("PACK", "ROUND_TRIP")])
         return result.report
 
     def assert_clean(self, report: dict) -> None:
         self.assertEqual(report["problems"], [], gate.problem_lines(report))
         self.assertEqual(report["summary"]["exit_code"], 0)
 
-    def assert_refused(self, report: dict, code: str, detail: str, pointer: str | None = None) -> None:
+    def assert_refused(self, report: dict, code: str, detail: str, pointer: str | None = None,
+                       violation: str | None = None) -> None:
+        """Exactly one problem, ``code``, whose detail holds ``detail``; given ``pointer``, its only violation is at it,
+        with the problem's own code, or with ``violation`` when the problem wraps another (``validation_failed``)."""
         problems = [p for p in report["problems"] if p.get("code") == code]
         self.assertEqual(len(problems), 1, gate.problem_lines(report))
         self.assertEqual(len(report["problems"]), 1, gate.problem_lines(report))  # caused by the defect alone
         self.assertIn(detail, problems[0]["detail"])
         if pointer is not None:
-            self.assertEqual([(v["code"], v["pointer"]) for v in problems[0]["violations"]], [(code, pointer)])
+            self.assertEqual([(v["code"], v["pointer"]) for v in problems[0]["violations"]], [(violation or code, pointer)],
+                             gate.problem_lines(report))
+        else:  # a REFERENCES or RELATIONS problem is one fault, its detail's: it wraps no other
+            self.assertEqual(problems[0].get("violations") or [], [], gate.problem_lines(report))
         self.assertEqual(report["summary"]["exit_code"], 1)
 
     # ------------------------------------------------------------------ #346: the preset rules of cross_pack_violations
 
     def preset_pack(self, items: str) -> list[Path]:
         return [self.pack("a", BASE_ID, {
-            "directives/d.directive.yaml": DIRECTIVE.format(id="D_001"),
+            **artifact("directive", "D_001"),
             "drg/fragment.yaml": "nodes:\n- {id: D_001, kind: directives, title: A rule, body_path: directives/d.directive.yaml}\n"
                                  "- {id: NODE_ONLY, kind: directives, title: Only a node}\nedges: []\n",
             "presets/p.yaml": f"schema_version: '1.0'\nid: p\ndescription: A preset.\nactivated_directives:\n{items}",
@@ -737,17 +899,14 @@ class RealPackDoctor(unittest.TestCase):
     def test_a_target_step_whose_prompt_cannot_be_read_is_artifact_schema_error(self) -> None:
         report = self.judge("no-prompt-yet", self.enhanced)
         self.assert_clean(report)
-        self.case = "no-prompt"
-        packs = self.enhanced(prompt=False)
-        result = gate.run(gate.java_command(None), Path(os.environ["PACK_DOCTOR_JAR"]), packs, self.scratch() / "no-prompt.yaml")
-        # The target's own pack is refused at PACK, so CLOSURE and REFERENCES are skipped for the set: that is the answer.
-        self.assertEqual(result.exit_code, 1, result.stderr[-2000:])
-        self.assertEqual(gate.report_faults(result), [])
-        violations = [(v["code"], v["pointer"], v["detail"]) for p in result.report["problems"] for v in p.get("violations") or []]
+        # The target's own pack is refused at PACK, so CLOSURE, REFERENCES and RELATIONS are skipped for the set: the answer.
+        report = self.judge("no-prompt", lambda: self.enhanced(prompt=False), expected_checks=["PACK", "ROUND_TRIP"])
+        self.assertEqual(report["summary"]["exit_code"], 1)
+        violations = [(v["code"], v["pointer"], v["detail"]) for p in report["problems"] for v in p.get("violations") or []]
         self.assertEqual(violations, [("artifact_schema_error", "missions/dev/dev.mission-type.yaml",
                                        "missions/dev/dev.mission-type.yaml: step 'specify' names steps/specify.prompt.md: missing")],
-                         gate.problem_lines(result.report))  # caused by the missing prompt alone
-        self.assertEqual(len(result.report["problems"]), 1, gate.problem_lines(result.report))
+                         gate.problem_lines(report))  # caused by the missing prompt alone
+        self.assertEqual(len(report["problems"]), 1, gate.problem_lines(report))
 
     def test_a_target_step_without_a_prompt_path_is_left_to_open_packs(self) -> None:
         # A step that writes no prompt_path has no prompt (the pinned mission-type schema derives none), so the jar
@@ -865,67 +1024,204 @@ class RealPackDoctor(unittest.TestCase):
         self.assertEqual(report.violations, [f"example-pack/pack-manifest.yaml: missing: a pack carries the manifest the "
                                              f"charter derives; run `pack-doctor remediate {pack}` to write it"])
 
-    # ------------------------------------------------------------------ profile_reference_violations: kept (WP10 finding)
+    # ------------------------------------------------------------------ the references a profile or an edge writes
+    # pack-doctor judges an agent profile's references at REFERENCES, as it judges a graph edge's endpoints (charter
+    # docs/guides/check-packs.md, "The references"), so this repository keeps no Python copy of those rules.
 
-    def profiled(self, reference: str, references: str | None = None) -> list[Path]:
-        """``top`` depends on ``base`` (not on ``other``); its agent profile names ``reference`` as a directive code, or
-        writes ``references`` as its whole ``directive-references`` value when given."""
-        base = self.pack("base", BASE_ID, {"directives/b.directive.yaml": DIRECTIVE.format(id="B_001")})
-        other = self.pack("other", OTHER_ID, {"directives/o.directive.yaml": DIRECTIVE.format(id="O_001")})
-        if references is None:
-            references = f"\n- code: {reference}\n  name: A rule\n  rationale: Why it applies."
-        profile = ("profile-id: tester\nname: Tester\nrole: implementer\npurpose: Tests things.\n"
-                   f"specialization:\n  primary-focus: tests\ndirective-references: {references}\n")
-        top = self.pack("top", TOP_ID, {"directives/t.directive.yaml": DIRECTIVE.format(id="T_001"),
-                                        "agent_profiles/tester.agent.yaml": profile}, depends_on=(BASE_ID,))
-        return [base, other, top]
+    def holding(self, name: str, pack_id: str, files: dict[str, str] | None = None, **descriptor) -> Path:
+        """``self.pack(name, ...)`` holding one artifact of each kind a profile names: the directive ``<N>_001`` (``N``
+        the name's first letter, upper-cased), the tactic ``<name>-tactic`` and the procedure ``<name>-procedure``."""
+        held = {**artifact("directive", f"{name[0].upper()}_001"), **artifact("tactic", f"{name}-tactic"),
+                **artifact("procedure", f"{name}-procedure")}
+        return self.pack(name, pack_id, {**held, **(files or {})}, **descriptor)
 
-    def test_pack_doctor_does_not_yet_judge_agent_profile_references(self) -> None:
-        # #348 maps the first three to pack_reference_unqualified, pack_reference_pack_missing and
-        # pack_reference_artifact_missing at REFERENCES. The jar of the pin accepts all of them: it reads graph edges and
-        # guard and glossary relationships as references (CharterArtifact.writtenReferences), never an agent profile's.
-        # So validate_pack_schemas.py keeps every part of profile_reference_violations. When this fails, the pinned
-        # pack-doctor judges them: retire the matching Python branches.
-        for case, reference in (("held-only-by-another", "B_001"), ("outside-the-closure", "other::O_001"),
-                                ("not-held-by-the-named-pack", "base::B_404"),
-                                ("held-by-no-pack", "NOWHERE_001"), ("own-pack-qualifier", "top::T_001")):
+    def referencing(self, source: str, references) -> list[Path]:
+        """``base``, ``other`` and ``top``, each ``holding`` its artifacts; ``top`` depends on ``base`` (not on ``other``)
+        and holds the profile ``tester``, which writes ``references`` in the list ``source`` names (``SOURCES``), or,
+        for ``EDGE``, the fragment of ``top`` has a ``requires`` edge from the profile to each. ``references`` is a
+        tuple of references, or a string written whole as the list's value. When a reference names the pack
+        ``parent``, it is made too, and ``top`` names it as its ``parent_pack``, never in ``depends_on``."""
+        packs = [self.holding("base", BASE_ID), self.holding("other", OTHER_ID)]
+        parent = any(str(reference).startswith("parent::") for reference in references) \
+            if not isinstance(references, str) else False
+        if parent:
+            packs.append(self.holding("parent", PARENT_ID))
+        lists, edges = "", ""
+        if source == EDGE:
+            edges = "".join(f"- {{source: 'agent_profile:tester', target: '{reference}', relation: requires}}\n"
+                            for reference in references)
+        else:
+            value = references if isinstance(references, str) else \
+                "\n" + "".join(SOURCES[source].format(reference) for reference in references)
+            key, _, inner = source.partition(".")
+            lists = f"{key}:\n  {inner}:{textwrap.indent(value, '  ')}" if inner else f"{key}: {value}"
+            lists = lists if lists.endswith("\n") else lists + "\n"
+        fragment = ("nodes:\n- {id: tester, kind: agent_profiles, title: Tester, body_path: agent_profiles/tester.agent.yaml}\n"
+                    + (f"edges:\n{edges}" if edges else "edges: []\n"))
+        top = self.holding("top", TOP_ID, {**artifact("agent_profile", "tester", lists), "drg/fragment.yaml": fragment},
+                           depends_on=(BASE_ID,), parent_pack=PARENT_ID if parent else None)
+        return [*packs, top]
+
+    def test_agent_profile_references_are_judged_by_pack_doctor(self) -> None:
+        # Formerly test_pack_doctor_does_not_yet_judge_agent_profile_references, which pinned the f6f21e4c jar's
+        # acceptance of every row. At the pin pack-doctor judges a profile's references as it judges a graph edge's
+        # endpoints (#348, #356 item 4; ADR-0064 decision 11), so the schema pass keeps no copy of these rules.
+        # One table of (case, source, references, expected), driven through referencing(); a row's expected is None when
+        # the set is clean. The first row of each source writes every correct form on one profile: the same packs'
+        # positive control for that source's refusals.
+        def unqualified(reference: str) -> Refused:  # bare, and held only by base, another pack of the closure
+            return Refused("pack_reference_unqualified", f"writes the bare reference `{reference}`, which resolves only "
+                                                         f"in pack `base` ({BASE_ID}); a cross-pack reference is written "
+                                                         "pack-qualified")
+
+        def pack_missing(reference: str) -> Refused:  # qualified with a pack outside top's depends_on closure
+            return Refused("pack_reference_pack_missing", f"writes the reference `{reference}`, but the compose holds no "
+                                                          "pack named `other`")
+
+        def artifact_missing(reference: str) -> Refused:  # qualified with base, which does not hold it
+            kind_and_id = reference.split("::", 1)[1]
+            return Refused("pack_reference_artifact_missing", f"writes the reference `{reference}`, but pack `base` "
+                                                              f"({BASE_ID}) does not hold `{kind_and_id}`")
+
+        def schema_error(pointer: str, says: str) -> Refused:  # refused at PACK: CLOSURE, REFERENCES, RELATIONS skipped
+            return Refused("validation_failed", f"1 fault(s), the first at {pointer}", pointer=pointer,
+                           violation="artifact_schema_error", says=says, checks=["PACK", "ROUND_TRIP"])
+
+        operating = "collaboration.operating-procedures"
+        table = (
+            ("directive-references-clean", "directive-references",
+             ("base::B_001", "base::directive:B_001", "T_001", "directive:T_001"), None),
+            ("held-only-by-another", "directive-references", ("B_001",), unqualified("directive:B_001")),
+            ("outside-the-closure", "directive-references", ("other::O_001",), pack_missing("other::directive:O_001")),
+            # US4 scenario 2: parent is in top's closure through parent_pack, but outside its depends_on closure.
+            ("outside-the-closure-parent-pack", "directive-references", ("parent::P_001",),
+             Refused("pack_reference_pack_missing", f"writes the reference `parent::directive:P_001`, but pack `parent` "
+                                                    f"({PARENT_ID}) is outside its depends_on closure")),
+            ("not-held-by-the-named-pack", "directive-references", ("base::B_404",),
+             artifact_missing("base::directive:B_404")),
+            # FR-008, spec-kitty/spec-kitty-charter#685: a bare reference no pack holds, and a reference qualified with
+            # the profile's own pack, are accepted (the house rules that refused them retire by operator ruling
+            # 01M8M3NHYPEKR3B1NMKQ0C0SPE). The sibling base::B_404 on the same profile is refused, and it is the only
+            # problem, so the reference under test is judged and accepted. A REFERENCES problem carries no pointer at
+            # this pin (one problem per reference, no violation), so the detail names the sibling's reference.
+            ("held-by-no-pack", "directive-references", ("NOWHERE_001", "base::B_404"),
+             artifact_missing("base::directive:B_404")),
+            ("own-pack-qualifier", "directive-references", ("top::T_001", "base::B_404"),
+             artifact_missing("base::directive:B_404")),
+            # The control kept from the old test: the jar reads the profile file, since a value that is not a list is
+            # refused there, at PACK.
+            ("not-a-list", "directive-references", "5",
+             schema_error("agent_profiles/tester.agent.yaml#/directive-references",
+                          "agent_profiles/tester.agent.yaml directive-references: expected a list")),
+            (f"{EDGE}-clean", EDGE,
+             ("base::directive:B_001", "directive:T_001", "base::tactic:base-tactic", "procedure:top-procedure"), None),
+            ("edge-held-only-by-another", EDGE, ("directive:B_001",), unqualified("directive:B_001")),
+            ("edge-outside-the-closure", EDGE, ("other::directive:O_001",), pack_missing("other::directive:O_001")),
+            ("edge-not-held", EDGE, ("base::directive:B_404",), artifact_missing("base::directive:B_404")),
+            # US4 scenario 4: the three refusals on two more lists, each read on its own path.
+            (f"{operating}-clean", operating,
+             ("base::base-procedure", "base::procedure:base-procedure", "top-procedure", "procedure:top-procedure"), None),
+            ("procedure-held-only-by-another", operating, ("base-procedure",), unqualified("procedure:base-procedure")),
+            ("procedure-outside-the-closure", operating, ("other::other-procedure",),
+             pack_missing("other::procedure:other-procedure")),
+            ("procedure-not-held-by-the-named-pack", operating, ("base::nowhere-procedure",),
+             artifact_missing("base::procedure:nowhere-procedure")),
+            ("tactic-references-clean", "tactic-references",
+             ("base::base-tactic", "base::tactic:base-tactic", "top-tactic", "tactic:top-tactic"), None),
+            ("tactic-held-only-by-another", "tactic-references", ("base-tactic",), unqualified("tactic:base-tactic")),
+            ("tactic-outside-the-closure", "tactic-references", ("other::other-tactic",),
+             pack_missing("other::tactic:other-tactic")),
+            ("tactic-not-held-by-the-named-pack", "tactic-references", ("base::nowhere-tactic",),
+             artifact_missing("base::tactic:nowhere-tactic")),
+            # FR-009: a short code is no directive id, so the schema refuses it at PACK. The set has no foundation pack,
+            # so base::003 stands in for the qualified form.
+            ("short-code", "directive-references", ("'003'",),
+             schema_error("agent_profiles/tester.agent.yaml#/directive-references/0/code",
+                          "agent_profiles/tester.agent.yaml: 'code' does not match its pattern")),
+            ("qualified-short-code", "directive-references", ("base::003",),
+             schema_error("agent_profiles/tester.agent.yaml#/directive-references/0/code",
+                          "agent_profiles/tester.agent.yaml: 'code' does not match its pattern")),
+        )
+        for case, source, references, expected in table:
             with self.subTest(case):
-                self.assert_clean(self.judge(case, lambda: self.profiled(reference)))
-        # The control: the jar reads the profile file, since a directive-references that is not a list is refused there.
-        # The pack is refused at PACK, so CLOSURE and REFERENCES are skipped for the set: that is the answer.
-        self.case = "not-a-list"
-        packs = self.profiled("B_001", references="5")
-        result = gate.run(gate.java_command(None), Path(os.environ["PACK_DOCTOR_JAR"]), packs, self.scratch() / "not-a-list.yaml")
-        self.assertEqual(result.exit_code, 1, result.stderr[-2000:])
-        self.assertEqual(gate.report_faults(result), [])
-        self.assertEqual([(p["code"], [(v["code"], v["pointer"], v["detail"]) for v in p["violations"]])
-                          for p in result.report["problems"]],
-                         [("validation_failed", [("artifact_schema_error", "agent_profiles/tester.agent.yaml#/directive-references",
-                                                  "agent_profiles/tester.agent.yaml directive-references: expected a list")])])
-        # The same three faults written as a graph edge's endpoint are refused, so the packs above are judged in full.
-        self.case = "edge"
-        base = self.pack("base", BASE_ID, {"directives/b.directive.yaml": DIRECTIVE.format(id="B_001")})
-        top = self.pack("top", TOP_ID, {
-            "directives/t.directive.yaml": DIRECTIVE.format(id="T_001"),
-            "drg/fragment.yaml": "nodes:\n- {id: T_001, kind: directives, title: T, body_path: directives/t.directive.yaml}\n"
-                                 "edges:\n- {source: 'directive:T_001', target: 'directive:B_001', relation: requires}\n",
-        }, depends_on=(BASE_ID,))
-        result = gate.run(gate.java_command(None), Path(os.environ["PACK_DOCTOR_JAR"]), [base, top], self.scratch() / "edge.yaml")
-        self.assert_refused(result.report, "pack_reference_unqualified", "writes the bare reference `directive:B_001`")
-        # The edge-end rows of the table: qualified with a pack outside the closure, or with one that does not hold it.
-        for case, target, code in (("edge-outside-the-closure", "other::directive:O_001", "pack_reference_pack_missing"),
-                                   ("edge-not-held", "base::directive:B_404", "pack_reference_artifact_missing")):
-            with self.subTest(case):
-                def edged(target: str = target) -> list[Path]:
-                    return [self.pack("base", BASE_ID, {"directives/b.directive.yaml": DIRECTIVE.format(id="B_001")}),
-                            self.pack("other", OTHER_ID, {"directives/o.directive.yaml": DIRECTIVE.format(id="O_001")}),
-                            self.pack("top", TOP_ID, {
-                                "directives/t.directive.yaml": DIRECTIVE.format(id="T_001"),
-                                "drg/fragment.yaml": "nodes:\n- {id: T_001, kind: directives, title: T, "
-                                                     "body_path: directives/t.directive.yaml}\n"
-                                                     f"edges:\n- {{source: 'directive:T_001', target: '{target}', relation: requires}}\n",
-                            }, depends_on=(BASE_ID,))]
-                self.assert_refused(self.judge(case, edged), code, target)
+                report = self.judge(case, lambda: self.referencing(source, references),
+                                    expected_checks=expected.checks if expected else None)
+                if expected is None:
+                    self.assert_clean(report)
+                    continue
+                self.assert_refused(report, expected.code, expected.detail, expected.pointer, expected.violation)
+                if case in ("held-by-no-pack", "own-pack-qualifier"):  # FR-008: the reference under test is in no problem
+                    # By its id alone: the jar writes a reference in its long form (top::directive:T_001).
+                    self.assertNotIn(references[0].rpartition("::")[2], json.dumps(report["problems"]))
+                if expected.says is not None:
+                    self.assertEqual([v["detail"] for v in report["problems"][0]["violations"]], [expected.says])
+
+    # ------------------------------------------------------------------ RELATIONS: specializes_from cycles (FR-010)
+
+    def specializing(self, name: str, pack_id: str, profiles: tuple[str, ...], edges: tuple[tuple[str, str], ...]) -> Path:
+        """A pack holding ``profiles`` (each with its graph node) and a ``specializes_from`` edge from each
+        ``(profile, endpoint)`` of ``edges``."""
+        files: dict[str, str] = {}
+        for profile in profiles:
+            files.update(artifact("agent_profile", profile))
+        nodes = "".join(f"- {{id: {profile}, kind: agent_profiles, title: {profile}, "
+                        f"body_path: agent_profiles/{profile}.agent.yaml}}\n" for profile in profiles)
+        written = "".join(f"- {{source: 'agent_profile:{profile}', target: '{endpoint}', relation: specializes_from}}\n"
+                          for profile, endpoint in edges)
+        files["drg/fragment.yaml"] = f"nodes:\n{nodes}" + (f"edges:\n{written}" if written else "edges: []\n")
+        return self.pack(name, pack_id, files)
+
+    def test_a_specializes_from_cycle_within_one_closure_is_specialization_cycle(self) -> None:
+        # US4 scenario 6. One pack holds both profiles: a pack cannot qualify a reference into a pack that depends on it,
+        # so a cycle split across two packs is refused at REFERENCES before RELATIONS judges it (ic03).
+        opening = ("amy", "agent_profile:bob")
+        self.assert_clean(self.judge("no-closing-edge", lambda: [self.specializing("a", A_ID, ("amy", "bob"), (opening,))]))
+        report = self.judge("cycle", lambda: [self.specializing("a", A_ID, ("amy", "bob"),
+                                                                (opening, ("bob", "agent_profile:amy")))])
+        self.assert_refused(report, "specialization_cycle",
+                            "specializes_from edges among agent profiles form a cycle: amy -> bob -> amy")
+
+    def test_a_specializes_from_cycle_across_closures_passes_because_an_unheld_bare_endpoint_does(self) -> None:
+        # US4 scenario 7, citing spec-kitty/spec-kitty-charter#685. Packs a and b are never in one closure; their
+        # profiles specialize each other with bare endpoints, a cycle only when ids are pooled unqualified. The set
+        # passes with RELATIONS run, but not because the charter judged a cycle and tolerated it: from each root the
+        # other pack's profile is not in the closure, so the bare endpoint names nothing that root holds, and the pinned
+        # charter accepts an unheld bare endpoint whatever the relation (the DIV-007 family, which #685 asks about).
+        # A qualified endpoint is refused at REFERENCES first (pack_reference_pack_missing), so a cycle across
+        # closures cannot be written in a form RELATIONS judges. The control beside it is a dangling specialization
+        # with no cycle: a charter that starts refusing unheld bare endpoints turns both red together.
+        report = self.judge("across-closures", lambda: [
+            self.specializing("a", A_ID, ("amy",), (("amy", "agent_profile:bob"),)),
+            self.specializing("b", B_ID, ("bob",), (("bob", "agent_profile:amy"),))])
+        self.assertIn("RELATIONS", report["checks"])
+        self.assert_clean(report)
+        dangling = self.judge("dangling-specialization", lambda: [
+            self.specializing("a", A_ID, ("amy",), (("amy", "agent_profile:nobody"),))])
+        self.assertIn("RELATIONS", dangling["checks"])
+        self.assert_clean(dangling)
+
+    # ------------------------------------------------------------------ the house rules: left to open-packs
+
+    def test_house_rules_are_left_to_open_packs(self) -> None:
+        # The five house rules the schema pass keeps, each with a tripwire here: when one fails, the pinned pack-doctor
+        # judges that rule, and the Python copy can go. Three stand on their own above:
+        # test_an_undeclared_prompt_slot_is_left_to_open_packs (the C38 slot),
+        # test_a_graph_node_no_file_declares_is_left_to_open_packs (unlisted_nodes, decision 01M8BMA8) and
+        # test_a_pack_without_a_manifest_is_left_to_open_packs (the missing manifest, decision 01M8HRXNHS6BR5NMN4JDW7FC7X).
+        # The other two are this table's rows.
+        def redeclared() -> list[Path]:  # ADR-0053 decision 6: the charter takes it as a layer override
+            return [self.pack("base", BASE_ID, artifact("directive", "B_001"), level="built-in"),
+                    self.pack("top", TOP_ID, artifact("directive", "B_001"), depends_on=(BASE_ID,))]
+
+        def bare_endpoint() -> list[Path]:  # DIV-007: a bare endpoint no pack resolves
+            return [self.pack("top", TOP_ID, {
+                **artifact("directive", "T_001"),
+                "drg/fragment.yaml": "nodes:\n- {id: T_001, kind: directives, title: T, body_path: directives/t-001.directive.yaml}\n"
+                                     "edges:\n- {source: 'directive:T_001', target: 'directive:NOWHERE', relation: requires}\n"})]
+
+        for name, build in (("id-re-declared-at-another-level", redeclared), ("bare-endpoint-no-pack-resolves", bare_endpoint)):
+            with self.subTest(name):
+                self.assert_clean(self.judge(name, build))
 
     # ------------------------------------------------------------------ manifest_stale: pack-doctor's (#347)
 

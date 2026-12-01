@@ -150,8 +150,9 @@ jobs:
   # ADR-0070): this job starts it at the commit pinned in charter.lock.yaml and asks it to compose every
   # pack, register every org and project pack, and refuse every invalid fixture with the code its
   # expected-code file names. It also gates every pack on the charter's whole-pack check, pack-doctor (#345):
-  # `validate --round-trip --full`, each pack, the closure, the references and the round trip, from the jar the pinned
-  # release ships. The per-pack schema pass above stays as the fast pre-check and keeps only the house rules
+  # `validate --round-trip --full`, each pack, the closure, the references, the relations and the round trip, from the
+  # pack-doctor jar of the pin (the release's on a release pin, built from the pinned commit on a commit pin). The
+  # per-pack schema pass above stays as the fast pre-check and keeps only the house rules
   # (docs/guides/validate-a-pack.md). A stray file only warns (R34, #331).
   charter-service:
     name: Charter service validation
@@ -215,12 +216,12 @@ jobs:
           echo "jar=$jar" >> "$GITHUB_OUTPUT"
       # The charter's whole-pack check over every pack, built-in-level ones included (#345; charter ADR-0075 decision 9,
       # ADR-0083, ADR-0070 decision 4 as amended 2026-11-13): `pack-doctor validate --round-trip --full`, each pack, the
-      # closure of the set, the references over depends_on, and the round trip by meaning. The jar is the pinned
-      # release's pack-doctor, checked against pack_doctor_sha256 (never "latest"), or, on a commit pin, built from the
-      # pinned source. Obtaining it and running it are one step, so a jar that cannot be had fails the gate.
-      # Any exit but 0 fails it, exit 2 included (a usage fault or an I/O failure: nothing judged, never a skip). So does
-      # any warning but file_not_held, a skipped check, a report the gate cannot read or a pack left out; every invalid
-      # fixture must be refused as its expected-code's `pack-doctor:` line says.
+      # closure of the set, the references over depends_on, the relations of each root's closure, and the round trip by
+      # meaning. The jar is the pinned release's pack-doctor, checked against pack_doctor_sha256 (never "latest"), or,
+      # on a commit pin, built from the pinned source. Obtaining it and running it are one step, so a jar that cannot be
+      # had fails the gate. Any exit but 0 fails it, exit 2 included (a usage fault or an I/O failure: nothing judged,
+      # never a skip). So does any warning but file_not_held, a skipped check, a report the gate cannot read or a pack
+      # left out; every invalid fixture must be refused as its expected-code's `pack-doctor:` line says.
       - name: Check every pack with the charter's pack-doctor
         id: pack_doctor
         if: ${{ !cancelled() && steps.move.outcome != 'failure' }}

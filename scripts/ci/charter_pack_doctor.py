@@ -4,16 +4,17 @@ decision 9, ADR-0083).
 
 pack-doctor is the charter's own CLI over its pack validation. ``validate --round-trip --full`` checks each pack
 (PACK), the closure of the set (CLOSURE), each pack's substep delegations, references and step enhancements' targets
-against the packs it reaches over ``depends_on`` (REFERENCES, as registration does), and the production round trip by
-meaning (ROUND_TRIP). What each check judges, the report and the exit codes are the charter's guide,
-``docs/guides/check-packs.md`` in spec-kitty-charter. This script runs the jar of the pin
+against the packs it reaches over ``depends_on`` (REFERENCES, as registration does), the relation rules registration
+runs on each root's closure, such as a cycle among its agent profiles' ``specializes_from`` edges (RELATIONS), and the
+production round trip by meaning (ROUND_TRIP). What each check judges, the report and the exit codes are the
+charter's guide, ``docs/guides/check-packs.md`` in spec-kitty-charter. This script runs the jar of the pin
 (``scripts/ci/charter_pack_doctor_jar.sh``) and judges what it says, fail-closed::
 
     python3 scripts/ci/charter_pack_doctor.py --jar path/to/pack-doctor-<version>.jar [--report-dir DIR]
 
 1. **The set.** Every pack under ``packs/`` and ``tests/fixtures/valid/`` (each directory with a ``pack.yaml``) is
    checked together, ``--pack <dir>`` each, with ``--round-trip --full``. It passes only when pack-doctor exits 0 with
-   a ``PackDoctorReport`` that ran all four checks (none skipped), names exactly those packs and holds no problem,
+   a ``PackDoctorReport`` that ran all five checks (none skipped), names exactly those packs and holds no problem,
    holds no top-level key but ``tool``, ``inputs``, ``checks``, ``packs``, ``skipped``, ``problems`` and ``summary``,
    names ``pack-doctor`` as its tool, records ``--full`` and ``--round-trip`` among its options, states the exit code
    the run had, and printed no warning other than ``file_not_held``.
@@ -53,7 +54,10 @@ from typing import Any
 
 EXIT_OK, EXIT_FAILED, EXIT_CANNOT_RUN = 0, 1, 2
 ROOT = Path(__file__).resolve().parents[2]
-CHECKS = ("PACK", "CLOSURE", "REFERENCES", "ROUND_TRIP")
+CHECKS = ("PACK", "CLOSURE", "REFERENCES", "RELATIONS", "ROUND_TRIP")
+#: The checks a report may list in ``skipped[].check``: the enum of the pinned charter's ``PackDoctorReport``. Any
+#: other name there is one this gate cannot judge.
+SKIPPABLE = ("CLOSURE", "REFERENCES", "RELATIONS")
 FILE_NOT_HELD = "file_not_held"
 #: The top-level keys of a ``PackDoctorReport`` (charter ``contracts/charter/schemas/PackDoctorReport.yaml``). Any
 #: other key is something this gate does not read, so cannot judge.
@@ -139,9 +143,10 @@ def _no_verdict(result: Result) -> list[str]:
 
 def report_faults(result: Result) -> list[str]:
     """What makes a report unreadable as this run's ``PackDoctorReport``: an unknown key, another tool, options
-    other than ``--full --round-trip``, ``checks`` that is not an ordered list of known checks, ``problems`` or
-    ``skipped`` that is not a list, or a summary whose exit
-    code is not the run's. Each fails closed."""
+    other than ``--full --round-trip``, ``checks`` that is not a list of check names, a check the charter does not
+    define, checks out of the charter's order, ``problems`` or ``skipped`` that is not a list, a skipped check
+    outside the charter's enum, skipped twice or also run, or a summary whose exit code is not the run's. Each fails closed, and each kind is
+    named once on its own."""
     document = result.report or {}
     faults = [f"pack-doctor's report holds a key this gate cannot read, so cannot judge: '{key}' "
               f"(known: {', '.join(REPORT_KEYS)}); a changed format must not pass silently"
@@ -149,11 +154,28 @@ def report_faults(result: Result) -> list[str]:
     ran = document.get("checks")
     if not isinstance(ran, list) or not all(isinstance(check, str) for check in ran):
         faults.append(f"the report's checks is {ran!r}, not a list of check names")
-    elif any(check not in CHECKS for check in ran) or ran != [check for check in CHECKS if check in ran]:
-        faults.append(f"the report's checks {ran} are not a subset of {list(CHECKS)} in that order")
+    else:
+        for check in dict.fromkeys(check for check in ran if check not in CHECKS):
+            faults.append(f"the report lists check {check}, which the charter does not define "
+                          f"(known: {', '.join(CHECKS)})")
+        known = [check for check in ran if check in CHECKS]
+        if known != [check for check in CHECKS if check in known]:  # a check listed twice is out of order too
+            faults.append(f"the report's checks are out of the charter's order: {known} "
+                          f"(the charter's order: {', '.join(CHECKS)})")
     for key in ("problems", "skipped"):  # an empty value that is not a list ("", {}) would otherwise read as none
         if key in document and not isinstance(document[key], list):
             faults.append(f"the report's {key} is {document[key]!r}, not a list")
+    skipped = document.get("skipped") if isinstance(document.get("skipped"), list) else []
+    for entry in skipped:
+        check = entry.get("check") if isinstance(entry, dict) else None
+        if check not in SKIPPABLE:
+            faults.append(f"the report skips check {check!r}, which the charter does not define as one it skips "
+                          f"(known: {', '.join(SKIPPABLE)})")
+    named = [entry.get("check") for entry in skipped if isinstance(entry, dict)]
+    for check in dict.fromkeys(check for check in named if named.count(check) > 1):
+        faults.append(f"the report skips check {check} more than once")
+    for check in dict.fromkeys(check for check in named if isinstance(ran, list) and check in ran):
+        faults.append(f"the report both runs and skips check {check}")
     tool = document.get("tool")
     name = tool.get("name") if isinstance(tool, dict) else None
     if name != TOOL:
@@ -194,9 +216,12 @@ def judge_set(result: Result, names: list[str]) -> list[str]:
         failures.append(f"pack-doctor refused the packs (exit {result.exit_code}):")
         failures += [f"  {line}" for line in problem_lines(document)] or ["  (no problem in the report)"]
     ran = document.get("checks") if isinstance(document.get("checks"), list) else []
+    refused = result.exit_code == 1 or bool(document.get("problems"))
     for check in CHECKS:
         if check not in ran:
-            failures.append(f"pack-doctor did not run {check}; a verdict without it proves nothing")
+            # After a refusal, a check left out is its consequence, not a second fault: it is listed under the refusal.
+            failures.append(f"  {check} not run, because pack-doctor refused the packs (see the problems above)"
+                            if refused else f"pack-doctor did not run {check}; a verdict without it proves nothing")
     reported = sorted(str(pack.get("name")) for pack in document.get("packs") or [] if isinstance(pack, dict))
     if reported != sorted(names):
         missing, extra = sorted(set(names) - set(reported)), sorted(set(reported) - set(names))
