@@ -1,7 +1,7 @@
 {
-  "event_count": 8,
-  "last_event_id": "01M8S8X3FVRXACN9R0NRA34WFS",
-  "materialized_at": "2026-12-01T17:02:12.987473+00:00",
+  "event_count": 10,
+  "last_event_id": "01M8S8XWSJTRQ9WQ6XT6JJYBZ9",
+  "materialized_at": "2026-12-01T17:02:38.870233+00:00",
   "mission_number": "",
   "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
   "mission_type": "software-dev",
@@ -13,9 +13,9 @@
     "claimed": 0,
     "done": 0,
     "for_review": 1,
-    "in_progress": 0,
+    "in_progress": 1,
     "in_review": 0,
-    "planned": 4
+    "planned": 3
   },
   "work_packages": {
     "WP01": {
@@ -45,11 +45,20 @@
       }
     },
     "WP02": {
-      "actor": "finalize-tasks",
+      "actor": "claude",
+      "agent": "claude",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
-      "lane": "planned",
-      "last_event_id": "01M8S788GH0TCN5MC6SK8P8PVW",
-      "last_transition_at": "2026-12-01T16:33:21.425256+00:00"
+      "implementer_of_record": "claude",
+      "lane": "in_progress",
+      "last_event_id": "01M8S8XWSJTRQ9WQ6XT6JJYBZ9",
+      "last_transition_at": "2026-12-01T17:02:38.870233+00:00",
+      "model": "__resolved_model_absent__",
+      "provider": "__resolved_provider_absent__",
+      "role": "implementer",
+      "shell_pid": 1734,
+      "shell_pid_created_at": "1796144553.7"
     },
     "WP03": {
       "actor": "finalize-tasks",
