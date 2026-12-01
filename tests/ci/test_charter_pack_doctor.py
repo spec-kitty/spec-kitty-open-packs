@@ -1257,7 +1257,6 @@ class RealPackDoctor(unittest.TestCase):
                 self.assertEqual(violations, [("manifest_stale", pointer) for pointer in pointers], gate.problem_lines(report))
                 self.assertEqual(report["summary"]["exit_code"], 1)
 
-
     # ------------------------------------------------------------------ the per-file rules: pack-doctor's PACK check
     # Ruling 01M8SJ3BTTP00SNQ9Y8FGBC6WB retires the schema pass's per-file copies of charter rules that PACK judges (C-003).
     # Each test below is a retired copy's proof: an in-test pack with the defect, which the jar refuses at PACK with the
@@ -1294,22 +1293,27 @@ class RealPackDoctor(unittest.TestCase):
         self.assert_refused_at_pack(self.judge("preset-not-stem", lambda: preset("q"), expected_checks=["PACK", "ROUND_TRIP"]),
                                     [("artifact_schema_error", "presets/p.yaml#/id", "preset id 'q' is not its file stem 'p'")])
 
-    SIDECAR = "id: held\nmime: text/plain\npath: {}\ntitle: Held\n"
+    SIDECAR = "id: held\nmime: {}\npath: {}\ntitle: Held\n"
 
     def test_an_asset_sidecar_naming_no_payload_the_pack_holds_is_refused_as_asset(self) -> None:
         # The retired SidecarPayloads copy of validate_pack: a sidecar names, by a path relative to assets/, a payload the
-        # pack holds. The named values are those the retired Python test refused.
+        # pack holds. The named values are those the retired Python test refused, and ../templates/held.md, a file the
+        # pack holds outside assets/.
         def sidecar(named: str) -> list[Path]:
             return [self.pack("a", BASE_ID, {
-                "assets/kept/held.txt": "x\n", "templates/held.md": "# A template\n",
+                "assets/kept/held.txt": "x\n", "templates/held.md": "# A template\n", "beside.txt": "x\n",
                 "assets/t.tactic.yaml": "id: t2\nschema_version: '1.0'\nname: A tactic\nsteps:\n- title: Do the thing\n",
-                "assets/kept/held.txt.asset.yaml": self.SIDECAR.format(named)})]
+                # The mime fits the named extension, so the payload is the only fault (asset_mime_invalid else).
+                "assets/kept/held.txt.asset.yaml": self.SIDECAR.format(
+                    "text/markdown" if named.endswith(".md") else "text/plain", named)})]
         self.assert_clean(self.judge("sidecar-held", lambda: sidecar("kept/held.txt")))
         for named, says in (("gone.txt", "payload assets/gone.txt does not exist"),
                             ("held.txt", "payload assets/held.txt does not exist"),
                             ("assets/kept/held.txt", "payload assets/assets/kept/held.txt does not exist"),
                             ("kept", "payload assets/kept does not exist"),
                             ("t.tactic.yaml", "payload assets/t.tactic.yaml does not exist"),
+                            ("templates/held.md", "payload assets/templates/held.md does not exist"),
+                            ("../beside.txt", "asset path '../beside.txt' escapes the pack's assets/ root"),
                             ("../templates/held.md", "asset path '../templates/held.md' escapes the pack's assets/ root")):
             with self.subTest(named):
                 report = self.judge(f"sidecar-{named.replace('/', '_')}", lambda: sidecar(named),
@@ -1338,20 +1342,25 @@ class RealPackDoctor(unittest.TestCase):
         def companion_gone(directory: Path) -> None:  # the file is gone, not left unnamed beside the enhancement
             (directory / "enh.prompt-fragment.md").unlink()
 
+        def companion_directory(directory: Path) -> None:  # the name is held, by a directory
+            (directory / "enh.prompt-fragment.md").unlink()
+            (directory / "enh.prompt-fragment.md").mkdir()
+
         self.assert_clean(self.judge("enhancement", self.enhanced))
-        for case, change, violation, consequence in (
+        enhancement = f"{enhancements}/enh.step-enhancement.yaml"
+        gone = ("prompt_fragment_invalid", enhancement, f"the companion {enhancements}/enh.prompt-fragment.md does not exist")
+        for case, change, violations, consequence in (
                 ("enhancement-id-not-stem", other_id,
-                 ("artifact_schema_error", f"{enhancements}/enh.step-enhancement.yaml#/id",
-                  "step_enhancement id 'other' is not its file stem 'enh'"), True),
-                ("enhancement-slot-twice", slot_twice,
-                 ("prompt_fragment_invalid", f"{enhancements}/enh.step-enhancement.yaml", "the slot x:block is filled more than once"),
+                 [("artifact_schema_error", f"{enhancement}#/id", "step_enhancement id 'other' is not its file stem 'enh'")],
                  True),
-                ("enhancement-companion-missing", companion_gone,
-                 ("prompt_fragment_invalid", f"{enhancements}/enh.step-enhancement.yaml",
-                  f"the companion {enhancements}/enh.prompt-fragment.md does not exist"), False)):
+                ("enhancement-slot-twice", slot_twice,
+                 [("prompt_fragment_invalid", enhancement, "the slot x:block is filled more than once")], True),
+                ("enhancement-companion-missing", companion_gone, [gone], False),
+                ("enhancement-companion-directory", companion_directory,
+                 [gone, ("prompt_fragment_invalid", enhancement, "enh.prompt-fragment.md: is not a regular file")], False)):
             with self.subTest(case):
                 report = self.judge(case, lambda: edited(change), expected_checks=["PACK", "ROUND_TRIP"])
-                self.assert_refused_at_pack(report, [violation], consequence=consequence)
+                self.assert_refused_at_pack(report, violations, consequence=consequence)
 
     def prompted(self, prompt: str, versioned: bool = True) -> list[Path]:
         """``base`` defines mission type ``dev``, whose step ``specify`` has the prompt ``prompt``; its descriptor is at
@@ -1388,6 +1397,8 @@ class RealPackDoctor(unittest.TestCase):
                  [(malformed, prompt, "line 4 of the canonical text: the slot opens inside the open slot x:a"),
                   (malformed, prompt, "line 5 of the canonical text: the end marker closes x:b while x:a is open"),
                   ("prompt_slot_not_empty", prompt, "line 3 of the canonical text: slot x:a holds text")]),
+                ("invalid-id-with-suffix", "<!-- a b:end -->",
+                 [(malformed, prompt, "line 3 of the canonical text: the id 'a b' does not match")]),
                 ("ends-before-it-starts", "<!-- x:a:end -->",
                  [(malformed, prompt, "line 3 of the canonical text: the end marker has no start before it")]),
                 ("closes-another-slot", "<!-- x:a:start -->\n<!-- x:b:end -->",
@@ -1473,23 +1484,34 @@ class RealPackDoctor(unittest.TestCase):
                 self.assertEqual(report["problems"][0]["detail"],
                                  f"The pack cannot be registered: 1 fault(s), the first at {pointer}.")
 
+    def remediated(self, files: dict[str, str]) -> Path:
+        """``self.pack("a", BASE_ID, files)`` with the pack-manifest.yaml the jar's ``pack-doctor remediate`` writes."""
+        pack = self.pack("a", BASE_ID, files)
+        done = subprocess.run([gate.java_command(None), "-jar", os.environ["PACK_DOCTOR_JAR"], "remediate", str(pack)],
+                              cwd=self.scratch(), env={**os.environ, "LC_ALL": "C.UTF-8"}, capture_output=True, text=True,
+                              check=False)
+        self.assertEqual(done.returncode, 0, done.stdout[-2000:] + done.stderr[-2000:])
+        self.assertIn(f"{pack}: rewritten", done.stdout.splitlines())
+        self.assertTrue((pack / "pack-manifest.yaml").is_file())
+        return pack
+
     def test_a_pack_with_a_readme_or_a_manifest_and_no_descriptor_is_pack_unreadable(self) -> None:
-        # The retired "needs its descriptor" rule of validate_pack. The jar refuses any pack without a pack.yaml.
-        manifest = "schema_version: '1.0'\nmanifest_hash: '" + "0" * 64 + "'\nconstituents: []\n"
-        for case, files, consequence in (("readme", {"README.md": "# A\n\nA pack.\n"}, True),
-                                         ("manifest", {"pack-manifest.yaml": manifest}, False)):
+        # The retired "needs its descriptor" rule of validate_pack. The jar refuses any pack without a pack.yaml. The
+        # manifest is the one remediate writes for the pack with its pack.yaml, so the descriptor is the only fault: the
+        # same pack with it is clean.
+        readme = {"README.md": "# A\n\nA pack.\n"}
+        for case, build, consequence in (("readme", lambda: self.pack("a", BASE_ID, readme), True),
+                                         ("manifest", lambda: self.remediated({}), False)):
             with self.subTest(case):
-                if case == "readme":
-                    self.assert_clean(self.judge("described-readme", lambda: [self.pack("a", BASE_ID, files)]))
+                self.assert_clean(self.judge(f"described-{case}", lambda: [build()]))
 
                 def undescribed() -> list[Path]:
-                    pack = self.pack("a", BASE_ID, files)
+                    pack = build()
                     (pack / "pack.yaml").unlink()
                     return [pack]
                 report = self.judge(f"undescribed-{case}", undescribed, expected_checks=["PACK", "ROUND_TRIP"])
                 self.assert_refused_at_pack(report, [("pack_unreadable", "pack.yaml", "pack a has no pack.yaml")],
                                             consequence=consequence)
-
 
 if __name__ == "__main__":
     unittest.main()
