@@ -198,14 +198,20 @@ is retired.
   the pooled Python rule refused, is accepted (ruling `01M8M3NX792SNKX0EYTHMNTS36`).
 * The schema pass's per-file copies of rules pack-doctor's `PACK` check judges retire once a real-jar test proves the
   refusal (ruling `01M8SJ3BTTP00SNQ9Y8FGBC6WB`).
+* An HTML comment in a step prompt or a prompt fragment that contains `:start` or `:end` without ending in it is
+  plain text to the charter, which accepts the pack; the Python rule that refused it is retired (ruling
+  `01M8SNNQNV1398X8HQ7T98XS26`).
 
 **Why.** The charter owns the pack logic (this ADR's ownership ruling). A stricter local copy makes a pack that the
 charter accepts fail only here, and it has to be kept in step with the charter by hand.
 
 **Confirmation.**
 * Each retired rule has a real-jar test in `tests/ci/test_charter_pack_doctor.py` that pins the charter's answer.
-* Each acceptance test cites spec-kitty/spec-kitty-charter#685, which asks whether REFERENCES should be stricter.
-  When the charter becomes stricter, those tests turn red, and the charter's new answer is the rule.
-* The rules the schema pass keeps are the house rules the charter leaves to this repository. The guide lists them,
-  with their rulings: [The house rules](../../guides/validate-a-pack.md#the-house-rules). R32's link now resolves to
+* The reference and cycle acceptance tests cite spec-kitty/spec-kitty-charter#685, which asks whether REFERENCES
+  should be stricter. The slot-word acceptance test cites its ruling. When the charter becomes stricter, those tests
+  turn red, and the charter's new answer is the rule.
+* The schema pass keeps its per-file schema validation, its read guard against symbolic links (rulings
+  `01M8SNNT5FWVS6TWVA55TCZC1W` and `01M8SPC3274JKBSQ8Z3R0GWZ92`: the pass never reads through a link, and
+  pack-doctor refuses one as `pack_entry_linked`), and the house rules the charter leaves to this repository. The
+  guide lists them, with their rulings: [The house rules](../../guides/validate-a-pack.md#the-house-rules). R32's link now resolves to
   [What pack-doctor covers and what stays here](../../guides/validate-a-pack.md#what-pack-doctor-covers-and-what-stays-here).
