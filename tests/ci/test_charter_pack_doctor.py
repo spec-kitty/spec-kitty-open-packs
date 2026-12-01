@@ -1124,7 +1124,7 @@ class RealPackDoctor(unittest.TestCase):
             ("edge-held-only-by-another", EDGE, ("directive:B_001",), unqualified("directive:B_001")),
             ("edge-outside-the-closure", EDGE, ("other::directive:O_001",), pack_missing("other::directive:O_001")),
             ("edge-not-held", EDGE, ("base::directive:B_404",), artifact_missing("base::directive:B_404")),
-            # US4 scenario 4: the three refusals on two more lists, each read on its own path.
+            # US4 scenario 4: the four refusals on two more lists, each read on its own path.
             (f"{operating}-clean", operating,
              ("base::base-procedure", "base::procedure:base-procedure", "top-procedure", "procedure:top-procedure"), None),
             ("procedure-held-only-by-another", operating, ("base-procedure",), unqualified("procedure:base-procedure")),
@@ -1132,6 +1132,9 @@ class RealPackDoctor(unittest.TestCase):
              pack_missing("other::procedure:other-procedure")),
             ("procedure-not-held-by-the-named-pack", operating, ("base::nowhere-procedure",),
              artifact_missing("base::procedure:nowhere-procedure")),
+            ("procedure-outside-the-closure-parent-pack", operating, ("parent::parent-procedure",),
+             Refused("pack_reference_pack_missing", "writes the reference `parent::procedure:parent-procedure`, but pack "
+                                                    f"`parent` ({PARENT_ID}) is outside its depends_on closure")),
             ("tactic-references-clean", "tactic-references",
              ("base::base-tactic", "base::tactic:base-tactic", "top-tactic", "tactic:top-tactic"), None),
             ("tactic-held-only-by-another", "tactic-references", ("base-tactic",), unqualified("tactic:base-tactic")),
@@ -1139,6 +1142,9 @@ class RealPackDoctor(unittest.TestCase):
              pack_missing("other::tactic:other-tactic")),
             ("tactic-not-held-by-the-named-pack", "tactic-references", ("base::nowhere-tactic",),
              artifact_missing("base::tactic:nowhere-tactic")),
+            ("tactic-outside-the-closure-parent-pack", "tactic-references", ("parent::parent-tactic",),
+             Refused("pack_reference_pack_missing", "writes the reference `parent::tactic:parent-tactic`, but pack "
+                                                    f"`parent` ({PARENT_ID}) is outside its depends_on closure")),
             # FR-009: a short code is no directive id, so the schema refuses it at PACK. The set has no foundation pack,
             # so base::003 stands in for the qualified form.
             ("short-code", "directive-references", ("'003'",),
