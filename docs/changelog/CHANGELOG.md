@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-11-28'
+updated: '2026-12-01'
 ---
 # Changelog
 
@@ -33,6 +33,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   invalid fixture's `expected-code` names its code in a `pack-doctor:` line. **Upgrade:** rename the lock key
   and the `expected-code` line, and read the charter's `docs/guides/check-packs.md` for the CLI, the report
   and the exit codes.
+  - **Agent profiles name each directive by its id** (#356; charter #673). The 101 short directive codes in
+    24 agent profiles of 11 packs (`010`, `foundation::003`) are now the directive's id (`DIRECTIVE_010`,
+    `foundation::DIRECTIVE_003`), with every qualifier kept, and the 11 packs are restamped. Charter `main`
+    refuses a short code (`artifact_schema_error` at `#/directive-references/<n>/code`), so until now every
+    pack holding one was unreadable there, and the charter service's offering failed. The pinned charter
+    accepts both forms, so nothing changes at the pin. No artifact id changes, so this adds no version bump:
+    the bumps below already cover all 11 packs. **What to do:** a tool that reads `directive-references`
+    must take the code as the directive's id (`[<pack>::]DIRECTIVE_NNN`), not as a number to expand.
   - **Anti-patterns are files** (#350; charter ADR-0052, ADR-0053). The 273 inline `anti_patterns` entries
     of styleguides and procedures and the 15 file-less `anti_pattern` nodes are curated, merged by meaning,
     into 265 files `anti_patterns/<id>.anti-pattern.yaml`, each with a `severity` and a `bad_example`. The

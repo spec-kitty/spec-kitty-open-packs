@@ -44,12 +44,12 @@ mode-defaults:
   description: Neutral summary authoring with version tagging
   use-case: Writing the timestamped, linkable summary and confirming version tags on referenced documents
 directive-references:
-- code: '047'
+- code: DIRECTIVE_047
   name: Audience-Oriented Writing
   rationale: Tailor summaries to a documented persona; cite personas in outputs
-- code: foundation::003
+- code: foundation::DIRECTIVE_003
   name: Decision Documentation Requirement
   rationale: Apply appropriate detail levels when creating meeting notes and reports
-- code: foundation::048
+- code: foundation::DIRECTIVE_048
   name: Version Governance
   rationale: Confirm version tags in summaries when document versions are referenced

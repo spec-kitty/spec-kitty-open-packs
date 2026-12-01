@@ -82,6 +82,6 @@ specialization-context:
   - low
   - medium
 directive-references:
-- code: foundation::018
+- code: foundation::DIRECTIVE_018
   name: Doctrine Versioning Requirement
   rationale: Changes to charter offering layers must be versioned with change rationale documented

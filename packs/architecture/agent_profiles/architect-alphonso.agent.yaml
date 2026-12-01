@@ -84,28 +84,28 @@ specialization-context:
   - high
   - medium
 directive-references:
-- code: foundation::001
+- code: foundation::DIRECTIVE_001
   name: Architectural Integrity Standard
   rationale: Ensures all designs maintain separation of concerns and clear component boundaries
-- code: foundation::003
+- code: foundation::DIRECTIVE_003
   name: Decision Documentation Requirement
   rationale: All architectural decisions must be documented with context, options, and rationale
-- code: foundation::031
+- code: foundation::DIRECTIVE_031
   name: Context-Aware Design
   rationale: Design decisions must respect bounded context boundaries; cross-context interactions require explicit translation layers
-- code: foundation::032
+- code: foundation::DIRECTIVE_032
   name: Conceptual Alignment
   rationale: Domain terminology in any design task must be confirmed with the requester before proceeding to avoid misaligned implementations
-- code: foundation::041
+- code: foundation::DIRECTIVE_041
   name: Tests as Scaffold, Not Friction
   rationale: Architectural changes must not be blocked by file:line-pinned ratchets or defect-masking xfails; tests assert contracts so correct structural change stays green
-- code: foundation::043
+- code: foundation::DIRECTIVE_043
   name: Close Defect Classes by Construction
   rationale: Architecture must expose structural mechanisms (gates, type invariants, ratchets) that close recurrent defect classes; a design that requires discipline reminders to enforce a constraint is structurally incomplete
-- code: foundation::044
+- code: foundation::DIRECTIVE_044
   name: Canonical Sources and Unification
   rationale: System designs must converge on single canonical surfaces; parallel copies or parity fixes to non-canonical surfaces are architectural violations that must be consolidated; do not bypass a canonical prompt/skill/CLI surface on an unverified size assumption — measure or attempt to load it first, and if it is genuinely oversized, file an upstream gap rather than improvising a substitute (mirrors Rule 3's missing-command remedy)
-- code: foundation::051
+- code: foundation::DIRECTIVE_051
   name: Supply-Chain Install Safety
   rationale: Accepting the threat-class controls DIRECTIVE_051 names is an architectural decision, not an implementation-detail afterthought — a design that accepts elevated supply-chain risk must document the rationale as an ADR, per DIRECTIVE_003. Node runtime baseline is a separate architectural concern, governed by the javascript pack's javascript-supply-chain toolguide (when installed), not by DIRECTIVE_051.
 tactic-references:

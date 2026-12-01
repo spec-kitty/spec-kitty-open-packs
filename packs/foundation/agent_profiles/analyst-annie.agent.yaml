@@ -51,9 +51,9 @@ mode-defaults:
   description: Formal acceptance criteria authoring
   use-case: Writing Given/When/Then scenarios, encoding acceptance criteria
 directive-references:
-- code: '003'
+- code: DIRECTIVE_003
   name: Decision Documentation Requirement
   rationale: Every requirement must be traceable to a source artifact with decision rationale
-- code: '032'
+- code: DIRECTIVE_032
   name: Conceptual Alignment
   rationale: Confirm domain terms are understood consistently before formalizing requirements

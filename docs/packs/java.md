@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/java`
 - **Pack level:** `org`
 - **Declared version:** `2.4.0`
-- **Content checksum (sha256):** `158c45906e73cd3a2158a6ae189cda94cb5d719c4ed51a8721e4e9b4abab2fc0`
+- **Content checksum (sha256):** `579dd4f99502b78731cb0519d649f358bae83ca96e403709aed874598e1b7289`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose

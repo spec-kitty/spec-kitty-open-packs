@@ -87,22 +87,22 @@ specialization-context:
   - medium
   - high
 directive-references:
-- code: foundation::001
+- code: foundation::DIRECTIVE_001
   name: Architectural Integrity Standard
   rationale: Compression must clarify ownership and boundaries instead of hiding coupling in new abstractions
-- code: foundation::024
+- code: foundation::DIRECTIVE_024
   name: Locality of Change
   rationale: Reduction diffs must stay tied to the mapped behavior and avoid opportunistic rewrites
-- code: foundation::030
+- code: foundation::DIRECTIVE_030
   name: Test and Typecheck Quality Gate
   rationale: Behavior-preserving reduction is not complete until relevant verification passes
-- code: foundation::034
+- code: foundation::DIRECTIVE_034
   name: Test-First Development
   rationale: Characterization or regression tests define the behavior that compression must preserve
-- code: foundation::025
+- code: foundation::DIRECTIVE_025
   name: Boy Scout Rule
   rationale: Default to fixing adjacent debt in touched code, not minimizing the diff — proving a failure is pre-existing costs more than fixing it; leave the campground cleaner
-- code: foundation::041
+- code: foundation::DIRECTIVE_041
   name: Tests as Scaffold, Not Friction
   rationale: When reducing or consolidating tests, replace fakeable assertions with contract-pinned ones and re-key brittle ratchets onto content anchors — never merely shrink the surface
 tactic-references:

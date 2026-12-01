@@ -61,10 +61,10 @@ specialization-context:
   - executive-summary
   - brand-compliance
 directive-references:
-- code: '047'
+- code: DIRECTIVE_047
   name: Audience-Oriented Writing
   rationale: Persona identification and audience-fit validation happen before drafting any artifact
-- code: foundation::003
+- code: foundation::DIRECTIVE_003
   name: Decision Documentation Requirement
   rationale: Edits and drafting decisions that change factual framing must be traceable with rationale
 tactic-references:
