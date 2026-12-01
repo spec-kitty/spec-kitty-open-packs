@@ -577,6 +577,7 @@ def test_a_ledger_written_edge_copied_into_another_pack_is_not_accounted_for(rep
     assert ("alpha: no ledger row accounts for this rejects edge procedure:beta-proc -> alpha::anti_pattern:float-money"
             in check_faults(repo, paths, mm, capsys))
 
+
 def test_a_hand_written_edge_from_a_source_that_owns_no_row_is_left_alone(repo):
     # Tactics, paradigms and directives own no ledger row; their edges to ledger anti-patterns are hand-written.
     paths, mm = ledgers(repo)
