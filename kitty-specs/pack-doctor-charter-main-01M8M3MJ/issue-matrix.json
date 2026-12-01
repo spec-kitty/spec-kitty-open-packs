@@ -157,7 +157,7 @@
       "wp": null
     },
     "#673": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "spec-kitty/spec-kitty-charter#673, cited for context; the charter owns it (this Mission follows it in WP03/WP04)",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -165,7 +165,7 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
+      "verdict": "not-applicable",
       "wp": null
     },
     "#677": {
