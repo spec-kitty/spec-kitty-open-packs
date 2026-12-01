@@ -2,7 +2,7 @@
   "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
   "mission_number": "",
   "mission_type": "software-dev",
-  "overall_verdict": "pending",
+  "overall_verdict": "pass_pending_consolidation",
   "criteria": [
     {
       "criterion_id": "FR-001",
@@ -238,11 +238,13 @@
       "criterion_id": "SC-005",
       "description": "After merge, the next nightly charter-main track run is green in all three jobs.",
       "proof_type": "manual_qa",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "[evidenced-by-run] n-a for the PR: named by its run URL in the closeout. Not a gate on the PR."
+      "evidence": "Not observable pre-merge: SC-005 is the first nightly charter-main track run after merge; the closeout names its run URL",
+      "pass_fail": "deferred",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:54:11.947180+00:00",
+      "notes": "[evidenced-by-run] n-a for the PR: named by its run URL in the closeout. Not a gate on the PR.",
+      "deferral_reason": "observed after merge: the next nightly charter-main track run, named by its run URL in the closeout (SC-005, not a PR gate)",
+      "deferral_follow_up": "#343"
     },
     {
       "criterion_id": "SC-006",
