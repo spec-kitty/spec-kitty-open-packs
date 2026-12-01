@@ -128,10 +128,10 @@
       "criterion_id": "FR-013",
       "description": "The [Unreleased] changelog entry describes this Mission's changes, with a consumer 'What to do' note for directive references written as full ids (DIRECTIVE_018), and adds no new version bump (decision 01M8M3NQW4513JBF90VJH3EQEV).",
       "proof_type": "code_review",
-      "evidence": "WP01:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP01-curation-landing-findings/review-cycle-1.md; WP02:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP02-measure-charter-main/review-cycle-1.md; WP03:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP03-gate-pin-real-jar-tests/review-cycle-1.md; WP04:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP04-schema-pass-classifier-retirements/review-cycle-1.md; WP05:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP05-docs-and-changelog/review-cycle-1.md",
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): docs/changelog/CHANGELOG.md [Unreleased] holds 'Agent profiles name each directive by its id' with '**What to do:** a tool that reads directive-references must take the code as the directive's id ([<pack>::]DIRECTIVE_NNN)' and 'no version bump: the bumps below already cover all 11 packs', plus 'The gate follows charter main at acb4b140' (five checks, classifier #661, retired rules, remaining house rules, What to do). git diff f608be11 HEAD: no new '## ' version heading in the changelog and no version: change in any pack.yaml",
       "pass_fail": "pass",
       "verified_by": "claude::reviewer-renata",
-      "verified_at": "2026-12-01T18:42:50.904197+00:00",
+      "verified_at": "2026-12-01T18:53:10.482812+00:00",
       "notes": "WP05 review: docs/changelog/CHANGELOG.md [Unreleased] entry; `git diff` shows no new version heading and no pack version change. Auto-derived from WP review evidence (IC-04 gate-side capture, FR-008)."
     },
     {
