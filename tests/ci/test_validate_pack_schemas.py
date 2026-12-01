@@ -997,7 +997,7 @@ class CompositionChecks(unittest.TestCase):
         built_in = self.built_in()
         self.write("built-in", {
             "directives/numbered.directive.yaml": "id: DIRECTIVE_010\n",
-            "agent_profiles/own.agent.yaml": self.profile_file(tactic_id="held", directive_code="010"),
+            "agent_profiles/own.agent.yaml": self.profile_file(tactic_id="held", directive_code="'010'"),
         })
         self.assertEqual(self.found(built_in), "")
 
