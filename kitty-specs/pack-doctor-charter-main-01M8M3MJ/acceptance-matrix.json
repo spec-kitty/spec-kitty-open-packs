@@ -78,10 +78,10 @@
       "criterion_id": "FR-008",
       "description": "Bare references held by no pack and own-pack qualifiers are accepted, shown by a sibling refusal (charter #685).",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): RealPackDoctor.test_agent_profile_references_are_judged_by_pack_doctor ok; rows held-by-no-pack (NOWHERE_001 + sibling base::B_404) and own-pack-qualifier (top::T_001 + sibling base::B_404) assert artifact_missing('base::directive:B_404') and that the reference under test is in no problem (tests/ci/test_charter_pack_doctor.py ~l.1100-1155, cites charter #685)",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:52:46.730476+00:00",
       "notes": "RealPackDoctor rows held-by-no-pack and own-pack-qualifier: assert_refused(pack_reference_artifact_missing, <the sibling's pointer>)."
     },
     {
