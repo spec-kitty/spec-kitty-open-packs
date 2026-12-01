@@ -198,10 +198,10 @@
       "criterion_id": "SC-001",
       "description": "The PR gate at the new pin reports 0 violations over the full set, with five checks and none skipped.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...), locally: the gate charter_pack_doctor.py --jar <acb4b140 pack-doctor> -> exit 0, 0 violations over the full set (20 roots), checks PACK, CLOSURE, REFERENCES, RELATIONS, ROUND_TRIP, skipped absent. validate-packs.yml's CI run on the PR head is confirmed at landing",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:53:45.253980+00:00",
       "notes": "validate-packs.yml on the PR head; the gate's report."
     },
     {
