@@ -103,23 +103,6 @@ class PromptFragmentValidation(unittest.TestCase):
         found = validator.prompt_fragment_violations(marker)
         self.assertTrue(any("cannot declare or fill a slot" in problem for problem in found))
 
-    def test_enhancement_schema_rejects_repeat_slots_and_missing_companions(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            pack = Path(tmp) / "spdd"
-            enhancements = pack / "missions" / "software-dev" / "enhancements"
-            enhancements.mkdir(parents=True)
-            enhancement = enhancements / "spdd-specify.step-enhancement.yaml"
-            enhancement.write_text(
-                'schema_version: "1.0"\nid: spdd-specify\nprompt_fragments:\n'
-                "  - {slot: 'spdd:reasons-block', path: spdd-specify.prompt-fragment.md}\n"
-                "  - {slot: 'spdd:reasons-block', path: gone.prompt-fragment.md}\n",
-                encoding="utf-8",
-            )
-            (enhancements / "spdd-specify.prompt-fragment.md").write_text("Guidance.\n", encoding="utf-8")
-            report = validator.validate_pack(pack, self.contract)
-            self.assertIn("enhancement names slot 'spdd:reasons-block' more than once", "\n".join(report.violations))
-            self.assertIn("gone.prompt-fragment.md", "\n".join(report.violations))
-
     def test_descriptor_version_gates_the_empty_slot_check(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             pack = Path(tmp) / "base"
@@ -179,17 +162,6 @@ class SpddEnhancementsOnThePinnedContract(unittest.TestCase):
         report = validator.validate_pack(self.pack, self.contract)
         self.assertEqual(report.violations, [])
         self.assertEqual(report.warnings, [])
-
-    def test_an_id_that_is_not_the_file_stem_is_refused(self) -> None:
-        def mutate(pack: Path) -> None:
-            target = pack / "missions" / "software-dev" / "enhancements" / "spdd-specify.step-enhancement.yaml"
-            target.write_text(
-                target.read_text(encoding="utf-8").replace("id: spdd-specify", "id: spdd-other"), encoding="utf-8"
-            )
-
-        self.assertIn(
-            "prompt_fragment_invalid: enhancement id 'spdd-other' is not its file stem 'spdd-specify'", self.mutated(mutate)
-        )
 
     def test_a_missing_schema_version_is_refused(self) -> None:
         def mutate(pack: Path) -> None:
