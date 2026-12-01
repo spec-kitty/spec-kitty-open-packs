@@ -52,7 +52,7 @@
     },
     "WP02": {
       "actor": "claude",
-      "agent": "claude",
+      "agent": "claude::researcher-robbie",
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
@@ -62,7 +62,8 @@
       "last_transition_at": "2026-12-01T17:15:32.285722+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "- 2026-12-01T17:15:26Z – claude – shell_pid=1734 – Measured at acb4b140 (jars sha256 1a9aea27… pack-doctor, 42c11744… service): full set exit 0, five checks, nothing skipped, 0 problems, so no C-004 stop and RELATIONS judged all 20 roots (inferred). Service exit 0. A-1..A-6 confirmed. Census all zero. tests/ci under acb4's contract: 18 ClassifierConformance subtests, listed by path. Shapes: REFERENCES refusal keeps RELATIONS; short codes refused at PACK with checks [PACK, ROUND_TRIP]; cross-closure cycle clean; within-closure cycle must sit in one pack (specialization_cycle), a two-pack one is refused at REFERENCES first."
+        "- 2026-12-01T17:15:26Z – claude – shell_pid=1734 – Measured at acb4b140 (jars sha256 1a9aea27… pack-doctor, 42c11744… service): full set exit 0, five checks, nothing skipped, 0 problems, so no C-004 stop and RELATIONS judged all 20 roots (inferred). Service exit 0. A-1..A-6 confirmed. Census all zero. tests/ci under acb4's contract: 18 ClassifierConformance subtests, listed by path. Shapes: REFERENCES refusal keeps RELATIONS; short codes refused at PACK with checks [PACK, ROUND_TRIP]; cross-closure cycle clean; within-closure cycle must sit in one pack (specialization_cycle), a two-pack one is refused at REFERENCES first.",
+        "Ready for review"
       ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
