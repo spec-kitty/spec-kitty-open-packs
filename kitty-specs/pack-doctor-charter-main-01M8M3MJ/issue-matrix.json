@@ -120,6 +120,18 @@
       "verdict": "not-applicable",
       "wp": null
     },
+    "#636": {
+      "evidence_ref": "spec-kitty/spec-kitty-charter#636, cited for context; the charter owns it",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": null,
+      "verdict": "not-applicable",
+      "wp": null
+    },
     "#639": {
       "evidence_ref": "<link or commit>",
       "fr": null,
