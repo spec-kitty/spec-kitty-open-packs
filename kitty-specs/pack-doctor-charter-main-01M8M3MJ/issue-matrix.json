@@ -179,6 +179,18 @@
       "title": "<auto-classified: pr_or_commit_ref>",
       "verdict": "not-applicable",
       "wp": null
+    },
+    "#685": {
+      "evidence_ref": "spec-kitty/spec-kitty-charter#685, cited for context; the charter owns it",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": null,
+      "verdict": "not-applicable",
+      "wp": null
     }
   },
   "schema_version": 1
