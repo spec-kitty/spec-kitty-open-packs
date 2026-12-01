@@ -108,10 +108,10 @@
       "criterion_id": "FR-011",
       "description": "The Python classifier mirror matches charter main on all conformance cases, plus 7 house cases.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): python3 -m unittest tests.ci.test_validate_pack_schemas.ClassifierConformance (contract fetched at the pin, CHARTER_CONTRACT_DIR unset) -> Ran 2 tests OK; contracts/packs/conformance/classifier-cases.yaml at acb4b140 holds 100 cases; test asserts len(cases) >= 100 and expect+rule per case; HOUSE_CASES holds 7 cases, each asserted not in the charter's cases. Before/after: ic05-retire.md (1021 files, 0 changed verdicts)",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:53:00.725356+00:00",
       "notes": "tests/ci/test_validate_pack_schemas.py ClassifierConformance (>= 100 cases, expect and rule; 7 house cases); before-and-after verdicts in kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic05-retire.md."
     },
     {
