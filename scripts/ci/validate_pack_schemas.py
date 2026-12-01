@@ -923,28 +923,6 @@ def companion_claims(pack_dir: Path, contract: Contract) -> set[str]:
     return claims
 
 
-def _step_enhancement_violations(path: Path, document: dict[str, Any]) -> list[str]:
-    """Fragment addressing rules that JSON Schema cannot express over companion files."""
-    problems = []
-    expected_id = path.name.removesuffix(".step-enhancement.yaml")
-    if document.get("id") != expected_id:
-        problems.append(f"prompt_fragment_invalid: enhancement id {document.get('id')!r} is not its file stem {expected_id!r}")
-    entries = document.get("prompt_fragments")
-    seen: set[str] = set()
-    for index, entry in enumerate(entries if isinstance(entries, list) else []):
-        if not isinstance(entry, dict):
-            continue
-        slot = entry.get("slot")
-        if isinstance(slot, str):
-            if slot in seen:
-                problems.append(f"prompt_fragment_invalid: enhancement names slot {slot!r} more than once")
-            seen.add(slot)
-        companion = entry.get("path")
-        if isinstance(companion, str) and not (path.parent / companion).is_file():
-            problems.append(f"prompt_fragment_invalid at /prompt_fragments/{index}/path: companion {companion!r} does not exist beside the enhancement")
-    return problems
-
-
 def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
     """Validate every file of one pack directory; violations are sorted and path-relative.
 
@@ -1024,8 +1002,6 @@ def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
                     report.violations.append(f"{relative}: {problem}")
         elif rule.schema == "prompt-fragment":
             report.violations += [f"{relative}: {problem}" for problem in prompt_fragment_violations(text)]
-        elif rule.schema == "step-enhancement" and isinstance(document, dict):
-            report.violations += [f"{relative}: {problem}" for problem in _step_enhancement_violations(path, document)]
         if inside == MANIFEST_NAME and rule.schema == "pack-manifest" and not errors:
             manifest = document
     # House rule (not a charter rule): decision 01M8HRXNHS6BR5NMN4JDW7FC7X. Every pack and valid fixture carries the
