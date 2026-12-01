@@ -38,10 +38,10 @@
       "criterion_id": "FR-004",
       "description": "The lock pins charter main acb4b140b0a69172556ad168fe66f54be82297d5 with empty release keys.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): charter.lock.yaml commit acb4b140b0a69172556ad168fe66f54be82297d5, release_tag/jar_sha256/pack_doctor_sha256 all \"\"; python3 -m unittest discover -s tests/ci (PACK_DOCTOR_JAR + CHARTER_CONTRACT_DIR at acb4b140) -> Ran 363 tests OK, incl. 32 test_charter_pin tests ok; charter_pack_doctor.py gate exit 0 at the pin. Record ic04-pin.md",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:52:27.362494+00:00",
       "notes": "charter.lock.yaml; tests/ci/test_charter_pin.py and the gate at acb4b140; kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic04-pin.md."
     },
     {
