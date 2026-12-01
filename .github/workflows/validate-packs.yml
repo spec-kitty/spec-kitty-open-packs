@@ -77,12 +77,16 @@ jobs:
       - name: Install the validator and scanner dependencies
         run: pip install "pyyaml==6.0.3" "jsonschema==4.26.0" "tree-sitter==0.25.2" "tree-sitter-java==0.23.5"
       # The move restamps every pack with the target's pack-doctor remediate (scripts/ci/charter_pin.py apply, #347),
-      # a Java 25 jar: downloaded on a release target, built from the target's source on a main target.
+      # a Java 25 jar: downloaded on a release target, built from the target's source on a main target,
+      # with Gradle set up (and cached) as the service job does for its move.
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         if: ${{ inputs.charter_commit }}
         with:
           distribution: temurin
           java-version: "25"
+      - name: Set up Gradle for the move
+        if: ${{ inputs.charter_commit && inputs.charter_release_tag == '' }}
+        uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
       # Called against another charter target (charter-track.yml) only: move the pin and re-derive.
       - name: Move the pin to the charter target
         id: move
