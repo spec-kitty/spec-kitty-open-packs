@@ -1,20 +1,20 @@
 {
-  "event_count": 14,
-  "last_event_id": "01M8SA9QYSA5DKQQZGHPPT5SV2",
-  "materialized_at": "2026-12-01T17:26:35.737822+00:00",
+  "event_count": 15,
+  "last_event_id": "01M8SA9T84SQP69MQWQ8MZA93C",
+  "materialized_at": "2026-12-01T17:26:38.084351+00:00",
   "mission_number": "",
   "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
   "mission_type": "software-dev",
   "schema_version": 2,
   "summary": {
-    "approved": 1,
+    "approved": 2,
     "blocked": 0,
     "canceled": 0,
     "claimed": 0,
     "done": 0,
     "for_review": 0,
     "in_progress": 0,
-    "in_review": 1,
+    "in_review": 0,
     "planned": 3
   },
   "work_packages": {
@@ -57,15 +57,20 @@
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "claude",
-      "lane": "in_review",
-      "last_event_id": "01M8SA9QYSA5DKQQZGHPPT5SV2",
-      "last_transition_at": "2026-12-01T17:26:35.737822+00:00",
+      "lane": "approved",
+      "last_event_id": "01M8SA9T84SQP69MQWQ8MZA93C",
+      "last_transition_at": "2026-12-01T17:26:38.084351+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
         "- 2026-12-01T17:15:26Z – claude – shell_pid=1734 – Measured at acb4b140 (jars sha256 1a9aea27… pack-doctor, 42c11744… service): full set exit 0, five checks, nothing skipped, 0 problems, so no C-004 stop and RELATIONS judged all 20 roots (inferred). Service exit 0. A-1..A-6 confirmed. Census all zero. tests/ci under acb4's contract: 18 ClassifierConformance subtests, listed by path. Shapes: REFERENCES refusal keeps RELATIONS; short codes refused at PACK with checks [PACK, ROUND_TRIP]; cross-closure cycle clean; within-closure cycle must sit in one pack (specialization_cycle), a two-pack one is refused at REFERENCES first.",
         "Ready for review"
       ],
       "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://pack-doctor-charter-main-01M8M3MJ/WP02-measure-charter-main/review-cycle-1.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
       "role": "reviewer",
       "shell_pid": 1734,
       "shell_pid_created_at": "1796144553.7",
