@@ -116,23 +116,23 @@
     },
     {
       "criterion_id": "FR-012",
-      "description": "The --cross-pack help and the guide name exactly the 3 pooled house rules, and the guide describes full-id directive references.",
+      "description": "The in-scope docs describe the gate at charter main: the pin, five checks, full-id directive references, the retired rules, and all 5 remaining house rules (C38 slot, re-declared id, unheld DRG endpoint, unlisted nodes, missing manifest). The --cross-pack help lists exactly the 3 pooled house rules it runs.",
       "proof_type": "code_review",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "scripts/ci/validate_pack_schemas.py --help; docs/guides/validate-a-pack.md (WP04, WP05 reviews)."
+      "notes": "WP04 review: `python3 scripts/ci/validate_pack_schemas.py --help`. WP05 review: docs/guides/validate-a-pack.md, contribute-a-pack.md section 5, docs/contracts/index.md, the validate-packs.sh header, the [Unreleased] entry; NI-005."
     },
     {
       "criterion_id": "FR-013",
-      "description": "The in-scope docs and the unreleased changelog describe the gate at acb4b140 with five checks.",
+      "description": "The [Unreleased] changelog entry describes this Mission's changes, with a consumer 'What to do' note for directive references written as full ids (DIRECTIVE_018), and adds no new version bump (decision 01M8M3NQW4513JBF90VJH3EQEV).",
       "proof_type": "code_review",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "docs/guides/validate-a-pack.md, contribute-a-pack.md, docs/contracts/index.md, docs/changelog/CHANGELOG.md; the docs gates; NI-005."
+      "notes": "WP05 review: docs/changelog/CHANGELOG.md [Unreleased] entry; `git diff` shows no new version heading and no pack version change."
     },
     {
       "criterion_id": "FR-014",
@@ -146,23 +146,23 @@
     },
     {
       "criterion_id": "NFR-001",
-      "description": "The PR gate runs `validate --round-trip --full` over the full set from the pinned jar.",
+      "description": "pack-doctor at acb4b140, run with `validate --round-trip --full` over the full set, exits 0, with 0 violations, checks = [PACK, CLOSURE, REFERENCES, RELATIONS, ROUND_TRIP] and an empty skipped.",
       "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "validate-packs.yml pack-doctor job green on the PR head; the gate log lists five checks."
+      "notes": "`python3 scripts/ci/charter_pack_doctor.py --jar <acb4b140 pack-doctor>` exit 0; the pack-doctor job on the PR head; kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic04-pin.md."
     },
     {
       "criterion_id": "NFR-002",
-      "description": "The gate stays within its timeout; the real-jar tests add at most about 30 s.",
-      "proof_type": "manual_qa",
+      "description": "The charter service check at acb4b140 exits 0: every registration and composition is accepted, and every non-vacuity case is refused with its expected code.",
+      "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "CI job durations on the PR head, compared with main."
+      "notes": "`python3 scripts/ci/charter_service_check.py --jar <acb4b140 service>` as recorded in kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic04-pin.md; the service job on the PR head."
     },
     {
       "criterion_id": "NFR-003",
@@ -186,13 +186,13 @@
     },
     {
       "criterion_id": "NFR-005",
-      "description": "The classifier mirror is held to the pinned conformance cases only.",
+      "description": "100 of charter main's 100 classifier conformance cases pass against the Python mirror, and the test asserts at least 100 cases at the pin.",
       "proof_type": "automated_test",
       "evidence": null,
       "pass_fail": "pending",
       "verified_by": null,
       "verified_at": null,
-      "notes": "ClassifierConformance fetches the cases from the pinned commit; the hand-written classify oracle is retired (WP04 history note)."
+      "notes": "tests/ci/test_validate_pack_schemas.py ClassifierConformance at acb4b140 (WP04 review)."
     },
     {
       "criterion_id": "SC-001",
@@ -286,9 +286,9 @@
     },
     {
       "invariant_id": "NI-004",
-      "description": "No closing keyword names #343, #345, #348 or #356 in the Mission's commits (Refs only).",
+      "description": "No closing keyword (with or without a colon, bare or repository-qualified) names #343, #345, #348 or #356 in the Mission's commits (Refs only).",
       "verification_method": "custom_command",
-      "verification_command": "python3 -c \"import re,subprocess,sys; log=subprocess.run(['git','log','--format=%B','f608be11..HEAD'],capture_output=True,text=True).stdout; sys.exit(1 if re.search(r'(?i)\\b(close[sd]?|fix(e[sd])?|resolve[sd]?)\\s+#(343|345|348|356)\\b',log) else 0)\"",
+      "verification_command": "python3 -c \"import re,subprocess,sys; log=subprocess.run(['git','log','--format=%B','f608be11..HEAD'],capture_output=True,text=True).stdout; sys.exit(1 if re.search(r'(?i)\\b(close[sd]?|fix(e[sd])?|resolve[sd]?):?\\s+([\\w.-]+/[\\w.-]+)?#(343|345|348|356)\\b',log) else 0)\"",
       "result": "deferred_to_consolidation",
       "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
       "deferred_to_phase": "POST_CONSOLIDATION"

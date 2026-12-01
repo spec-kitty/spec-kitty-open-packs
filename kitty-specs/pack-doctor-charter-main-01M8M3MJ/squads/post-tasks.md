@@ -73,3 +73,9 @@ The lenses were planner-priti, reviewer-renata and implementer-ivan. All three w
 - **implementer-ivan: READY.** I1 to I19 are folded, and all 7 house-case verdicts are confirmed against charter `acb4b140`'s rules (steps 1, 3 and 5). Its optional LOW fix and a wording nit are folded:
   - **I20:** WP03 T014.2 asserts the short codes as the not-a-list row does: problem `validation_failed`, violation `artifact_schema_error` at the pointer.
   - **I21:** T011.4 quotes the real message, "pack-doctor did not run RELATIONS".
+- **reviewer-renata: CHANGES REQUESTED, then folded.**
+  - **R19:** the matrix rows for NFR-001, NFR-002 and NFR-005 are copied from the spec.
+  - **R20:** FR-012 is split: the help lists the 3 pooled rules, and the guide names all 5. FR-013 is rewritten from the spec.
+  - **R21:** tasks.md names WP02's two files.
+  - **R22:** NI-004 also catches the colon form and the repository-qualified form.
+  - **R23:** a WP02 failing set that the lock-reading tests could change is handled by WP03's stop clause. No change was needed.

@@ -10,7 +10,7 @@
 | WP | Plan concern | Owns |
 |---|---|---|
 | WP01 | IC-02: #357 curation findings | the previous Mission's `curation/**` |
-| WP02 | IC-03: measure at charter main, plus #361's evidence record | `measurements/**` |
+| WP02 | IC-03: measure at charter main, plus #361's evidence record | `measurements/ic01-pr361.md`, `measurements/ic03-charter-main.md` |
 | WP03 | IC-02b, IC-04 gate, lock and real-jar tests, and IC-05's real-jar proofs | `charter_pack_doctor.py`, `test_charter_pack_doctor.py`, `charter.lock.yaml`, `validate-packs.yml` |
 | WP04 | IC-04 classifier port, and IC-05's Python retirements | `validate_pack_schemas.py`, `test_validate_pack_schemas.py` |
 | WP05 | IC-07 docs and changelog, plus FR-014's docs wording | the docs, the changelog, `validate-packs.sh` |
