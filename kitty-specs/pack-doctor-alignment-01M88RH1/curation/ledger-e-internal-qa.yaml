@@ -747,14 +747,16 @@ entries:
   merge_reason: 'both: rewriting history only to make each commit green — "Per-commit green is not the bar" / "Rewriting history
     only to make each commit pass a gate"'
   title: Rewriting history to make every commit green
-  description: Per-commit green is not the bar (mission-wrap-up-sequence's compaction step). Rewrite only for readability
-    or to remove personal data, and always run the tree check before a force-push.
+  description: Rewriting history only to make each commit pass a gate, though per-commit green is not the bar (mission-wrap-up-sequence's
+    compaction step). The merge bar is the PR head. Rewrite only for readability or to remove personal data, and always run
+    the tree check before a force-push.
   severity: smell
   severity_grounding: states the rule ("Per-commit green is not the bar") but no outcome -> smell (operator ruling 2026-11-25,
     decision 01M8A2MNZ40FAJWDXHQ98AKM9R)
   bad_example: Every commit of the branch is rewritten so each passes the gate on its own, and the branch is force-pushed.
   bad_example_source: authored, grounded in "Per-commit green is not the bar" (decision 01M88RHJ9HN4N8HDE97SJ6ZBAH)
   operator_question: null
+  landing_note: description follows the file as landing commits 11b12181 and 21ee9c4d (#357) restored it
 - source: procedures/mission-wrap-up-sequence.procedure.yaml#/anti_patterns/2
   source_title: Per-commit green as a requirement
   pack: internal
