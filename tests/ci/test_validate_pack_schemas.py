@@ -780,6 +780,22 @@ class CompositionChecks(unittest.TestCase):
         ):
             with self.subTest(expected):
                 self.assertIn(expected, found)
+        # The retired rules stay retired, under any name: pack-doctor judges these cases (rulings
+        # 01M8M3NHYPEKR3B1NMKQ0C0SPE and 01M8SJ36Y18B648M35W63E3MEB, #685; the specialization cycle at RELATIONS), so
+        # --cross-pack reports nothing for them.
+        def profile(name: str, references: str = "") -> dict[str, str]:
+            return {f"agent_profiles/{name}.agent.yaml": f"profile-id: {name}\n{references}"}
+
+        def specializes(source: str, target: str) -> str:
+            return f"{{source: 'agent_profile:{source}', target: 'agent_profile:{target}', relation: specializes_from}}"
+
+        for directory, edges, files in (
+            ("own-qualified", "[]", profile("tester", "tactic-references:\n- {id: 'own-qualified::own', rationale: Why.}\n")),
+            ("held-by-none", "[]", profile("tester", "tactic-references:\n- {id: nowhere, rationale: Why.}\n")),
+            ("cycle", f"[{specializes('amy', 'bob')}, {specializes('bob', 'amy')}]", {**profile("amy"), **profile("bob")}),
+        ):
+            with self.subTest(directory):
+                self.assertEqual(self.found(self.built_in(), self.consumer(edges, files=files, directory=directory)), "")
 
     def test_a_node_with_no_file_is_held_by_nobody(self) -> None:
         graph = "nodes:\n- {urn: 'procedure:shard-node', kind: procedure}\nedges: []\n"
