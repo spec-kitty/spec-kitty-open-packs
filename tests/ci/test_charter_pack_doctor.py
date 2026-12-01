@@ -1436,6 +1436,37 @@ class RealPackDoctor(unittest.TestCase):
             return [base, top]
         self.assert_clean(self.judge("slot-word-fragment", fragment))
 
+    def test_a_symlinked_entry_is_refused_as_pack_entry_linked(self) -> None:
+        # The proof for the schema pass's symlink guard (ruling 01M8SNNT5FWVS6TWVA55TCZC1W): the jar refuses a link at
+        # PACK, whatever it points at, a file or a directory, inside the pack or outside it, without following it.
+        # The guard itself stays for now: without it, the schema pass reads a linked file outside the pack.
+        def linked(make=None) -> list[Path]:
+            pack = self.pack("a", BASE_ID, artifact("directive", "D_001"))
+            if make is not None:
+                outside = self.scratch() / self.case / "outside"
+                outside.mkdir()
+                (outside / "o.directive.yaml").write_text("id: O_001\n", encoding="utf-8")
+                try:
+                    make(pack, outside)
+                except OSError as exc:  # pragma: no cover - a platform without symlinks
+                    self.skipTest(f"cannot create symlinks: {exc!r}")
+            return [pack]
+        self.assert_clean(self.judge("unlinked", linked))
+        for case, pointer, make in (
+                ("file-inside", "directives/link.directive.yaml",
+                 lambda pack, _: (pack / "directives/link.directive.yaml").symlink_to("d-001.directive.yaml")),
+                ("file-outside", "directives/o.directive.yaml",
+                 lambda pack, outside: (pack / "directives/o.directive.yaml").symlink_to(outside / "o.directive.yaml")),
+                ("directory-inside", "linked", lambda pack, _: (pack / "linked").symlink_to("directives", target_is_directory=True)),
+                ("directory-outside", "directives/sub",
+                 lambda pack, outside: (pack / "directives/sub").symlink_to(outside, target_is_directory=True))):
+            with self.subTest(case):
+                report = self.judge(f"linked-{case}", lambda: linked(make), expected_checks=["PACK", "ROUND_TRIP"])
+                self.assert_refused_at_pack(report, [("pack_entry_linked", pointer,
+                                                      f"{pointer}: is a symbolic link; a pack holds no links")])
+                self.assertEqual(report["problems"][0]["detail"],
+                                 f"The pack cannot be registered: 1 fault(s), the first at {pointer}.")
+
     def test_a_pack_with_a_readme_or_a_manifest_and_no_descriptor_is_pack_unreadable(self) -> None:
         # The retired "needs its descriptor" rule of validate_pack. The jar refuses any pack without a pack.yaml.
         manifest = "schema_version: '1.0'\nmanifest_hash: '" + "0" * 64 + "'\nconstituents: []\n"
