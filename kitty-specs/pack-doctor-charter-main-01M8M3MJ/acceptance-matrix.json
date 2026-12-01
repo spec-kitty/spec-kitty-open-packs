@@ -8,21 +8,21 @@
       "criterion_id": "FR-001",
       "description": "Every agent profile names each directive by its full id: 0 short directive codes remain in packs/ and tests/fixtures/valid/.",
       "proof_type": "code_review",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "Delivered by PR #361. Evidence: kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md (the NFR-003 comparison and the short-code grep)."
+      "evidence": "lane-c 90a1debf: grep -rnE \"code: ['\\\"]?([a-z0-9-]+::)?[0-9]{3}['\\\"]?$\" packs tests/fixtures/valid --include='*.agent.yaml' -> 0 lines; ic01's YAML-load comparison re-run vs f608be11 -> '24 files, 101 values changed; 0 change(s) that are not [q::]NNN -> [q::]DIRECTIVE_NNN' (exit 0); PR #361 commits e64ab36b and merge 2cc55025 are ancestors of lane-c HEAD; record measurements/ic01-pr361.md",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:51:30.262247+00:00",
+      "notes": "Delivered by PR #361. Evidence: kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md (the NFR-003 comparison and the short-code grep). Auto-derived from WP review evidence (IC-04 gate-side capture, FR-008)."
     },
     {
       "criterion_id": "FR-002",
       "description": "The packs are restamped at the pin: manifests, *.source.yaml digests and docs/packs pages match `charter_pin.py apply`.",
       "proof_type": "code_review",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "Delivered by PR #361. Evidence: kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md; WP03's `apply` changes no pack (kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic04-pin.md)."
+      "evidence": "WP01:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP01-curation-landing-findings/review-cycle-1.md; WP02:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP02-measure-charter-main/review-cycle-1.md; WP03:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP03-gate-pin-real-jar-tests/review-cycle-1.md; WP04:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP04-schema-pass-classifier-retirements/review-cycle-1.md; WP05:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP05-docs-and-changelog/review-cycle-1.md",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:42:50.904197+00:00",
+      "notes": "Delivered by PR #361. Evidence: kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md; WP03's `apply` changes no pack (kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic04-pin.md). Auto-derived from WP review evidence (IC-04 gate-side capture, FR-008)."
     },
     {
       "criterion_id": "FR-003",
@@ -118,21 +118,21 @@
       "criterion_id": "FR-012",
       "description": "The in-scope docs describe the gate at charter main: the pin, five checks, full-id directive references, the retired rules, and all 5 remaining house rules (C38 slot, re-declared id, unheld DRG endpoint, unlisted nodes, missing manifest). The --cross-pack help lists exactly the 3 pooled house rules it runs.",
       "proof_type": "code_review",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "WP04 review: `python3 scripts/ci/validate_pack_schemas.py --help`. WP05 review: docs/guides/validate-a-pack.md, contribute-a-pack.md section 5, docs/contracts/index.md, the validate-packs.sh header, the [Unreleased] entry; NI-005."
+      "evidence": "WP01:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP01-curation-landing-findings/review-cycle-1.md; WP02:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP02-measure-charter-main/review-cycle-1.md; WP03:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP03-gate-pin-real-jar-tests/review-cycle-1.md; WP04:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP04-schema-pass-classifier-retirements/review-cycle-1.md; WP05:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP05-docs-and-changelog/review-cycle-1.md",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:42:50.904197+00:00",
+      "notes": "WP04 review: `python3 scripts/ci/validate_pack_schemas.py --help`. WP05 review: docs/guides/validate-a-pack.md, contribute-a-pack.md section 5, docs/contracts/index.md, the validate-packs.sh header, the [Unreleased] entry; NI-005. Auto-derived from WP review evidence (IC-04 gate-side capture, FR-008)."
     },
     {
       "criterion_id": "FR-013",
       "description": "The [Unreleased] changelog entry describes this Mission's changes, with a consumer 'What to do' note for directive references written as full ids (DIRECTIVE_018), and adds no new version bump (decision 01M8M3NQW4513JBF90VJH3EQEV).",
       "proof_type": "code_review",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "WP05 review: docs/changelog/CHANGELOG.md [Unreleased] entry; `git diff` shows no new version heading and no pack version change."
+      "evidence": "WP01:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP01-curation-landing-findings/review-cycle-1.md; WP02:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP02-measure-charter-main/review-cycle-1.md; WP03:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP03-gate-pin-real-jar-tests/review-cycle-1.md; WP04:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP04-schema-pass-classifier-retirements/review-cycle-1.md; WP05:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP05-docs-and-changelog/review-cycle-1.md",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:42:50.904197+00:00",
+      "notes": "WP05 review: docs/changelog/CHANGELOG.md [Unreleased] entry; `git diff` shows no new version heading and no pack version change. Auto-derived from WP review evidence (IC-04 gate-side capture, FR-008)."
     },
     {
       "criterion_id": "FR-014",
@@ -228,11 +228,11 @@
       "criterion_id": "SC-004",
       "description": "Every retired rule has a real-jar proof, and every remaining house rule has a tripwire.",
       "proof_type": "code_review",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "RealPackDoctor (WP03 review); WP04's review checks each deletion against its proof."
+      "evidence": "WP01:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP01-curation-landing-findings/review-cycle-1.md; WP02:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP02-measure-charter-main/review-cycle-1.md; WP03:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP03-gate-pin-real-jar-tests/review-cycle-1.md; WP04:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP04-schema-pass-classifier-retirements/review-cycle-1.md; WP05:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP05-docs-and-changelog/review-cycle-1.md",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:42:50.904197+00:00",
+      "notes": "RealPackDoctor (WP03 review); WP04's review checks each deletion against its proof. Auto-derived from WP review evidence (IC-04 gate-side capture, FR-008)."
     },
     {
       "criterion_id": "SC-005",
@@ -248,11 +248,11 @@
       "criterion_id": "SC-006",
       "description": "The #356 items and #348's Done-when bullets each have their evidence in the measurement records, quoted in the PR body.",
       "proof_type": "code_review",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
-      "notes": "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md (item 1), ic03-charter-main.md (items 2, 3), ic05-retire.md (item 4, #348 bullets); the PR body."
+      "evidence": "WP01:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP01-curation-landing-findings/review-cycle-1.md; WP02:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP02-measure-charter-main/review-cycle-1.md; WP03:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP03-gate-pin-real-jar-tests/review-cycle-1.md; WP04:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP04-schema-pass-classifier-retirements/review-cycle-1.md; WP05:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP05-docs-and-changelog/review-cycle-1.md",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:42:50.904197+00:00",
+      "notes": "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md (item 1), ic03-charter-main.md (items 2, 3), ic05-retire.md (item 4, #348 bullets); the PR body. Auto-derived from WP review evidence (IC-04 gate-side capture, FR-008)."
     }
   ],
   "negative_invariants": [
@@ -261,8 +261,9 @@
       "description": "No retired Python rule, nor a comment naming one as live, remains in scripts/ or tests/ci/.",
       "verification_method": "grep_absence",
       "verification_command": "_reference_keys\\|PROFILE_REFERENCE_FIELDS\\|\\bprofile_references\\b\\|profile_reference_violations\\|specialization_cycle_violations\\|profile_file\\|specializes_from cycle among\\|until pack-doctor judges\\|WP10 finding\\|def test_pack_doctor_does_not_yet_judge",
-      "scope": "scripts tests/ci",
       "result": "deferred_to_consolidation",
+      "evidence": null,
+      "scope": "scripts tests/ci",
       "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
       "deferred_to_phase": "POST_CONSOLIDATION"
     },
@@ -272,6 +273,7 @@
       "verification_method": "custom_command",
       "verification_command": "git diff --quiet f608be11 -- packs/foundation/anti_patterns/storage-or-wire-format-on-domain-types.anti-pattern.yaml packs/foundation/anti_patterns/unowned-asynchronous-work.anti-pattern.yaml packs/testing/anti_patterns/multiple-whens-in-one-scenario.anti-pattern.yaml packs/testing/anti_patterns/shared-mutable-state-between-scenarios.anti-pattern.yaml packs/internal/anti_patterns/rewriting-history-to-make-every-commit-green.anti-pattern.yaml",
       "result": "deferred_to_consolidation",
+      "evidence": null,
       "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
       "deferred_to_phase": "POST_CONSOLIDATION"
     },
@@ -281,6 +283,7 @@
       "verification_method": "custom_command",
       "verification_command": "git diff --quiet f608be11 -- tests/fixtures/invalid",
       "result": "deferred_to_consolidation",
+      "evidence": null,
       "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
       "deferred_to_phase": "POST_CONSOLIDATION"
     },
@@ -290,6 +293,7 @@
       "verification_method": "custom_command",
       "verification_command": "python3 -c \"import re,subprocess,sys; log=subprocess.run(['git','log','--format=%B','f608be11..HEAD'],capture_output=True,text=True).stdout; sys.exit(1 if re.search(r'(?i)\\b(close[sd]?|fix(e[sd])?|resolve[sd]?):?\\s+([\\w.-]+/[\\w.-]+)?#(343|345|348|356)\\b',log) else 0)\"",
       "result": "deferred_to_consolidation",
+      "evidence": null,
       "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
       "deferred_to_phase": "POST_CONSOLIDATION"
     },
@@ -298,8 +302,9 @@
       "description": "The in-scope docs and the validate-packs.sh header do not name charter f6f21e4c.",
       "verification_method": "grep_absence",
       "verification_command": "f6f21e4c",
-      "scope": "docs/guides/validate-a-pack.md docs/guides/contribute-a-pack.md docs/contracts/index.md scripts/ci/validate-packs.sh",
       "result": "deferred_to_consolidation",
+      "evidence": null,
+      "scope": "docs/guides/validate-a-pack.md docs/guides/contribute-a-pack.md docs/contracts/index.md scripts/ci/validate-packs.sh",
       "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
       "deferred_to_phase": "POST_CONSOLIDATION"
     },
@@ -309,6 +314,7 @@
       "verification_method": "custom_command",
       "verification_command": "python3 -c \"import pathlib,re,sys; pat=re.compile(r'^\\s*-?\\s*code:\\s*[\\x27\\x22]?([a-z0-9-]+::)?[0-9]{3}[\\x27\\x22]?\\s*$',re.M); hits=[str(p) for root in ('packs','tests/fixtures/valid') for p in pathlib.Path(root).glob('*/agent_profiles/*.agent.yaml') if pat.search(p.read_text())]; print(*hits,sep='\\n'); sys.exit(1 if hits else 0)\"",
       "result": "deferred_to_consolidation",
+      "evidence": null,
       "deferred_reason": "Judged on the consolidated tree: a lane or the pre-merge root holds an intermediate state (for example the Python rules before WP04).",
       "deferred_to_phase": "POST_CONSOLIDATION"
     }
