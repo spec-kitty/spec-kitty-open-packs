@@ -29,16 +29,14 @@
 #      ruling (#348; C-005, ADR-0083 decision 18), each named in validate_pack_schemas.py with its ruling:
 #      - an id re-declared by a pack of another level (ADR-0053 decision 6: the charter takes it as a layer override);
 #      - a bare DRG fragment edge endpoint that resolves to no node of any pack (DIV-007);
-#      - a prompt-fragment slot the target step's prompt does not declare (C38);
-#      - a cycle among the agent profiles' specializes_from edges (the ruling R-s remainder, until charter #636);
-#      - the agent-profile references: a bare one no pack holds and one qualified with the profile's own pack (not
-#        charter rules, charter research/rule-coverage.md row 6), and a bare one only another pack holds, one outside
-#        the depends_on closure or not held by the named pack (pack-doctor does not judge a profile's references at
-#        the pin; kept until it does).
-#      Everything else across packs is pack-doctor's (`validate --round-trip --full`, scripts/ci/charter_pack_doctor.py,
-#      charter docs/guides/check-packs.md): composition, the preset items (preset_item_undeclared, preset_item_not_held),
-#      the graph references, the step enhancements' targets and the manifests (manifest_stale, manifest_membership;
-#      `pack-doctor remediate <pack>` writes a manifest).
+#      - a prompt-fragment slot the target step's prompt does not declare (C38).
+#      With the two per-pack manifest rules of step 1, these are the schema pass's five house rules. Everything else
+#      across packs is pack-doctor's (`validate --round-trip --full`, scripts/ci/charter_pack_doctor.py, charter
+#      docs/guides/check-packs.md): composition, the preset items (preset_item_undeclared, preset_item_not_held),
+#      the graph and agent-profile references, the specializes_from cycles, the step enhancements' targets and the
+#      manifests (manifest_stale, manifest_membership; `pack-doctor remediate <pack>` writes a manifest). The two
+#      stricter agent-profile rules and the pooled specializes_from cycle rule are retired by operator ruling, and
+#      no one judges what only they refused (docs/guides/validate-a-pack.md, "The house rules").
 #
 # The validator fails closed (exit 2) on an unloadable schema, a known-kind file with no schema
 # mapping, or a pack with zero files checked.
