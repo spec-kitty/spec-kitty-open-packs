@@ -22,6 +22,9 @@ requirement_refs:
 planning_base_branch: feat/pack-doctor-charter-main
 merge_target_branch: feat/pack-doctor-charter-main
 branch_strategy: Planning artifacts for this mission were generated on feat/pack-doctor-charter-main. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into feat/pack-doctor-charter-main unless the human explicitly redirects the landing branch.
+base_branch: kitty/mission-pack-doctor-charter-main-01M8M3MJ
+base_commit: ab32809e587c7cdbb117ef22b65240d1511339a1
+created_at: '2026-12-01T17:26:54.114596+00:00'
 subtasks:
 - T009
 - T010
