@@ -20,7 +20,7 @@ The lenses were reviewer-renata and analyst-annie. Both are in-session subagents
 | R12 | MED | FR-014's allowlist-comment item is already met at f608be11. | accepted | FR-014 says no change is needed |
 | R13 | MED | FR-002's jar and its collateral rewrites are unbounded. | accepted | FR-002 names acb4b140 and bounds the diff |
 | R14 | MED | SC-006 can pass vacuously, and its numbering is ambiguous. | accepted | SC-006 lists items by text, cites its numbering source, allows no deferral without the operator, and evidences item 2 by census |
-| R15 | MED | The NFR table has no labels; SC-005 and FR-003 are runs. | changed | The NFR table gains the Delivery and No-op columns. The tactic defines only `[build]`, `[ratchet]` and `[folded]`, so `[evidenced-by-run]` is not used; SC-005 and FR-003 name their evidence (a run URL and the measurement record) |
+| R15 | MED | The NFR table has no labels; SC-005 and FR-003 are runs. | accepted | The NFR table gains the Delivery and No-op columns. SC-005 and FR-003 are `[evidenced-by-run]` · `n-a` (the repository's tactic defines this label; the first disposition read the CLI's older copy, corrected at the re-check), each naming its evidence |
 | R16 | LOW | FR-011 checks only `expect` and `rule`. | accepted | FR-011 is narrowed to "expect and rule" |
 | R17 | LOW | "Live doc" is undefined. | accepted | FR-012 lists the in-scope docs; US6 |
 | R18 | LOW | `expected-code` could be edited to make the check pass. | accepted | C-009; SC-002 |
@@ -49,3 +49,8 @@ The lenses were reviewer-renata and analyst-annie. Both are in-session subagents
   - N2: "Tripwire" is defined, and FR-006 covers the 5 remaining house rules.
   - N3: the fixture shape for US4 scenario 7 is described, and its answer is recorded first.
   - N4: SC-006 reports #348's "Done when" bullets.
+- reviewer-renata: CHANGES REQUESTED, all accepted:
+  - HIGH: FR-014's scope drops "or to a ledger-created anti-pattern". All 22 hand-written edges point at ledger anti-patterns, so the scope is now the edge's source only.
+  - MED: R15's disposition is corrected, and SC-005 and FR-003 are relabelled `[evidenced-by-run]` · `n-a`.
+  - MED: US2 scenario 2 now runs the old-pin Python schema pass. The full old-pin gate would need an f6f restamp; A-2 follows.
+  - LOW: US4 scenario 4 and FR-007 name the three lists exactly.
