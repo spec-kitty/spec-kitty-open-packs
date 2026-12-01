@@ -208,10 +208,10 @@
       "criterion_id": "SC-002",
       "description": "The service check at the new pin accepts every pack and refuses every invalid fixture as expected; the expected-code files are unchanged.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): charter_service_check.py --jar <acb4b140 service> -> exit 0, every pack accepted (20 compose), every invalid fixture refused with its expected code at registration and composition; git diff --quiet f608be11 -- tests/fixtures/invalid -> exit 0 (expected-code files unchanged; NI-003 dry-run, not recorded)",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:53:50.747495+00:00",
       "notes": "charter_service_check.py --jar <acb4b140 service> on the PR head; NI-003."
     },
     {
