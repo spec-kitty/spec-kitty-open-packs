@@ -555,59 +555,15 @@ def parse_markdown(text: str) -> dict[str, Any]:
 
 
 # --------------------------------------------------------------------------- prompt slots and fragments (ADR-0066)
+# A prompt's slot grammar and a fragment's markers are pack-doctor's PACK check (prompt_slot_malformed,
+# prompt_slot_not_empty, prompt_fragment_invalid; ruling 01M8SJ3BTTP00SNQ9Y8FGBC6WB). The schema pass reads the slots a
+# prompt declares for the C38 house rule, and keeps the one check below, which the charter does not judge.
 
 SLOT_ID = re.compile(r"[a-z][a-z0-9-]*:[a-z][a-z0-9-]*")
 _HTML_COMMENT = re.compile(r"<!--(.*?)-->", re.DOTALL)
 _SLOT_COMMENT = re.compile(r"\s*(\S+):(start|end)\s*")
 _SLOT_LIKE = re.compile(r":(?:start|end)\b")
-
-
-def _prompt_slot_problem(line: int, detail: str, code: str = "prompt_slot_malformed") -> str:
-    return f"{code} at line {line}: {detail}"
-
-
-def prompt_slot_violations(text: str, *, require_empty: bool) -> list[str]:
-    """The declaration checks of ADR-0066 decisions 2 and 8 for one base prompt.
-
-    All prompts get the well-formedness checks. Only a descriptor at schema_version 1.0
-    switches on ``prompt_slot_not_empty``; an unversioned descriptor keeps the legacy
-    gate-marker behavior without a shim.
-    """
-    problems: list[str] = []
-    declared: set[str] = set()
-    open_slots: list[tuple[str, int, int]] = []
-    for comment in _HTML_COMMENT.finditer(text):
-        body = comment.group(1)
-        match = _SLOT_COMMENT.fullmatch(body)
-        line = text.count("\n", 0, comment.start()) + 1
-        if match is None:
-            if _SLOT_LIKE.search(body):
-                problems.append(_prompt_slot_problem(line, f"malformed slot marker {comment.group(0)!r}"))
-            continue
-        slot_id, marker = match.groups()
-        if SLOT_ID.fullmatch(slot_id) is None:
-            problems.append(_prompt_slot_problem(line, f"invalid slot id {slot_id!r}"))
-            continue
-        if marker == "start":
-            if slot_id in declared:
-                problems.append(_prompt_slot_problem(line, f"slot {slot_id!r} is declared more than once"))
-            declared.add(slot_id)
-            if open_slots:
-                problems.append(_prompt_slot_problem(line, f"slot {slot_id!r} nests inside {open_slots[-1][0]!r}"))
-            open_slots.append((slot_id, line, comment.end()))
-            continue
-        if not open_slots:
-            problems.append(_prompt_slot_problem(line, f"slot {slot_id!r} ends before it starts"))
-            continue
-        open_id, start_line, content_start = open_slots.pop()
-        if open_id != slot_id:
-            problems.append(_prompt_slot_problem(line, f"slot {slot_id!r} closes open slot {open_id!r} from line {start_line}"))
-            continue
-        if require_empty and text[content_start:comment.start()].strip():
-            problems.append(_prompt_slot_problem(start_line, f"slot {slot_id!r} must contain only whitespace", "prompt_slot_not_empty"))
-    for slot_id, line, _ in open_slots:
-        problems.append(_prompt_slot_problem(line, f"slot {slot_id!r} has no end marker"))
-    return problems
+_MARKER_SUFFIXES = (":start", ":end")
 
 
 def declared_prompt_slots(text: str) -> set[str]:
@@ -620,14 +576,18 @@ def declared_prompt_slots(text: str) -> set[str]:
     return slots
 
 
-def prompt_fragment_violations(text: str) -> list[str]:
-    """Refuse slot markers in raw fragment Markdown, which its structure schema cannot see."""
-    problems = []
+# Not judged by pack-doctor at acb4b140: a house rule; needs an operator ruling. The charter's marker candidate is a
+# comment whose trimmed content ends in :start or :end (PromptSlots), so a comment that names one mid-text is text to
+# it, in a prompt and in a fragment, and the jar accepts the pack (RealPackDoctor pins that). The schema pass refuses it.
+def slot_word_comments(text: str) -> list[tuple[int, str]]:
+    """(line, comment) of each HTML comment that names a slot marker suffix (``:start``, ``:end``) without ending in
+    one, which the charter reads as text, not as a marker."""
+    found = []
     for comment in _HTML_COMMENT.finditer(text):
-        if _SLOT_LIKE.search(comment.group(1)):
-            line = text.count("\n", 0, comment.start()) + 1
-            problems.append(f"prompt_fragment_invalid at line {line}: a fragment cannot declare or fill a slot")
-    return problems
+        body = comment.group(1).strip()
+        if _SLOT_LIKE.search(body) and not body.endswith(_MARKER_SUFFIXES):
+            found.append((text.count("\n", 0, comment.start()) + 1, comment.group(0)))
+    return found
 
 
 # --------------------------------------------------------------------------- validation
@@ -932,8 +892,6 @@ def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
     if not pack_dir.is_dir():
         raise GateError(f"{pack_dir} is not a directory")
     report = PackReport(pack=pack_dir.name)
-    descriptor = _load_or_none(pack_dir / "pack.yaml")
-    require_empty_slots = isinstance(descriptor, dict) and descriptor.get("schema_version") == "1.0"
     manifest: dict[str, Any] | None = None
     claimed = companion_claims(pack_dir, contract)
     fixture = is_invalid_fixture(pack_dir)
@@ -995,13 +953,11 @@ def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
             where = "/" + "/".join(str(part) for part in error.absolute_path)
             report.violations.append(f"{relative}: {rule.schema} schema at {where}: {_short(error.message)}")
         if rule.schema == "mission-step-prompt":
-            for problem in prompt_slot_violations(text, require_empty=True):
-                if problem.startswith("prompt_slot_not_empty") and not require_empty_slots:
-                    report.warnings.append(f"{relative}: {problem}; an unversioned descriptor keeps this legacy block, descriptor 1.0 refuses it")
-                else:
-                    report.violations.append(f"{relative}: {problem}")
+            report.violations += [f"{relative}: prompt_slot_malformed at line {line}: malformed slot marker {comment!r}"
+                                  for line, comment in slot_word_comments(text)]
         elif rule.schema == "prompt-fragment":
-            report.violations += [f"{relative}: {problem}" for problem in prompt_fragment_violations(text)]
+            report.violations += [f"{relative}: prompt_fragment_invalid at line {line}: a fragment cannot declare or fill a slot"
+                                  for line, _ in slot_word_comments(text)]
         if inside == MANIFEST_NAME and rule.schema == "pack-manifest" and not errors:
             manifest = document
     # House rule (not a charter rule): decision 01M8HRXNHS6BR5NMN4JDW7FC7X. Every pack and valid fixture carries the
