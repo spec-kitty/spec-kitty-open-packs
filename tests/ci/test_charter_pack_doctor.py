@@ -1252,5 +1252,215 @@ class RealPackDoctor(unittest.TestCase):
                 self.assertEqual(report["summary"]["exit_code"], 1)
 
 
+    # ------------------------------------------------------------------ the per-file rules: pack-doctor's PACK check
+    # Ruling 01M8SJ3BTTP00SNQ9Y8FGBC6WB retires the schema pass's per-file copies of charter rules that PACK judges (C-003).
+    # Each test below is a retired copy's proof: an in-test pack with the defect, which the jar refuses at PACK with the
+    # charter's code, beside the same pack without it, which the jar accepts. A case the jar accepts stays in Python as
+    # a tripwire here (the stray slot word), until an operator ruling says otherwise.
+
+    def assert_refused_at_pack(self, report: dict, violations: list[tuple[str, str, str]], consequence: bool = False) -> None:
+        """Refused at PACK: one registration problem (``validation_failed``) whose violations are exactly ``violations``,
+        as (code, pointer, a part of the detail). With ``consequence``, the only other problem is the round trip's, of
+        files the refused one holds (``round_trip_red``, ``round_trip_written_unpaired``); else there is none."""
+        problems = report["problems"]
+        registration = [p for p in problems if p["detail"].startswith("The pack cannot be registered")]
+        self.assertEqual(len(registration), 1, gate.problem_lines(report))
+        self.assertEqual(registration[0]["code"], "validation_failed")
+        found = [(v["code"], v["pointer"], v["detail"]) for v in registration[0]["violations"]]
+        self.assertEqual([(code, pointer) for code, pointer, _ in found], [(code, pointer) for code, pointer, _ in violations],
+                         gate.problem_lines(report))
+        for (_, _, detail), (_, _, says) in zip(found, violations):
+            self.assertIn(says, detail)
+        rest = [p for p in problems if p is not registration[0]]
+        if consequence:
+            self.assertEqual(len(rest), 1, gate.problem_lines(report))
+            self.assertTrue(rest[0]["detail"].startswith("The pack does not round-trip"), gate.problem_lines(report))
+            self.assertLessEqual({v["code"] for v in rest[0]["violations"]}, {"round_trip_red", "round_trip_written_unpaired"})
+        else:
+            self.assertEqual(rest, [], gate.problem_lines(report))
+        self.assertEqual(report["summary"]["exit_code"], 1)
+
+    def test_a_preset_id_that_is_not_its_file_stem_is_artifact_schema_error(self) -> None:
+        # The retired preset-id rule of validate_pack (spec pack-level-files FR-003).
+        def preset(preset_id: str) -> list[Path]:
+            return [self.pack("a", BASE_ID, {"presets/p.yaml": f"schema_version: '1.0'\nid: {preset_id}\ndescription: A preset.\n"})]
+        self.assert_clean(self.judge("preset-stem", lambda: preset("p")))
+        self.assert_refused_at_pack(self.judge("preset-not-stem", lambda: preset("q"), expected_checks=["PACK", "ROUND_TRIP"]),
+                                    [("artifact_schema_error", "presets/p.yaml#/id", "preset id 'q' is not its file stem 'p'")])
+
+    SIDECAR = "id: held\nmime: text/plain\npath: {}\ntitle: Held\n"
+
+    def test_an_asset_sidecar_naming_no_payload_the_pack_holds_is_refused_as_asset(self) -> None:
+        # The retired SidecarPayloads copy of validate_pack: a sidecar names, by a path relative to assets/, a payload the
+        # pack holds. The named values are those the retired Python test refused.
+        def sidecar(named: str) -> list[Path]:
+            return [self.pack("a", BASE_ID, {
+                "assets/kept/held.txt": "x\n", "templates/held.md": "# A template\n",
+                "assets/t.tactic.yaml": "id: t2\nschema_version: '1.0'\nname: A tactic\nsteps:\n- title: Do the thing\n",
+                "assets/kept/held.txt.asset.yaml": self.SIDECAR.format(named)})]
+        self.assert_clean(self.judge("sidecar-held", lambda: sidecar("kept/held.txt")))
+        for named, says in (("gone.txt", "payload assets/gone.txt does not exist"),
+                            ("held.txt", "payload assets/held.txt does not exist"),
+                            ("assets/kept/held.txt", "payload assets/assets/kept/held.txt does not exist"),
+                            ("kept", "payload assets/kept does not exist"),
+                            ("t.tactic.yaml", "payload assets/t.tactic.yaml does not exist"),
+                            ("../templates/held.md", "asset path '../templates/held.md' escapes the pack's assets/ root")):
+            with self.subTest(named):
+                report = self.judge(f"sidecar-{named.replace('/', '_')}", lambda: sidecar(named),
+                                    expected_checks=["PACK", "ROUND_TRIP"])
+                self.assert_refused_at_pack(report, [("asset", "assets/kept/held.txt.asset.yaml", says)])
+
+    def test_a_step_enhancement_id_slot_or_companion_fault_is_refused_at_pack(self) -> None:
+        # The retired _step_enhancement_violations: the id is the file stem, a slot is filled once, a companion exists.
+        # The clean control is enhanced(), which test_an_enhancement_whose_target_step_does_not_exist_... also judges.
+        enhancements = "missions/dev/enhancements"
+
+        def edited(change) -> list[Path]:
+            base, top = self.enhanced()
+            change(top / enhancements)
+            return [base, top]
+
+        def other_id(directory: Path) -> None:
+            enhancement = directory / "enh.step-enhancement.yaml"
+            enhancement.write_text(enhancement.read_text(encoding="utf-8").replace("id: enh", "id: other"), encoding="utf-8")
+
+        def slot_twice(directory: Path) -> None:  # two companions, so only the slot is named twice
+            (directory / "two.prompt-fragment.md").write_text("# More\n\nDo more.\n", encoding="utf-8")
+            with (directory / "enh.step-enhancement.yaml").open("a", encoding="utf-8") as enhancement:
+                enhancement.write("- slot: 'x:block'\n  path: two.prompt-fragment.md\n")
+
+        def companion_gone(directory: Path) -> None:  # the file is gone, not left unnamed beside the enhancement
+            (directory / "enh.prompt-fragment.md").unlink()
+
+        self.assert_clean(self.judge("enhancement", self.enhanced))
+        for case, change, violation, consequence in (
+                ("enhancement-id-not-stem", other_id,
+                 ("artifact_schema_error", f"{enhancements}/enh.step-enhancement.yaml#/id",
+                  "step_enhancement id 'other' is not its file stem 'enh'"), True),
+                ("enhancement-slot-twice", slot_twice,
+                 ("prompt_fragment_invalid", f"{enhancements}/enh.step-enhancement.yaml", "the slot x:block is filled more than once"),
+                 True),
+                ("enhancement-companion-missing", companion_gone,
+                 ("prompt_fragment_invalid", f"{enhancements}/enh.step-enhancement.yaml",
+                  f"the companion {enhancements}/enh.prompt-fragment.md does not exist"), False)):
+            with self.subTest(case):
+                report = self.judge(case, lambda: edited(change), expected_checks=["PACK", "ROUND_TRIP"])
+                self.assert_refused_at_pack(report, [violation], consequence=consequence)
+
+    def prompted(self, prompt: str, versioned: bool = True) -> list[Path]:
+        """``base`` defines mission type ``dev``, whose step ``specify`` has the prompt ``prompt``; its descriptor is at
+        schema_version 1.0 unless not ``versioned``."""
+        base = self.pack("base", BASE_ID, {
+            "missions/dev/dev.mission-type.yaml": "schema_version: '1.0'\nid: dev\ntitle: Dev\ndescription: Develop.\n"
+                                                  "steps:\n- id: specify\n  title: Specify\n  prompt_path: steps/specify.prompt.md\n",
+            "missions/dev/steps/specify.prompt.md": prompt,
+            "drg/fragment.yaml": "nodes:\n- {id: dev, kind: mission_types, title: Dev, body_path: missions/dev/dev.mission-type.yaml}\n"
+                                 "- {id: dev/specify, kind: actions, title: Specify}\n"
+                                 "edges:\n- {source: 'mission_type:dev', target: 'action:dev/specify', relation: requires}\n"})
+        if not versioned:
+            descriptor = base / "pack.yaml"
+            descriptor.write_text(descriptor.read_text(encoding="utf-8").replace("schema_version: '1.0'\n", ""), encoding="utf-8")
+        return [base]
+
+    def test_a_malformed_or_filled_prompt_slot_is_refused_at_pack(self) -> None:
+        # The retired prompt_slot_violations (ADR-0066 decisions 2 and 8). The line is of the canonical text; the prompt
+        # opens with "# S" and a blank line, so its first marker is on line 3.
+        prompt = "missions/dev/steps/specify.prompt.md"
+        malformed = "prompt_slot_malformed"
+        for versioned in (True, False):
+            with self.subTest("clean", versioned=versioned):
+                self.assert_clean(self.judge(f"slot-clean-{versioned}", lambda: self.prompted(
+                    "# S\n\n<!-- x:a:start -->\n<!-- x:a:end -->\n", versioned)))
+        for case, markers, violations in (
+                ("invalid-id", "<!-- X:a:start -->\n<!-- X:a:end -->",
+                 [(malformed, prompt, "line 3 of the canonical text: the id 'X:a' does not match"),
+                  (malformed, prompt, "line 4 of the canonical text: the id 'X:a' does not match")]),
+                ("declared-twice", "<!-- x:a:start -->\n<!-- x:a:end -->\n<!-- x:a:start -->\n<!-- x:a:end -->",
+                 [(malformed, prompt, "line 5 of the canonical text: the slot is declared more than once"),
+                  (malformed, prompt, "line 6 of the canonical text: the end marker has no start before it")]),
+                ("nested", "<!-- x:a:start -->\n<!-- x:b:start -->\n<!-- x:b:end -->\n<!-- x:a:end -->",
+                 [(malformed, prompt, "line 4 of the canonical text: the slot opens inside the open slot x:a"),
+                  (malformed, prompt, "line 5 of the canonical text: the end marker closes x:b while x:a is open"),
+                  ("prompt_slot_not_empty", prompt, "line 3 of the canonical text: slot x:a holds text")]),
+                ("ends-before-it-starts", "<!-- x:a:end -->",
+                 [(malformed, prompt, "line 3 of the canonical text: the end marker has no start before it")]),
+                ("closes-another-slot", "<!-- x:a:start -->\n<!-- x:b:end -->",
+                 [(malformed, prompt, "line 4 of the canonical text: the end marker closes x:b while x:a is open"),
+                  (malformed, prompt, "line 3 of the canonical text: the slot is opened and never closed")]),
+                ("no-end-marker", "<!-- x:a:start -->",
+                 [(malformed, prompt, "line 3 of the canonical text: the slot is opened and never closed")]),
+                ("filled", "<!-- x:a:start -->\nlegacy\n<!-- x:a:end -->",
+                 [("prompt_slot_not_empty", prompt, "line 3 of the canonical text: slot x:a holds text")])):
+            with self.subTest(case):
+                report = self.judge(f"slot-{case}", lambda: self.prompted(f"# S\n\n{markers}\n"),
+                                    expected_checks=["PACK", "ROUND_TRIP"])
+                self.assert_refused_at_pack(report, violations)
+        # Under an unversioned descriptor the charter warns of a filled slot, as the retired copy did, and this gate
+        # fails on every warning but file_not_held, so the set's gate refuses it.
+        with self.subTest("filled-unversioned"):
+            self.case = "slot-filled-unversioned"
+            packs = self.prompted("# S\n\n<!-- x:a:start -->\nlegacy\n<!-- x:a:end -->\n", versioned=False)
+            result = gate.run(gate.java_command(None), Path(os.environ["PACK_DOCTOR_JAR"]), packs,
+                              self.scratch() / f"{self.case}.yaml")
+            self.assertEqual(result.exit_code, 0, result.stderr[-2000:])
+            self.assertEqual(result.report["problems"], [], gate.problem_lines(result.report))
+            self.assertEqual(result.report["summary"]["warnings"], 1)
+            self.assertEqual([(pack, code) for pack, code, _ in gate.warnings(result.stderr)], [("base", "prompt_slot_not_empty")],
+                             result.stderr[-2000:])
+            self.assertIn(f"pack-doctor warns base: prompt_slot_not_empty {prompt}", "\n".join(gate.judge_set(result, ["base"])))
+
+    def test_a_slot_marker_in_a_prompt_fragment_is_prompt_fragment_invalid(self) -> None:
+        # The retired prompt_fragment_violations for a marker (ADR-0066 decision 7: "any marker counts").
+        def fragment(text: str) -> list[Path]:
+            base, top = self.enhanced()
+            (top / "missions/dev/enhancements/enh.prompt-fragment.md").write_text(text, encoding="utf-8")
+            return [base, top]
+        self.assert_clean(self.judge("fragment-clean", lambda: fragment("# Guidance\n\nDo the thing.\n")))
+        path = "missions/dev/enhancements/enh.prompt-fragment.md"
+        for case, text in (("start", "# G\n\n<!-- x:block:start -->\nText.\n"), ("end", "# G\n\nText.\n<!-- y:z:end -->\n")):
+            with self.subTest(case):
+                report = self.judge(f"fragment-marker-{case}", lambda: fragment(text), expected_checks=["PACK", "ROUND_TRIP"])
+                self.assert_refused_at_pack(report, [("prompt_fragment_invalid", path, "the fragment holds a slot marker")])
+
+    def test_a_slot_word_inside_a_comment_is_left_to_open_packs(self) -> None:
+        # Not judged by pack-doctor at acb4b140: a house rule pending an operator ruling. The charter's marker candidate is
+        # a comment whose trimmed content ends in :start or :end (PromptSlots), so a comment that names one mid-text is
+        # text, in a prompt and in a fragment, and the jar accepts both. The schema pass still refuses each; when this
+        # fails, the pinned pack-doctor judges it and the Python check can go.
+        comment = "<!-- see x:end of the list -->"
+        report = self.judge("slot-word-prompt", lambda: self.prompted(f"# S\n\n{comment}\n"))
+        self.assert_clean(report)
+        contract = schema_pass().contract_for(None)
+        found = schema_pass().validate_pack(self.scratch() / "slot-word-prompt" / "base", contract).violations
+        self.assertIn(f"base/missions/dev/steps/specify.prompt.md: prompt_slot_malformed at line 3: malformed slot marker "
+                      f"{comment!r}", found)
+
+        def fragment() -> list[Path]:
+            base, top = self.enhanced()
+            (top / "missions/dev/enhancements/enh.prompt-fragment.md").write_text(f"# G\n\nText.\n{comment}\n", encoding="utf-8")
+            return [base, top]
+        self.assert_clean(self.judge("slot-word-fragment", fragment))
+        found = schema_pass().validate_pack(self.scratch() / "slot-word-fragment" / "top", contract).violations
+        self.assertIn("top/missions/dev/enhancements/enh.prompt-fragment.md: prompt_fragment_invalid at line 4: a fragment "
+                      "cannot declare or fill a slot", found)
+
+    def test_a_pack_with_a_readme_or_a_manifest_and_no_descriptor_is_pack_unreadable(self) -> None:
+        # The retired "needs its descriptor" rule of validate_pack. The jar refuses any pack without a pack.yaml.
+        manifest = "schema_version: '1.0'\nmanifest_hash: '" + "0" * 64 + "'\nconstituents: []\n"
+        for case, files, consequence in (("readme", {"README.md": "# A\n\nA pack.\n"}, True),
+                                         ("manifest", {"pack-manifest.yaml": manifest}, False)):
+            with self.subTest(case):
+                if case == "readme":
+                    self.assert_clean(self.judge("described-readme", lambda: [self.pack("a", BASE_ID, files)]))
+
+                def undescribed() -> list[Path]:
+                    pack = self.pack("a", BASE_ID, files)
+                    (pack / "pack.yaml").unlink()
+                    return [pack]
+                report = self.judge(f"undescribed-{case}", undescribed, expected_checks=["PACK", "ROUND_TRIP"])
+                self.assert_refused_at_pack(report, [("pack_unreadable", "pack.yaml", "pack a has no pack.yaml")],
+                                            consequence=consequence)
+
+
 if __name__ == "__main__":
     unittest.main()
