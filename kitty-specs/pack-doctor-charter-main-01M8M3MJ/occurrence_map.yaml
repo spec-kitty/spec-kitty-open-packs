@@ -1,0 +1,63 @@
+# Occurrence map for the short-directive-code migration (#356, charter #673; DIRECTIVE_035).
+# Charter main refuses a directive code that is not the directive's id. Open-packs rewrites every short code
+# `[<pack>::]NNN` as `[<pack>::]DIRECTIVE_NNN` in its agent profiles, and retires the Python code that read short codes.
+target:
+  term: short directive code (NNN)
+  replacement: full directive id (DIRECTIVE_NNN)
+  operation: rename
+
+categories:
+  serialized_keys:      { action: rename }         # agent_profiles/*.agent.yaml directive-references codes; restamped manifests; charter.lock.yaml; workflow YAML
+  code_symbols:         { action: manual_review }  # validate_pack_schemas.py (_reference_keys shim, retired rules, classifier), charter_pack_doctor.py (CHECKS)
+  tests_fixtures:       { action: manual_review }  # tests/ci real-jar and schema-pass tests; no tests/fixtures/invalid/*/expected-code edit (C-009)
+  user_facing_strings:  { action: rename_if_user_visible }  # guides, contracts page, changelog, pack pages; history stays
+  import_paths:         { action: do_not_change }  # no module moves
+  filesystem_paths:     { action: do_not_change }  # no file renames
+  cli_commands:         { action: do_not_change }  # no CLI flag changes
+  logs_telemetry:       { action: do_not_change }  # no log or artifact names change
+
+exceptions:
+  - path: "scripts/ci/validate-packs.sh"
+    action: manual_review
+    reason: "Its header names the gate's checks and the house rules (FR-012); no category matches a shell file, and every change is reviewed per WP"
+  - path: "packs/foundation/anti_patterns/storage-or-wire-format-on-domain-types.anti-pattern.yaml"
+    action: do_not_change
+    reason: "C-009: restored by #357's landing; FR-014 makes the ledger row follow it"
+  - path: "packs/foundation/anti_patterns/unowned-asynchronous-work.anti-pattern.yaml"
+    action: do_not_change
+    reason: "C-009"
+  - path: "packs/testing/anti_patterns/multiple-whens-in-one-scenario.anti-pattern.yaml"
+    action: do_not_change
+    reason: "C-009"
+  - path: "packs/testing/anti_patterns/shared-mutable-state-between-scenarios.anti-pattern.yaml"
+    action: do_not_change
+    reason: "C-009"
+  - path: "packs/internal/anti_patterns/rewriting-history-to-make-every-commit-green.anti-pattern.yaml"
+    action: do_not_change
+    reason: "C-009"
+  - path: "tests/fixtures/invalid/**"
+    action: do_not_change
+    reason: "C-009: the invalid fixtures and their expected-code files stay byte-identical to f608be11 unless the operator rules otherwise"
+  - path: "docs/changelog/**"
+    action: manual_review
+    reason: "Released entries keep their text; only the unreleased entry gains this Mission's changes (FR-013, FR-014)"
+  - path: "docs/architecture/adr/**"
+    action: do_not_change
+    reason: "ADRs are superseded, never silently edited (DIRECTIVE_003); ADR 2026-11-11-1's `foundation::010` example stays as history"
+  - path: "kitty-specs/pack-doctor-alignment-01M88RH1/curation/**"
+    action: manual_review
+    reason: "FR-014: the previous Mission's ledger rows follow their restored files, and apply_curation.py --check gains the source-scoped orphan-edge rule"
+  - path: "kitty-specs/pack-doctor-charter-main-01M8M3MJ/**"
+    action: manual_review
+    reason: "This Mission's own records: a WP may modify its task file or plan; each IC's evidence is a new file under measurements/"
+  - path: "kitty-specs/**"
+    action: do_not_change
+    reason: "Past missions' records; only the previous Mission's curation folder (above) is editable, for FR-014"
+  - path: "kitty-ops/**"
+    action: do_not_change
+    reason: "Op records are history"
+  - path: "site/**"
+    action: do_not_change
+    reason: "Generated docsite output; regenerated, never hand-edited"
+
+moves: []

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
+  "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",
+  "mission_branch": "kitty/mission-pack-doctor-charter-main-01M8M3MJ",
+  "target_branch": "feat/pack-doctor-charter-main",
+  "lanes": [
+    {
+      "lane_id": "lane-planning",
+      "wp_ids": [
+        "WP01",
+        "WP02"
+      ],
+      "write_scope": [
+        "kitty-specs/pack-doctor-alignment-01M88RH1/curation/**",
+        "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md",
+        "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic03-charter-main.md"
+      ],
+      "predicted_surfaces": [
+        "planning"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP03"
+      ],
+      "write_scope": [
+        ".github/workflows/validate-packs.yml",
+        "charter.lock.yaml",
+        "scripts/ci/charter_pack_doctor.py",
+        "tests/ci/test_charter_pack_doctor.py"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [
+        "lane-planning"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP04"
+      ],
+      "write_scope": [
+        "scripts/ci/validate_pack_schemas.py",
+        "tests/ci/test_validate_pack_schemas.py"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 2
+    },
+    {
+      "lane_id": "lane-c",
+      "wp_ids": [
+        "WP05"
+      ],
+      "write_scope": [
+        "docs/changelog/CHANGELOG.md",
+        "docs/contracts/index.md",
+        "docs/guides/contribute-a-pack.md",
+        "docs/guides/validate-a-pack.md",
+        "scripts/ci/validate-packs.sh"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [
+        "lane-b"
+      ],
+      "parallel_group": 3
+    }
+  ],
+  "computed_at": "2026-12-01T16:47:29.170678+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [
+    "WP01",
+    "WP02"
+  ],
+  "planning_commit_sha": "deb09802708afc14cfeb58a77905c89b12d2d153"
+}
