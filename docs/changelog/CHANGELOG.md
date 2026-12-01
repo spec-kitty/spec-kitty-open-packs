@@ -1427,6 +1427,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **A red restamp no longer tells you to wipe your working tree** (#361, follow-up to #357). When
+  `scripts/ci/charter_pin.py apply` restamped the packs into a red tree, it advised
+  `git checkout -- . && git clean -fd packs tests/fixtures/valid`, which also threw away every unrelated
+  uncommitted change in the repository. It now says to `git restore` only the lock, `packs/` and
+  `tests/fixtures/valid/`, then delete the files the restamp added, and warns that this drops your own
+  edits in those paths. The schema job also sets up (and caches) Gradle before the charter track moves
+  the pin to a `main` target, as the service job already did.
 - **The charter-track issues quote the failing jobs' errors again** (#323). The runner's `gh`
   refuses to print a response containing terminal escape sequences, and every job log carries
   ANSI colour codes, so each `charter:main-red` and `charter:release-red` issue said "(the job log
