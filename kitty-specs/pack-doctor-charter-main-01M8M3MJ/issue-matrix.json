@@ -13,7 +13,7 @@
       "wp": null
     },
     "#335": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "Out of scope (spec.md): cited for context only, no work owed by this Mission",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -21,7 +21,7 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
+      "verdict": "not-applicable",
       "wp": null
     },
     "#343": {
