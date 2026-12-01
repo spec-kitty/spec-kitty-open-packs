@@ -118,10 +118,10 @@
       "criterion_id": "FR-012",
       "description": "The in-scope docs describe the gate at charter main: the pin, five checks, full-id directive references, the retired rules, and all 5 remaining house rules (C38 slot, re-declared id, unheld DRG endpoint, unlisted nodes, missing manifest). The --cross-pack help lists exactly the 3 pooled house rules it runs.",
       "proof_type": "code_review",
-      "evidence": "WP01:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP01-curation-landing-findings/review-cycle-1.md; WP02:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP02-measure-charter-main/review-cycle-1.md; WP03:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP03-gate-pin-real-jar-tests/review-cycle-1.md; WP04:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP04-schema-pass-classifier-retirements/review-cycle-1.md; WP05:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP05-docs-and-changelog/review-cycle-1.md",
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): validate_pack_schemas.py --help --cross-pack lists exactly 3 house rules (id at another level ADR-0053 d6, unheld bare DRG endpoint DIV-007, undeclared prompt-fragment slot C38) and sends the rest to charter_pack_doctor.py; docs/guides/validate-a-pack.md links charter acb4b140, 'runs five checks' incl. RELATIONS, full-id DIRECTIVE_NNN refs (l.347-352), retired rules table with rulings 01M8M3NHYPEKR3B1NMKQ0C0SPE / 01M8M3NX792SNKX0EYTHMNTS36, 'The house rules' section naming all five (3 cross-pack + missing manifest + unlisted_nodes); contribute-a-pack.md s5 'at the pinned charter commit'; validate-packs.sh header lists the 3 + 2 house rules; docs/contracts/index.md has no directive-reference text and nothing stale (no f6f21e4c, NI-005 grep empty); [Unreleased] entry covers it",
       "pass_fail": "pass",
       "verified_by": "claude::reviewer-renata",
-      "verified_at": "2026-12-01T18:42:50.904197+00:00",
+      "verified_at": "2026-12-01T18:53:05.609341+00:00",
       "notes": "WP04 review: `python3 scripts/ci/validate_pack_schemas.py --help`. WP05 review: docs/guides/validate-a-pack.md, contribute-a-pack.md section 5, docs/contracts/index.md, the validate-packs.sh header, the [Unreleased] entry; NI-005. Auto-derived from WP review evidence (IC-04 gate-side capture, FR-008)."
     },
     {
