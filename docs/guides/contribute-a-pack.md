@@ -2,7 +2,7 @@
 title: Contribute a pack
 description: The path for an outside author who wants to propose a new Charter Pack or change an existing one here, from the proposal issue through identity, gates and review to the release.
 doc_status: wip
-updated: '2026-11-19'
+updated: '2026-12-01'
 related:
 - guides/contributing
 - guides/author-a-charter-pack
@@ -90,9 +90,9 @@ GitHub may hold the workflow runs of a first-time contributor until a maintainer
 ## 5. The gates
 
 `main` requires one check, **`Validate packs gate`**. It covers pack validation, the charter
-service check at the pinned charter release (every pack composed and registered, every invalid
-fixture refused), the recorded pack digests, the vocabulary guard, the generated-page drift check
-and the tooling tests. **`Docs site`** also runs when docs or packs change; it builds the docsite and
+service check and the charter's pack-doctor at the pinned charter commit (every pack composed,
+registered and checked, every invalid fixture refused), the recorded pack digests, the vocabulary
+guard, the generated-page drift check and the tooling tests. **`Docs site`** also runs when docs or packs change; it builds the docsite and
 checks its links. See [Contributing: what runs where](contributing.md#what-runs-where).
 
 The project charter treats these gates as fail-closed: a pull request merges only when they are

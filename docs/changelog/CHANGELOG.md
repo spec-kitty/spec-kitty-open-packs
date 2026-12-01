@@ -21,11 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 💥 Breaking
 
-- **The gate runs the charter's pack-doctor, and the packs follow charter `main` at `f6f21e4c`** (#345,
+- **The gate runs the charter's pack-doctor, and the packs follow charter `main` at `acb4b140`** (#345,
   #349, #343; charter ADR-0083). `charter.lock.yaml` moves from the `service-v0.1.0-rc.3` release to
-  `f6f21e4c086cb37d42c7b93b903725e11bcaad8b`, charter `main`, pinned on demand by operator ruling
-  (2026-11-25): no `service-v*` release carries pack-doctor yet. The charter renamed its whole-pack
-  checker from pack-check to pack-doctor, with no alias, and this repository follows, one name per tool.
+  `acb4b140b0a69172556ad168fe66f54be82297d5`, charter `main`, pinned on demand by operator ruling
+  (2026-11-25; this commit by decision `01M8M3N7MQJD7118YGNTF0W5M2`): no `service-v*` release carries
+  pack-doctor yet. The charter renamed its whole-pack checker from pack-check to pack-doctor, with no alias,
+  and this repository follows, one name per tool.
   The `Charter service validation` job runs `pack-doctor validate --round-trip --full` over every pack
   and valid fixture (`scripts/ci/charter_pack_doctor.py`, with the jar from
   `scripts/ci/charter_pack_doctor_jar.sh`), reads its `PackDoctorReport` and uploads it as the
@@ -38,9 +39,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `foundation::DIRECTIVE_003`), with every qualifier kept, and the 11 packs are restamped. Charter `main`
     refuses a short code (`artifact_schema_error` at `#/directive-references/<n>/code`), so until now every
     pack holding one was unreadable there, and the charter service's offering failed. The pinned charter
-    accepts both forms, so nothing changes at the pin. No artifact id changes, so this adds no version bump:
-    the bumps below already cover all 11 packs. **What to do:** a tool that reads `directive-references`
+    refuses a short code too, so the rewrite is required at the pin. No artifact id changes, so this adds no
+    version bump: the bumps below already cover all 11 packs. **What to do:** a tool that reads `directive-references`
     must take the code as the directive's id (`[<pack>::]DIRECTIVE_NNN`), not as a number to expand.
+  - **The gate follows charter `main` at `acb4b140`** (#358; charter #661, #673, #685; Refs #348, #356).
+    - **Five checks.** pack-doctor adds `RELATIONS`, the relation rules a registration runs on each root's
+      closure, such as a cycle among its agent profiles' `specializes_from` edges (`specialization_cycle`).
+      `scripts/ci/charter_pack_doctor.py` requires all five checks (`PACK`, `CLOSURE`, `REFERENCES`,
+      `RELATIONS`, `ROUND_TRIP`). It names each report fault on its own: a check the charter does not define,
+      checks out of the charter's order, a check that did not run, and a `skipped` entry other than
+      `CLOSURE`, `REFERENCES` and `RELATIONS`, skipped twice or also run.
+    - **The classifier follows charter #661.** `validate_pack_schemas.py` applies the contract's rules as
+      written and in lower case, and gives the charter's verdict on every classifier conformance case at the
+      pin. No verdict changes on the 1,021 files of this repository's packs and valid fixtures.
+    - **Retired Python rules.** `--cross-pack` no longer judges agent-profile references or `specializes_from`
+      cycles. pack-doctor refuses three of the profile-reference cases at `REFERENCES` and a cycle within one
+      closure at `RELATIONS`. Two stricter profile rules (a bare reference no pack holds, a reference
+      qualified with the profile's own pack) retire by operator ruling `01M8M3NHYPEKR3B1NMKQ0C0SPE`, and the
+      pooled cycle rule by operator ruling `01M8M3NX792SNKX0EYTHMNTS36`. pack-doctor accepts those cases
+      (spec-kitty/spec-kitty-charter#685), so a cycle between packs that are never in one closure now passes.
+    - **The house rules that remain.** `--cross-pack` judges three: an id declared at another level
+      (ADR-0053 decision 6), a bare DRG endpoint that resolves to no node (DIV-007) and an undeclared
+      prompt-fragment slot (C38). The schema pass judges two per pack: a missing manifest and a graph node no
+      file declares (`unlisted_nodes`).
+    - **What to do:** a consumer that reads pack-doctor's report accepts `RELATIONS` in `checks` and in
+      `skipped`.
   - **Anti-patterns are files** (#350; charter ADR-0052, ADR-0053). The 273 inline `anti_patterns` entries
     of styleguides and procedures and the 15 file-less `anti_pattern` nodes are curated, merged by meaning,
     into 265 files `anti_patterns/<id>.anti-pattern.yaml`, each with a `severity` and a `bad_example`. The
@@ -74,17 +97,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `--cross-pack` keeps only what the charter does not judge by ruling, each rule beside its ruling
     (`docs/guides/validate-a-pack.md`, "The house rules"). **Upgrade:** a pack without a manifest is
     refused; run `pack-doctor remediate <pack>` to write one.
-  - **A stray file passes as a notice** (#331, R34). At `f6f21e4c` pack-doctor's round trip leaves out a file
+  - **A stray file passes as a notice** (#331, R34). At `acb4b140` pack-doctor's round trip leaves out a file
     the charter does not hold (spec-kitty-charter#631), so an unmodelled stray file (`notes.txt`, a log) is a
     `file_not_held` notice like a Markdown note, and no longer fails. This closes the gap the release-bump
     entry below describes. Release provenance and the bump's checks now name the pack-doctor jar, and the bump
-    accepts every pack file that `remediate` rewrites, not only the manifests. The #262 tests of the
-    Python manifest derivation, in the entry below, retire with that derivation: `remediate` derives the
-    manifests, and pack-doctor judges them.
+    accepts every pack file that `remediate` rewrites (YAML and Markdown only), not only the manifests. The
+    #262 tests of the Python manifest derivation, in the entry below, retire with that derivation:
+    `remediate` derives the manifests, and pack-doctor judges them.
   - **Deferred.** The release pin waits on the first `service-v*` release that carries pack-doctor; the
-    release track does not replace a `main` pin, so that move is made by hand (#345, #350). Three
-    agent-profile reference rules stay in Python until a pinned pack-doctor judges them (#348 stays open
-    for them; #356). #343 stays open until the follow-up Mission brings the gate up to charter `main`.
+    release track does not replace a `main` pin, so that move is made by hand (#345, #350). #343 stays
+    open: the nightly charter `main` track closes it on its first green run after this change lands.
 
 - **The packs follow charter `main` at `33f3ad4`** (epic #287; #316, #309, #313). `charter.lock.yaml`
   moves from the `service-v0.1.0-rc.1` release to `33f3ad46e9e33e895d4cd3a077d928d91b4f025f`, charter
