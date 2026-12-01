@@ -41,3 +41,11 @@ The lenses were reviewer-renata and analyst-annie. Both are in-session subagents
 | A10 | LOW | FR-013's version wording is wrong for 5 packs; no consumer note. | accepted | FR-013: the entry's bumps cover all 11, plus a "What to do" note (DIRECTIVE_018) |
 | A11 | LOW | "Live doc" is undefined, and contribute-a-pack §5 is missing. | accepted | FR-012 lists both |
 | A12 | LOW | "Pack-facing" is undefined. | accepted | The edge case reuses the Baseline's test |
+
+## Re-check of fcea4866
+
+- analyst-annie: READY. Four LOW findings, all accepted:
+  - N1: "Full-id reference" is added to the Domain Language, and US2 uses it.
+  - N2: "Tripwire" is defined, and FR-006 covers the 5 remaining house rules.
+  - N3: the fixture shape for US4 scenario 7 is described, and its answer is recorded first.
+  - N4: SC-006 reports #348's "Done when" bullets.
