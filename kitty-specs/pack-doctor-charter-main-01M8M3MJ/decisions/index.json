@@ -353,6 +353,29 @@
       "status": "resolved",
       "step_id": null,
       "summary_json": null
+    },
+    {
+      "created_at": "2026-12-01T20:57:35.559540Z",
+      "decision_id": "01M8SPC3274JKBSQ8Z3R0GWZ92",
+      "final_answer": "Keep the guard after all: it is the schema pass's own read guard (it never reads through a link), not a mirror of a pack rule. The docs name it as a read guard, not a house rule; the real-jar proof of pack_entry_linked stays. Amends 01M8SNNT5FWVS6TWVA55TCZC1W.",
+      "input_key": "symlink_guard_after_proof",
+      "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",
+      "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Skip links silently",
+        "Keep the guard after all"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "The real-jar proof passes (pack-doctor refuses every symlinked entry with pack_entry_linked and never follows it), but deleting the schema pass's guard makes the pass follow a file link outside the pack and read it. Skip links silently, or keep the guard? This amends 01M8SNNT5FWVS6TWVA55TCZC1W.",
+      "rationale": null,
+      "resolved_at": "2026-12-01T20:57:38.411133Z",
+      "resolved_by": null,
+      "slot_key": "plan.landing.symlink-guard-after-proof",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
     }
   ],
   "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",
