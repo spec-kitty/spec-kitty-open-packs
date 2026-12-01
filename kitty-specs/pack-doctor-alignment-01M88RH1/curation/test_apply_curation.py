@@ -543,3 +543,80 @@ def test_check_reports_a_hand_written_cross_pack_edge_outside_the_closure(repo, 
 def test_remove_the_last_key_of_a_document():
     out = ac.remove_top_level_key("id: x\nanti_patterns:\n- title: t\n  content: |\n    c\n", "anti_patterns")
     assert out == "id: x\n"
+
+
+# --------------------------------------------------------------------------- unaccounted rejects edges (#357 landing)
+
+
+def _add_edge(graph: Path, source: str, target: str) -> None:
+    graph.write_text(ac.append_list_items(graph.read_text(), "edges", [
+        {"source": source, "target": target, "relation": "rejects", "reason": "added by hand"}]))
+
+
+def test_check_reports_an_unaccounted_edge_from_a_ledger_styleguide_in_a_fragment(repo, capsys):
+    paths, mm = ledgers(repo)
+    run(repo, paths, mm)
+    _add_edge(repo / "packs/alpha/drg/fragment.yaml", "styleguide:alpha-guide", "anti_pattern:orphan")
+    assert ("alpha: no ledger row accounts for this rejects edge styleguide:alpha-guide -> anti_pattern:orphan"
+            in check_faults(repo, paths, mm, capsys))
+
+
+def test_check_reports_an_unaccounted_edge_from_a_ledger_procedure_in_a_per_kind_graph(repo, capsys):
+    paths, mm = ledgers(repo)
+    run(repo, paths, mm)
+    _add_edge(repo / "packs/beta/procedure.graph.yaml", "procedure:beta-proc", "alpha::anti_pattern:silent-retry")
+    assert ("beta: no ledger row accounts for this rejects edge procedure:beta-proc -> alpha::anti_pattern:silent-retry"
+            in check_faults(repo, paths, mm, capsys))
+
+
+def test_a_ledger_written_edge_copied_into_another_pack_is_not_accounted_for(repo, capsys):
+    # The accounted key holds the pack: beta's own procedure edge, written into alpha's fragment, is not alpha's to hold.
+    paths, mm = ledgers(repo)
+    run(repo, paths, mm)
+    _add_edge(repo / "packs/alpha/drg/fragment.yaml", "procedure:beta-proc", "alpha::anti_pattern:float-money")
+    assert ("alpha: no ledger row accounts for this rejects edge procedure:beta-proc -> alpha::anti_pattern:float-money"
+            in check_faults(repo, paths, mm, capsys))
+
+def test_a_hand_written_edge_from_a_source_that_owns_no_row_is_left_alone(repo):
+    # Tactics, paradigms and directives own no ledger row; their edges to ledger anti-patterns are hand-written.
+    paths, mm = ledgers(repo)
+    run(repo, paths, mm)
+    _add_edge(repo / "packs/alpha/drg/fragment.yaml", "tactic:keep-it-small", "anti_pattern:silent-retry")
+    assert run(repo, paths, mm, "--check") == 0
+
+
+def test_edges_the_ledgers_write_are_accounted_for(repo):
+    # Owner edges, also_rejects and also_rejected_by (the beta procedure's extra edge to silent-retry): all accounted.
+    paths, mm = ledgers(repo)
+    _with_extras(paths)
+    run(repo, paths, mm)
+    assert ("beta", "procedure:beta-proc", "alpha::anti_pattern:silent-retry") in ac.accounted_edges(
+        ac.load_rows(paths))
+    assert run(repo, paths, mm, "--check") == 0
+
+
+REAL_ROOT = Path(__file__).resolve().parents[3]
+REAL_LEDGERS = sorted(Path(__file__).resolve().parent.glob("ledger-*.yaml"))
+REAL_MAP = Path(__file__).resolve().parent / "merge-map.yaml"
+real_tree = pytest.mark.skipif(not (REAL_ROOT / "packs/internal/drg/fragment.yaml").exists(), reason="no packs tree")
+
+
+def real_args(root: Path) -> list[str]:
+    return ["--root", str(root), "--merge-map", str(REAL_MAP), "--check"] + [a for p in REAL_LEDGERS
+                                                                              for a in ("--ledger", str(p))]
+
+
+@real_tree
+def test_the_tree_passes_the_check():
+    assert ac.main(real_args(REAL_ROOT)) == 0
+
+
+@real_tree
+def test_re_adding_the_edge_commit_35e0107c_removed_fails_the_check(tmp_path, capsys):
+    import shutil
+    shutil.copytree(REAL_ROOT / "packs", tmp_path / "packs")
+    _add_edge(tmp_path / "packs/internal/drg/fragment.yaml", "procedure:issue-triage-pass",
+              "planning-analysis::anti_pattern:child-ticket-checklist-in-the-epic-body")
+    assert ac.main(real_args(tmp_path)) == 1
+    assert ("internal: no ledger row accounts for this rejects edge procedure:issue-triage-pass -> "
+            "planning-analysis::anti_pattern:child-ticket-checklist-in-the-epic-body") in capsys.readouterr().out
