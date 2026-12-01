@@ -47,12 +47,16 @@ java -jar pack-doctor-0.1.0-SNAPSHOT.jar validate --pack packs/architecture/ …
 | `packs` | 20 |
 | problems | 0 (none by code) |
 | `summary` | `{packs: 20, violations: 0, warnings: 19, notices: 0, exit_code: 0}` |
-| warnings | 19, all `file_not_held`: README orientation notes such as `foundation: agent_profiles/README.md` and `writing: styleguides/writing/README.md` |
+| warnings | 19, all `file_not_held`: 17 README orientation notes (such as `foundation: agent_profiles/README.md`), plus `foundation: missions/plan/templates/.gitkeep` and `qa: missions/qa/templates/plan-field-declaration.yaml` |
 
 - **REFERENCES and RELATIONS both ran**, and `skipped` is absent. So the census's 0 `pack_reference_unqualified` below is a real answer, not an unjudged one.
 - **Which roots RELATIONS judged** (inferred): the report's `packs[]` holds only `name`, `level` and `path`, so the judged roots are inferred. A root is judged when its closure has no CLOSURE or REFERENCES problem. With 0 problems, RELATIONS judged all 20 roots.
-- **A-2** (the 101 ids resolve, and no other list needs qualifying): **confirmed**. REFERENCES ran over the full set and reports nothing.
-- **A-3** (RELATIONS is clean over this tree): **confirmed**. RELATIONS ran over every root and reports nothing.
+- **A-2** (the 101 ids resolve, and no other list needs qualifying): **confirmed**, by a direct resolution check and the old-pin schema pass. REFERENCES alone cannot show it.
+  - At `acb4b140`, REFERENCES accepts a bare reference that no pack holds (see the scratch rows below). So it vouches for the 80 qualified ids, but not for the 21 bare ones among the 101.
+  - A direct check resolves every profile's directive references: a qualified code in the pack it names, a bare code in the writing pack. It finds `117 directive references (37 bare, resolved in the writing pack); 0 not held by the pack they name`.
+  - The old-pin `--cross-pack` pass also reports 0 violations with the Python profile-reference rule in place (`ic01-pr361.md`).
+  - The script is `resolve.py`, kept with the WP's scratch outputs.
+- **A-3** (RELATIONS is clean over this tree: 0 `overrides` edges, 5 grounded step enhancements, 7 acyclic specializations): **confirmed**. RELATIONS ran over every root and reports nothing. A count of every edge in `drg/fragment.yaml` and `*.graph.yaml` gives 0 `overrides`, 5 `enhances` (all in `spdd/drg/fragment.yaml`, from `step_enhancement` to `foundation::action:software-dev/*`) and 7 `specializes_from`.
 - **A-4** (the 11 `round_trip_red` were knock-ons of the unreadable profiles): **confirmed**. ROUND_TRIP ran and reports 0 `round_trip_red`.
 
 ### Today's gate against this report
@@ -76,7 +80,7 @@ CHARTER_CONTRACT_DIR=<scratch clone>/contracts/packs \
 
 `CHARTER_CONTRACT_DIR` makes the `file_not_held` policy use `acb4b140`'s classifier rules, not the lock's. The command exits 0:
 
-- **Registration:** every pack is registered and read back. Two notices are expected: `qa`'s `missions/qa/templates/README.md` and `plan-field-declaration.yaml` are not held.
+- **Registration:** every org pack (14) is registered and read back; the 6 built-in packs come from the service's scratch root. Two notices are expected: `qa`'s `missions/qa/templates/README.md` and `plan-field-declaration.yaml` are not held.
 - **Composition:** `GET /offering composes 20 packs`, with each pack at its level and its dependencies resolved.
 - **Non-vacuity:** each of the 5 invalid fixtures is refused at registration (`validation_failed`, or `pack_dependency_unknown` for `unknown-dependency`) and at composition (`pack_unreadable`, or `pack_dependency_unknown`).
 - **The last line:** `ok: the charter service accepts every pack and refuses every invalid fixture`.
@@ -116,7 +120,45 @@ core/presets/a.Directive.yaml
 core/templates/Plan-Field-Declaration.yaml
 ```
 
-No other test fails or errors. The squad measured the same set independently.
+No other test fails or errors. The squad, and WP02's reviewer, measured the same set independently.
+
+**With the real jar.** The run above sets no `PACK_DOCTOR_JAR`, so `RealPackDoctor` is skipped. The "Charter service validation" job sets that jar, so WP03 also meets this run:
+
+```
+cd tests/ci && PACK_DOCTOR_JAR=<acb4b140 pack-doctor> CHARTER_CONTRACT_DIR=<scratch clone>/contracts/packs \
+  python3 -m unittest test_charter_pack_doctor -v
+```
+
+It ran 60 tests, with `FAILED (failures=24)`, all in `RealPackDoctor`. Most fail on today's gate or on `judge`'s `checks == ALL_CHECKS`, whose four checks lack RELATIONS. Seven are the tripwire `test_pack_doctor_does_not_yet_judge_agent_profile_references`, whose rows charter main now judges. WP03 rewrites or flips each of these, so this list is its starting point, not its expected end state:
+
+```
+RealPackDoctor.test_a_graph_node_no_file_declares_is_left_to_open_packs
+RealPackDoctor.test_a_must_have_item_no_pack_of_its_closure_holds_as_a_file_is_preset_item_not_held
+RealPackDoctor.test_a_pack_without_a_manifest_is_left_to_open_packs
+RealPackDoctor.test_a_preset_item_no_pack_of_its_closure_declares_is_preset_item_undeclared
+RealPackDoctor.test_a_stale_content_hash_or_manifest_hash_is_manifest_stale [stale-content-hash]
+RealPackDoctor.test_a_stale_content_hash_or_manifest_hash_is_manifest_stale [stale-manifest-hash]
+RealPackDoctor.test_a_stray_note_and_an_unmodelled_stray_file_pass_as_notices (name='notes.md')
+RealPackDoctor.test_a_stray_note_and_an_unmodelled_stray_file_pass_as_notices (name='notes.txt')
+RealPackDoctor.test_a_target_step_whose_prompt_cannot_be_read_is_artifact_schema_error
+RealPackDoctor.test_a_target_step_without_a_prompt_path_is_left_to_open_packs [no-prompt-path-file-beside]
+RealPackDoctor.test_a_target_step_without_a_prompt_path_is_left_to_open_packs [no-prompt-path]
+RealPackDoctor.test_an_anti_pattern_file_the_manifest_does_not_list_is_manifest_membership
+RealPackDoctor.test_an_enhancement_whose_target_step_does_not_exist_is_pack_reference_artifact_missing
+RealPackDoctor.test_an_undeclared_prompt_slot_is_left_to_open_packs
+RealPackDoctor.test_every_invalid_fixture_is_refused_as_its_expected_code_says
+RealPackDoctor.test_pack_doctor_does_not_yet_judge_agent_profile_references [edge-not-held]
+RealPackDoctor.test_pack_doctor_does_not_yet_judge_agent_profile_references [edge-outside-the-closure]
+RealPackDoctor.test_pack_doctor_does_not_yet_judge_agent_profile_references [held-by-no-pack]
+RealPackDoctor.test_pack_doctor_does_not_yet_judge_agent_profile_references [held-only-by-another]
+RealPackDoctor.test_pack_doctor_does_not_yet_judge_agent_profile_references [not-held-by-the-named-pack]
+RealPackDoctor.test_pack_doctor_does_not_yet_judge_agent_profile_references [outside-the-closure]
+RealPackDoctor.test_pack_doctor_does_not_yet_judge_agent_profile_references [own-pack-qualifier]
+RealPackDoctor.test_the_gate_passes_this_checkout
+RealPackDoctor.test_the_set_report_parses_and_holds_only_the_curation_codes
+```
+
+WP03's end state for `RealPackDoctor` is "OK at `acb4b140`" (its Done list). Only the jar-less run above is its expected red.
 
 One limit applies. `CHARTER_CONTRACT_DIR` swaps only the contract. It does not move the lock or the gate's `CHECKS`. Tests that read the lock itself are not simulated here, so WP03's "stop if your failing set differs" clause stays in force.
 
@@ -127,7 +169,7 @@ One limit applies. `CHARTER_CONTRACT_DIR` swaps only the contract. It does not m
 | Item | Expected | Measured | How |
 |---|---|---|---|
 | Agent profiles enhanced across packs (#356 item 3) | 0 | 0 | every `enhances` edge, in `drg/fragment.yaml` and `*.graph.yaml` of the 20 roots, whose target is a qualified `agent_profile` |
-| `excluding` keys | 0 | 0 at any depth | a YAML walk of every `*.yaml` under `packs/` and `tests/fixtures/valid/`; `grep -rnE "^\s*-?\s*excluding\s*:"` also prints nothing |
+| `excluding` keys | 0 | 0 at any depth | a recursive walk of every loaded `*.yaml` under `packs/` and `tests/fixtures/valid/`, counting each mapping key `excluding` at any depth; `grep -rnE "^\s*-?\s*excluding\s*:" packs tests/fixtures/valid --include='*.yaml'` also prints nothing. (`census.py` itself checks only a top-level key.) |
 | Pack names over 63 characters | none | none (the longest is 19) | `name` in each root's `pack.yaml` |
 | `pack_reference_unqualified` (#356 item 2) | 0 | 0 | the report above, counting problems and violations, with REFERENCES in `checks` |
 
@@ -148,6 +190,11 @@ The command for each set is `charter_pack_doctor.run(java_command(None), <acb4b1
 | **Cross-closure cycle** (US4 scenario 7; packs `a` and `b`, never in one closure; `amy` specializes from `agent_profile:bob` and `bob` from `agent_profile:amy`, bare) | 0 | all five | absent | none |
 | **Cycle within one closure** (one pack holds `amy` and `bob`, each specializing from the other, bare) | 1 | all five | absent | `specialization_cycle`: "specializes_from edges among agent profiles form a cycle: amy -> bob -> amy; a profile's lineage ends at a root" |
 | Its positive control (the same pack without the closing edge) | 0 | all five | absent | none |
+| **Control: a dangling specialization** (one pack; `amy` specializes from bare `agent_profile:nobody`, which nothing holds; no cycle) | 0 | all five | absent | none |
+| **Control: a dangling `requires`** (one pack; `directive:T_001` requires bare `directive:NOWHERE_001`) | 0 | all five | absent | none |
+| Profile, bare, held by no pack (`top` names `NOWHERE_001`) | 0 | all five | absent | none |
+| Profile, bare, held only by `base` (`top` names `B_001`) | 1 | all five | absent | `pack_reference_unqualified` |
+| Profile, bare, held by `top` itself (`T_001`) | 0 | all five | absent | none |
 | A two-pack cycle (`b` depends on `a`; `a`'s `amy` → bare `bob`, `b`'s `bob` → `a::agent_profile:amy`) | 1 | all five | absent | `pack_reference_unqualified`: "pack `a` … writes the bare reference `agent_profile:bob`, which resolves only in pack `b`" |
 
 ### Notes for WP03
@@ -157,7 +204,13 @@ The command for each set is `charter_pack_doctor.run(java_command(None), <acb4b1
   - For the `003` and `base::003` rows, `judge` needs `expected_checks = [PACK, ROUND_TRIP]`, with `skipped` naming CLOSURE, REFERENCES and RELATIONS.
   - The rows are asserted as the not-a-list row is: problem `validation_failed`, violation `artifact_schema_error` at the pointer.
   - Today's gate accepts this report shape (no gate fault).
-- **The cross-closure cycle is clean**, as research R7 predicted. RELATIONS is listed and no problem is reported. WP03's pin test asserts exactly this, citing spec-kitty/spec-kitty-charter#685.
+- **The cross-closure cycle is clean, but not because the charter judged a cycle and tolerated it.**
+  - From each root, the other pack's profile is not in the closure, so the bare endpoint names nothing that root holds.
+  - `acb4b140` accepts an unheld bare endpoint whatever the relation, as the two dangling controls show.
+  - With qualified endpoints, REFERENCES refuses first (`pack_reference_pack_missing`). So a cycle across closures cannot be written in a form RELATIONS judges.
+  - The clean answer is therefore the unheld-bare-endpoint acceptance: the DIV-007 family, which spec-kitty/spec-kitty-charter#685 asks about.
+  - WP03's pin test must say that is what it pins, and carry the dangling-specialization control beside the cycle row. Then a charter that starts refusing unheld bare endpoints turns both rows red together, and the reason is plain.
+- **The bare profile reference held by no pack is accepted** (`NOWHERE_001`, the `held-by-no-pack` row). The Python rule that refused it retires by operator ruling `01M8M3NHYPEKR3B1NMKQ0C0SPE`, not on this evidence. FR-008's test pins the charter's acceptance, citing #685.
 - **A within-closure cycle has to sit in one pack.** The depended-on pack cannot qualify a reference into the pack that depends on it, so a two-pack version is refused at REFERENCES (`pack_reference_unqualified`) before RELATIONS can judge the cycle. FR-010's within-closure test therefore builds one pack holding both profiles, and its positive control drops the closing edge.
 
 ## Assumptions
@@ -165,8 +218,8 @@ The command for each set is `charter_pack_doctor.run(java_command(None), <acb4b1
 | Assumption | Status | Evidence |
 |---|---|---|
 | A-1: no pack-facing change after `4a88dc66` | confirmed | the A-1 diff above |
-| A-2: the 101 ids resolve, and no other list needs qualifying | confirmed | REFERENCES at `acb4b140` reports nothing; the old-pin schema pass is clean (`ic01-pr361.md`) |
-| A-3: RELATIONS is clean over this tree | confirmed | RELATIONS ran over all 20 roots with no problem |
+| A-2: the 101 ids resolve, and no other list needs qualifying | confirmed | the direct resolution check (117 held, 0 missing) and the old-pin `--cross-pack` pass (`ic01-pr361.md`). REFERENCES at `acb4b140` covers the qualified ids only. |
+| A-3: RELATIONS is clean over this tree | confirmed | RELATIONS ran over all 20 roots with no problem; 0 `overrides`, 5 `enhances`, 7 `specializes_from` |
 | A-4: the 11 `round_trip_red` were knock-ons | confirmed | ROUND_TRIP reports 0 `round_trip_red` |
 | A-5: no new service refusal from charter #639 | confirmed | the service check exits 0 |
 | A-6: `unknown-dependency` composition is refused with `pack_dependency_unknown` | confirmed | the non-vacuity lines above |
