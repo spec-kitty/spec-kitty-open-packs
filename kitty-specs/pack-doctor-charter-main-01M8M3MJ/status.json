@@ -119,7 +119,7 @@
     },
     "WP04": {
       "actor": "claude",
-      "agent": "claude::implementer-ivan",
+      "agent": "claude::reviewer-renata",
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
@@ -130,7 +130,8 @@
       "model": "__resolved_model_absent__",
       "notes": [
         "- 2026-12-01T18:19:59Z – claude::implementer-ivan – shell_pid=15263 – Implemented by python-pedro: 6a5bc6e3 (T016 port of #661 steps 3/5/6 + T017 conformance >=100 cases, 7 house cases unchanged from the T017.2 table, hand-written classify oracle retired or kept with a reason) and 307e1ff1 (T018-T020 retirements; help and docstring list exactly 3 rules). tests/ci: 363 OK (skipped 18), also with CHARTER_CONTRACT_DIR; RealPackDoctor 18 OK; validate-packs exit 0; amended grep empty. Classifier before/after over 1021 files in packs/ and tests/fixtures/valid/ under acb4b140's contract: 0 changed verdicts (17 excluded, 938 file, 7 ignored, 59 payload); the old classify gets all 7 house cases wrong, so they are not vacuous. Mutations: each ported step alone turns ClassifierConformance red (4/4/2/6/3/2). Remaining reference parsers: split_qualifier (partition at the first ::, kind: infix kept) and the DRG endpoint parse (split at the first : after the qualifier); no profile-reference parser remains (FR-009). Script: scratchpad/wp04/compare_classify.py.",
-        "Ready for review"
+        "Ready for review",
+        "Independent adversarial review: APPROVE. tests/ci 363 OK with the jar (18 ClassifierConformance failures cleared); validate-packs exit 0; amended grep empty. Python classify matches the charter's Java PackFileKind on 31,066 generated paths (0 differences; the old classify differs on 4,060). 15 mutants: 13 killed, 1 equivalent, 1 killed by the kept reason test. 7 house cases match T017.2 and the jar, none vacuous. Every retirement has its WP03 proof; the keep list is intact; --cross-pack runs exactly 3 rules. Classifier before/after: 0 changed verdicts over 1021 files. LOW 2 folded (payload kind asserted); LOW 1 is WP05's T023."
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
