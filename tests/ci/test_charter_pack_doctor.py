@@ -1255,8 +1255,8 @@ class RealPackDoctor(unittest.TestCase):
     # ------------------------------------------------------------------ the per-file rules: pack-doctor's PACK check
     # Ruling 01M8SJ3BTTP00SNQ9Y8FGBC6WB retires the schema pass's per-file copies of charter rules that PACK judges (C-003).
     # Each test below is a retired copy's proof: an in-test pack with the defect, which the jar refuses at PACK with the
-    # charter's code, beside the same pack without it, which the jar accepts. A case the jar accepts stays in Python as
-    # a tripwire here (the stray slot word), until an operator ruling says otherwise.
+    # charter's code, beside the same pack without it, which the jar accepts. The stray slot word, which the jar accepts,
+    # was retired by ruling 01M8SNNQNV1398X8HQ7T98XS26; its test pins that acceptance.
 
     def assert_refused_at_pack(self, report: dict, violations: list[tuple[str, str, str]], consequence: bool = False) -> None:
         """Refused at PACK: one registration problem (``validation_failed``) whose violations are exactly ``violations``,
@@ -1422,27 +1422,19 @@ class RealPackDoctor(unittest.TestCase):
                 report = self.judge(f"fragment-marker-{case}", lambda: fragment(text), expected_checks=["PACK", "ROUND_TRIP"])
                 self.assert_refused_at_pack(report, [("prompt_fragment_invalid", path, "the fragment holds a slot marker")])
 
-    def test_a_slot_word_inside_a_comment_is_left_to_open_packs(self) -> None:
-        # Not judged by pack-doctor at acb4b140: a house rule pending an operator ruling. The charter's marker candidate is
-        # a comment whose trimmed content ends in :start or :end (PromptSlots), so a comment that names one mid-text is
-        # text, in a prompt and in a fragment, and the jar accepts both. The schema pass still refuses each; when this
-        # fails, the pinned pack-doctor judges it and the Python check can go.
+    def test_a_slot_word_inside_a_comment_is_accepted_by_the_charter(self) -> None:
+        # Ruling 01M8SNNQNV1398X8HQ7T98XS26 retired the schema pass's slot_word_comments. The charter's marker candidate
+        # is a comment whose trimmed content ends in :start or :end (PromptSlots), so a comment that names one mid-text
+        # is text, in a prompt and in a fragment, and the jar accepts both. A stricter charter turns this red: then the
+        # ruling is to be revisited, not this test loosened.
         comment = "<!-- see x:end of the list -->"
-        report = self.judge("slot-word-prompt", lambda: self.prompted(f"# S\n\n{comment}\n"))
-        self.assert_clean(report)
-        contract = schema_pass().contract_for(None)
-        found = schema_pass().validate_pack(self.scratch() / "slot-word-prompt" / "base", contract).violations
-        self.assertIn(f"base/missions/dev/steps/specify.prompt.md: prompt_slot_malformed at line 3: malformed slot marker "
-                      f"{comment!r}", found)
+        self.assert_clean(self.judge("slot-word-prompt", lambda: self.prompted(f"# S\n\n{comment}\n")))
 
         def fragment() -> list[Path]:
             base, top = self.enhanced()
             (top / "missions/dev/enhancements/enh.prompt-fragment.md").write_text(f"# G\n\nText.\n{comment}\n", encoding="utf-8")
             return [base, top]
         self.assert_clean(self.judge("slot-word-fragment", fragment))
-        found = schema_pass().validate_pack(self.scratch() / "slot-word-fragment" / "top", contract).violations
-        self.assertIn("top/missions/dev/enhancements/enh.prompt-fragment.md: prompt_fragment_invalid at line 4: a fragment "
-                      "cannot declare or fill a slot", found)
 
     def test_a_pack_with_a_readme_or_a_manifest_and_no_descriptor_is_pack_unreadable(self) -> None:
         # The retired "needs its descriptor" rule of validate_pack. The jar refuses any pack without a pack.yaml.
