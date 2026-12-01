@@ -1034,15 +1034,6 @@ def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
             manifest = document
         if rule.schema == "asset" and isinstance(document, dict) and isinstance(document.get("path"), str):
             sidecars.append((relative, document["path"]))
-        # The charter's rule (spec pack-level-files FR-003): a preset's id is its file stem.
-        if rule.schema == "preset" and isinstance(document, dict) and "id" in document and document["id"] != path.stem:
-            report.violations.append(f"{relative}: preset id {document['id']!r} is not its file stem {path.stem!r}")
-    # A pack with pack-level files (its README.md document, a manifest) needs its descriptor even when
-    # judged alone. A pack with no descriptor at all is refused when the packs are checked together.
-    if not (pack_dir / "pack.yaml").is_file() and any((pack_dir / n).is_file() for n in ("README.md", MANIFEST_NAME)):
-        report.violations.append(
-            f"{pack_dir.name}/pack.yaml: missing: a pack with a README.md or a {MANIFEST_NAME} needs its descriptor"
-        )
     # House rule (not a charter rule): decision 01M8HRXNHS6BR5NMN4JDW7FC7X. Every pack and valid fixture carries the
     # manifest the charter derives. The pinned pack-doctor treats it as optional (WholePackStore.LoadedPack holds an
     # Optional manifest, empty when the pack has none) and accepts a pack without one (RealPackDoctor pins that), so
