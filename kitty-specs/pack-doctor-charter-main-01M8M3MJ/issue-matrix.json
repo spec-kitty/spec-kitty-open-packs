@@ -73,7 +73,7 @@
       "wp": null
     },
     "#357": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "175bd470, ebfc6ec1: ledger rows follow the restored files; --check refuses an unaccounted rejects edge (WP01 review APPROVE)",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -81,8 +81,8 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
-      "wp": null
+      "verdict": "fixed",
+      "wp": "WP01"
     },
     "#358": {
       "evidence_ref": "<auto-classified: no action required>",
