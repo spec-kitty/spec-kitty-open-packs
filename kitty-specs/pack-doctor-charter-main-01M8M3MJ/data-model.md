@@ -42,13 +42,13 @@ This Mission defines no new data. It changes how existing charter-owned shapes a
 - `unlisted_nodes` (`01M8BMA8`);
 - a missing manifest (`01M8HRXN`).
 
-## Measurement records (`measurements/`, one new file per IC)
+## Measurement records (`measurements/`, one new file per step)
 
-The record holds the following sections, each with its command, jar commit, date and output (or a link to an attached file):
+The plan's IC map names each file and its writer. Together the records hold the following sections, each with its command, jar commit, date and output (or a link to an attached file). Sections 1 and 3 to 6 are in `ic03-charter-main.md`, and section 7 is in `ic05-retire.md`:
 1. A-1: `git diff 4a88dc66 acb4b140` over the charter's contracts and pack-doctor.
 2. US2 scenario 2: delivered by PR #361 (the old-pin gate and schema pass green), recorded in `measurements/ic01-pr361.md`.
 3. pack-doctor at `acb4b140` over the full set: its checks, `skipped`, and problems by code, each with an owner.
 4. The service check at `acb4b140`: registration, composition and non-vacuity.
 5. The #356 census: enhancers, `excluding` keys, pack-name length, and `pack_reference_unqualified`.
 6. The charter's answer to a cross-closure `specializes_from` cycle (US4 scenario 7).
-7. The classifier before-and-after verdicts over the packs and valid fixtures (FR-011).
+7. The classifier before-and-after verdicts over the packs and valid fixtures (FR-011), written by WP04's review.
