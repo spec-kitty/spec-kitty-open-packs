@@ -235,6 +235,78 @@
       "status": "resolved",
       "step_id": null,
       "summary_json": null
+    },
+    {
+      "created_at": "2026-12-01T19:42:50.305608Z",
+      "decision_id": "01M8SJ36Y18B648M35W63E3MEB",
+      "final_answer": "Extend the ruling: 01M8M3NHYPEKR3B1NMKQ0C0SPE also covers a bare reference held only by a pack outside the writer's depends_on closure; the charter's answer is the rule. Add a real-jar row pinning the acceptance with a refused sibling (charter #685), fix the guide row, add a changelog line.",
+      "input_key": "outside_closure_reference",
+      "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",
+      "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Extend the ruling",
+        "Keep a Python house rule",
+        "Defer to a follow-up"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "Pre-PR squad (HIGH): the retired Python rule refused a bare agent-profile reference held only by a pack outside the writer's depends_on closure; charter acb4b140 accepts it. Ruling 01M8M3NHYPEKR3B1NMKQ0C0SPE covered only held-by-no-pack and the own-pack qualifier. How is it handled?",
+      "rationale": null,
+      "resolved_at": "2026-12-01T19:42:57.911841Z",
+      "resolved_by": null,
+      "slot_key": "plan.landing.outside-closure-reference",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-01T19:42:52.837736Z",
+      "decision_id": "01M8SJ39D5GM1EP4965FG62NDC",
+      "final_answer": "Add an 'Amendment 2026-12-01' to ADR 2026-11-19-3 naming the rulings that supersede R32 for these cases; fix its stale guide anchor.",
+      "input_key": "adr_r32",
+      "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",
+      "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Add ADR amendment",
+        "Write a new ADR",
+        "Leave the ADR as is"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "ADR 2026-11-19-3 amendment R32 says stricter local rules stay; this Mission retires them by ruling. How is the ADR brought in line (DIRECTIVE_003)?",
+      "rationale": null,
+      "resolved_at": "2026-12-01T19:43:00.352656Z",
+      "resolved_by": null,
+      "slot_key": "plan.landing.adr-r32",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-01T19:42:55.322739Z",
+      "decision_id": "01M8SJ3BTTP00SNQ9Y8FGBC6WB",
+      "final_answer": "Retire them in this PR: write real-jar proofs that pack-doctor judges each per-file case, then delete the Python copies; another review cycle follows.",
+      "input_key": "per_file_mirrors",
+      "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",
+      "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
+      "opened_by": "claude::implementer-ivan",
+      "options": [
+        "Rule mirrors OK; reword",
+        "Reword and retire later",
+        "Retire them in this PR"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "The per-pack schema pass mirrors per-file charter rules that pack-doctor's PACK check also judges (preset id is its file stem, sidecar payloads, step-enhancement id/slot/companion, prompt slots and fragments). How is this resolved?",
+      "rationale": null,
+      "resolved_at": "2026-12-01T19:43:02.918829Z",
+      "resolved_by": null,
+      "slot_key": "plan.landing.per-file-mirrors",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
     }
   ],
   "mission_id": "01M8M3MJYJT572KY6H37VK4VN9",
