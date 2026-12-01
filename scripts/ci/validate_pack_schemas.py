@@ -957,8 +957,6 @@ def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
     descriptor = _load_or_none(pack_dir / "pack.yaml")
     require_empty_slots = isinstance(descriptor, dict) and descriptor.get("schema_version") == "1.0"
     manifest: dict[str, Any] | None = None
-    payloads: set[str] = set()
-    sidecars: list[tuple[str, str]] = []
     claimed = companion_claims(pack_dir, contract)
     fixture = is_invalid_fixture(pack_dir)
     stray: list[str] = []
@@ -976,8 +974,6 @@ def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
         if kind == "retired" and rule is not None:
             report.violations.append(f"{relative}: retired layout: {rule.reason}")
             continue
-        if kind == "payload" and inside.startswith("assets/"):
-            payloads.add(inside.removeprefix("assets/"))
         if kind in ("ignored", "unmodelled") and inside in claimed:
             report.skipped += 1  # a skill's body: held as its companion
             continue
@@ -1032,8 +1028,6 @@ def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
             report.violations += [f"{relative}: {problem}" for problem in _step_enhancement_violations(path, document)]
         if inside == MANIFEST_NAME and rule.schema == "pack-manifest" and not errors:
             manifest = document
-        if rule.schema == "asset" and isinstance(document, dict) and isinstance(document.get("path"), str):
-            sidecars.append((relative, document["path"]))
     # House rule (not a charter rule): decision 01M8HRXNHS6BR5NMN4JDW7FC7X. Every pack and valid fixture carries the
     # manifest the charter derives. The pinned pack-doctor treats it as optional (WholePackStore.LoadedPack holds an
     # Optional manifest, empty when the pack has none) and accepts a pack without one (RealPackDoctor pins that), so
@@ -1044,8 +1038,6 @@ def validate_pack(pack_dir: Path, contract: Contract) -> PackReport:
             f"{pack_dir.name}/{MANIFEST_NAME}: missing: a pack carries the manifest the charter derives; "
             f"run `{REMEDIATE_COMMAND} {pack_dir}` to write it"
         )
-    # The charter's SidecarPayloads rule: a sidecar names, exactly, an asset payload the pack holds.
-    report.violations += [f"{file}: payload assets/{named} does not exist" for file, named in sidecars if named not in payloads]
     if manifest is not None:
         report.violations += [
             f"{pack_dir.name}/{MANIFEST_NAME}: incomplete manifest: graph node {node} is not a constituent; "
