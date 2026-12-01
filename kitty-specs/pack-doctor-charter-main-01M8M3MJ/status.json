@@ -94,7 +94,8 @@
       "last_transition_at": "2026-12-01T17:49:58.853150+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "- 2026-12-01T17:49:23Z – claude::implementer-ivan – shell_pid=18279 – Implemented by python-pedro (2691cfd2 T009 at the old pin; 7ace58e5 T010-T015). Gate exit 0 at acb4b140 (five checks); RealPackDoctor 18 OK; service exit 0; validate-packs exit 0; apply: 20 remediate lines unchanged, only charter.lock.yaml changed; tests/ci: 370 run, 18 failures = WP02's ClassifierConformance list by name (diff empty); tests/fixtures/invalid unchanged. Deviation accepted by the orchestrator: at acb4b140 a REFERENCES problem has no violations or pointer (each bad reference is its own problem), so FR-008's rows assert exactly one problem whose detail names the sibling, and no violation. No test removed; 1 renamed, 13 added."
+        "- 2026-12-01T17:49:23Z – claude::implementer-ivan – shell_pid=18279 – Implemented by python-pedro (2691cfd2 T009 at the old pin; 7ace58e5 T010-T015). Gate exit 0 at acb4b140 (five checks); RealPackDoctor 18 OK; service exit 0; validate-packs exit 0; apply: 20 remediate lines unchanged, only charter.lock.yaml changed; tests/ci: 370 run, 18 failures = WP02's ClassifierConformance list by name (diff empty); tests/fixtures/invalid unchanged. Deviation accepted by the orchestrator: at acb4b140 a REFERENCES problem has no violations or pointer (each bad reference is its own problem), so FR-008's rows assert exactly one problem whose detail names the sibling, and no violation. No test removed; 1 renamed, 13 added.",
+        "Ready for review"
       ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
