@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import re
-import contextlib
-import io
 import shutil
 import sys
 import tempfile
@@ -12,8 +10,6 @@ import unittest
 from collections.abc import Callable
 from pathlib import Path
 from unittest import mock
-
-from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "ci"))
 
@@ -25,61 +21,19 @@ SPDD_ID = "01M6Y9ACNAAD96XPNQS0XWP2FF"
 
 
 class PromptSlotValidation(unittest.TestCase):
-    def test_empty_slot_is_well_formed_and_declared(self) -> None:
+    # The slot grammar is pack-doctor's (RealPackDoctor.test_a_malformed_or_filled_prompt_slot_is_refused_at_pack); the
+    # schema pass reads the declared slots for the C38 house rule and keeps one check the charter does not judge.
+    def test_empty_slot_is_declared(self) -> None:
         prompt = "before\n<!-- spdd:reasons-block:start -->\n \t\n<!-- spdd:reasons-block:end -->\nafter\n"
-        self.assertEqual(validator.prompt_slot_violations(prompt, require_empty=True), [])
         self.assertEqual(validator.declared_prompt_slots(prompt), {"spdd:reasons-block"})
+        self.assertEqual(validator.slot_word_comments(prompt), [])
 
-    def test_nonempty_slot_is_refused_only_at_the_new_descriptor_version(self) -> None:
-        prompt = "<!-- spdd:reasons-block:start -->\nguidance\n<!-- spdd:reasons-block:end -->\n"
-        self.assertEqual(validator.prompt_slot_violations(prompt, require_empty=False), [])
-        found = validator.prompt_slot_violations(prompt, require_empty=True)
-        self.assertEqual(len(found), 1)
-        self.assertIn("prompt_slot_not_empty", found[0])
-
-    def test_repeat_nesting_bad_id_and_unpaired_markers_are_malformed(self) -> None:
-        cases = {
-            "repeat": "<!-- spdd:x:start --><!-- spdd:x:start --><!-- spdd:x:end --><!-- spdd:x:end -->",
-            "nesting": "<!-- spdd:x:start --><!-- spdd:y:start --><!-- spdd:y:end --><!-- spdd:x:end -->",
-            "bad id": "<!-- SPDD:x:start --><!-- SPDD:x:end -->",
-            "unclosed": "<!-- spdd:x:start -->",
-            "unopened": "<!-- spdd:x:end -->",
-        }
-        for label, prompt in cases.items():
-            with self.subTest(label):
-                found = validator.prompt_slot_violations(prompt, require_empty=True)
-                self.assertTrue(found, label)
-                self.assertTrue(any("prompt_slot_malformed" in problem for problem in found), found)
-
-    def test_validator_cli_prints_legacy_slot_warnings(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            contract = root / "contract"
-            (contract / "schemas").mkdir(parents=True)
-            (contract / "file-kinds.yaml").write_text(
-                'files:\n- match: "*/missions/*/steps/*.prompt.md"\n'
-                "  schema: mission-step-prompt\n  content_form: markdown\n",
-                encoding="utf-8",
-            )
-            (contract / "schemas" / "mission-step-prompt.schema.json").write_text('{"type": "object"}\n', encoding="utf-8")
-            pack = root / "base"
-            prompt = pack / "missions" / "dev" / "steps" / "specify.prompt.md"
-            prompt.parent.mkdir(parents=True)
-            prompt.write_text("<!-- spdd:x:start -->\nlegacy guidance\n<!-- spdd:x:end -->\n", encoding="utf-8")
-            with_manifest(pack)
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out):
-                code = validator.main([str(pack), "--contract", str(contract)])
-            self.assertEqual(code, validator.EXIT_OK)
-            self.assertIn(f"::warning file={pack}::base/missions/dev/steps/specify.prompt.md: prompt_slot_not_empty", out.getvalue())
-            self.assertIn("0 violations", out.getvalue())
-
-
-def with_manifest(pack: Path) -> None:
-    """An unversioned descriptor and a manifest: the house rule of decision 01M8HRXNHS6BR5NMN4JDW7FC7X refuses a pack
-    without a manifest. The contracts here model neither file, so both only warn."""
-    (pack / "pack.yaml").write_text("pack_id: x\n", encoding="utf-8")
-    (pack / validator.MANIFEST_NAME).write_text("schema_version: '1.0'\nconstituents: []\n", encoding="utf-8")
+    def test_only_a_comment_naming_a_slot_suffix_mid_text_is_a_slot_word(self) -> None:
+        # Not judged by pack-doctor at acb4b140 (a house rule pending an operator ruling): the charter reads such a
+        # comment as text. A comment ending in the suffix is a marker candidate, which the charter judges, valid or not.
+        text = ("<!-- see x:end of the list -->\n<!-- x:start. -->\n<!-- SPDD:x:start -->\n<!-- a b:end -->\n"
+                "<!-- x:a:start -->\n<!-- x:a:end -->\n<!-- decision_id: x -->\n<!-- x:started -->\n")
+        self.assertEqual(validator.slot_word_comments(text), [(1, "<!-- see x:end of the list -->"), (2, "<!-- x:start. -->")])
 
 
 class PromptFragmentValidation(unittest.TestCase):
@@ -92,34 +46,15 @@ class PromptFragmentValidation(unittest.TestCase):
         text = "\n### REASONS Guidance\n\nKeep the canvas current.\n\n"
         model = validator.parse_markdown(text)
         self.assertEqual(list(self.schema_validator.iter_errors(model)), [])
-        self.assertEqual(validator.prompt_fragment_violations(text), [])
+        self.assertEqual(validator.slot_word_comments(text), [])
 
-    def test_blank_frontmatter_and_slot_markers_are_refused(self) -> None:
+    def test_a_blank_fragment_or_one_with_frontmatter_is_refused_by_its_schema(self) -> None:
+        # A slot marker in a fragment is pack-doctor's prompt_fragment_invalid
+        # (RealPackDoctor.test_a_slot_marker_in_a_prompt_fragment_is_prompt_fragment_invalid).
         blank = " \n\t\n"
         self.assertTrue(list(self.schema_validator.iter_errors(validator.parse_markdown(blank))))
         frontmatter = "---\ndescription: no\n---\nText.\n"
         self.assertTrue(list(self.schema_validator.iter_errors(validator.parse_markdown(frontmatter))))
-        marker = "<!-- spdd:reasons-block:start -->\nText.\n"
-        found = validator.prompt_fragment_violations(marker)
-        self.assertTrue(any("cannot declare or fill a slot" in problem for problem in found))
-
-    def test_descriptor_version_gates_the_empty_slot_check(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            pack = Path(tmp) / "base"
-            prompt = pack / "missions" / "dev" / "steps" / "specify.prompt.md"
-            prompt.parent.mkdir(parents=True)
-            prompt.write_text("<!-- spdd:x:start -->\nlegacy guidance\n<!-- spdd:x:end -->\n", encoding="utf-8")
-            with_manifest(pack)
-            open_validator = Draft202012Validator({"type": "object"})
-            contract = validator.Contract(
-                files=[validator.Rule(validator.glob_to_regex("*/missions/*/steps/*.prompt.md"), "prompt", schema="mission-step-prompt", content_form="markdown")],
-                exclusions=[], retired=[], payloads=[], validators={"mission-step-prompt": open_validator},
-            )
-            legacy = validator.validate_pack(pack, contract)
-            self.assertEqual(legacy.violations, [])
-            self.assertIn("prompt_slot_not_empty", "\n".join(legacy.warnings))
-            (pack / "pack.yaml").write_text('schema_version: "1.0"\n', encoding="utf-8")
-            self.assertIn("prompt_slot_not_empty", "\n".join(validator.validate_pack(pack, contract).violations))
 
 
 class SpddEnhancementsOnThePinnedContract(unittest.TestCase):
