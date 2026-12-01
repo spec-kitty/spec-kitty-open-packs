@@ -68,10 +68,10 @@
       "criterion_id": "FR-007",
       "description": "The Python profile-reference rule is deleted after its real-jar proof.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): RealPackDoctor.test_agent_profile_references_are_judged_by_pack_doctor ok with the acb4b140 jar (refusal rows on directive-references, operating-procedures, tactic lists and edges); NI-001 retired-name git grep over scripts/ tests/ci (read-only) -> empty (exit 1); no directive-references/operating-procedures/tactic-references parsing in scripts/ci/*.py. Record ic05-retire.md",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:52:42.036344+00:00",
       "notes": "RealPackDoctor's profile-reference table (3 refusals on each list); the retired-name grep (NI-001) is empty; kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic05-retire.md."
     },
     {
