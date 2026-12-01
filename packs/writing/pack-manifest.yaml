@@ -1,14 +1,14 @@
 schema_version: '1.0'
-manifest_hash: 40c63451660873f874c9feaf8d8b7b5d8786a99ececb277fa8c1388894967c13
+manifest_hash: 1677604368979b8b800eaa54ee31e58fc4de8afcdf5bb1f8347876e308af73c9
 constituents:
 - kind: agent_profile
   id: comms-cleo
   path: agent_profiles/comms-cleo.agent.yaml
-  content_hash: ef7bee339266e2ed146aed2a3c91d20de6e790348ac769f6f63f2f4d9b7a5a3b
+  content_hash: dc42dff2627a1fff2013d496dde933c1c2fa26edc3ed7ebe575f0f2299943262
 - kind: agent_profile
   id: curator-carla
   path: agent_profiles/curator-carla.agent.yaml
-  content_hash: 7baaaa4645508934bfcf4aefb3484960c60d0b842a1a1231c0eaef45c98e6ce5
+  content_hash: 892e047bb1ab5ed23d3bffe47277e171d49f3155203326c37e9393a481ca9931
 - kind: agent_profile
   id: diagram-daisy
   path: agent_profiles/diagram-daisy.agent.yaml
@@ -16,19 +16,19 @@ constituents:
 - kind: agent_profile
   id: lexical-larry
   path: agent_profiles/lexical-larry.agent.yaml
-  content_hash: 56d7f015ef46f9aac4667f297469909273fd70d138458d877873af8c7865204d
+  content_hash: 2910cd90771e8dd52a4c4cd95e118bd14931d56681916cb10e4a28c83ef7c090
 - kind: agent_profile
   id: minutes-mahad
   path: agent_profiles/minutes-mahad.agent.yaml
-  content_hash: 8ed818d068b96c2c0703af62cd7f59d123285b08248d8faf14ee22a561d1caff
+  content_hash: 79be4fbdc91a803b9ebf9211f4722a22b904b0bad341fc27642f6de9d7278c40
 - kind: agent_profile
   id: scribe-sally
   path: agent_profiles/scribe-sally.agent.yaml
-  content_hash: aa33039ed7d1acf54f21e823ffead219236888995984d69d824b5a87907e3989
+  content_hash: b6fe6eef3730a179f69a46609dfa0793b4b75878cbd9be3bddf7c6647bc1b9a3
 - kind: agent_profile
   id: synthesizer-sam
   path: agent_profiles/synthesizer-sam.agent.yaml
-  content_hash: 5560bc7ed7e813cf940b082feab83b8ae9f506461f93acc45f608176718a935b
+  content_hash: 08dcde620bef22a22f1f9fb22f437cf09c2baf586b6cda7c2d8bec182e01b1d2
 - kind: anti_pattern
   id: aspirational-documentation-ahead-of-the-code
   path: anti_patterns/aspirational-documentation-ahead-of-the-code.anti-pattern.yaml

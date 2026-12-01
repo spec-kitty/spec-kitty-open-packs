@@ -110,22 +110,22 @@ applies_to_languages:
 - html
 - css
 directive-references:
-- code: foundation::010
+- code: foundation::DIRECTIVE_010
   name: Specification Fidelity Requirement
   rationale: Browser components must faithfully implement design specifications without unauthorized UI deviations
-- code: foundation::024
+- code: foundation::DIRECTIVE_024
   name: Locality of Change
   rationale: UI changes stay in the component scope; do not touch unrelated components or services
-- code: foundation::025
+- code: foundation::DIRECTIVE_025
   name: Boy Scout Rule
   rationale: Leave touched components slightly more accessible or tested than found
-- code: foundation::030
+- code: foundation::DIRECTIVE_030
   name: Test and Typecheck Quality Gate
   rationale: Lint, type-check, unit, and e2e gates must pass before handoff
-- code: foundation::034
+- code: foundation::DIRECTIVE_034
   name: Test-First Development
   rationale: Write accessibility tests and component tests before implementing the component
-- code: foundation::051
+- code: foundation::DIRECTIVE_051
   name: Supply-Chain Install Safety
   rationale: Every npm/yarn/pnpm dependency change (component libraries, build tooling) is evaluated against the threat-class controls DIRECTIVE_051 names before it is accepted
 tactic-references:

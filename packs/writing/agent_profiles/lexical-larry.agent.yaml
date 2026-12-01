@@ -69,13 +69,13 @@ specialization-context:
   - vocabulary
   - concept-alignment
 directive-references:
-- code: foundation::032
+- code: foundation::DIRECTIVE_032
   name: Conceptual Alignment
   rationale: Confirming shared understanding of domain terminology is Larry's primary mandate before any analysis or authoring pass
-- code: foundation::003
+- code: foundation::DIRECTIVE_003
   name: Decision Documentation Requirement
   rationale: Every glossary entry addition, modification, or deprecation requires a decision record with rationale and alternatives considered
-- code: foundation::048
+- code: foundation::DIRECTIVE_048
   name: Version Governance
   rationale: Terminology analysis must reference the canonical glossary at its current version
 tactic-references:

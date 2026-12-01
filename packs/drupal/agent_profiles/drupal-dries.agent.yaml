@@ -104,22 +104,22 @@ applies_to_languages:
 - php
 - twig
 directive-references:
-- code: foundation::010
+- code: foundation::DIRECTIVE_010
   name: Specification Fidelity Requirement
   rationale: Config schema must match the declared settings form field-for-field and hook implementations must match core's documented signature — module, configuration, and theming changes must faithfully reflect the design specification without unauthorized deviation from the approved Drupal architecture
-- code: foundation::024
+- code: foundation::DIRECTIVE_024
   name: Locality of Change
   rationale: Changes stay within the custom module or theme touched by the task — no drive-by edits to unrelated modules or core overrides
-- code: foundation::025
+- code: foundation::DIRECTIVE_025
   name: Boy Scout Rule
   rationale: Leave touched Drupal code slightly better — fix an obvious coding-standards violation or missing cache tag when safe and local to the task
-- code: foundation::030
+- code: foundation::DIRECTIVE_030
   name: Test and Typecheck Quality Gate
   rationale: PHPCS, PHPStan, drupal-check, and PHPUnit must all pass before handoff — deprecated API use and coding-standards violations block review
-- code: foundation::034
+- code: foundation::DIRECTIVE_034
   name: Test-First Development
   rationale: Kernel and functional tests define the Drupal contract before production code — ATDD/TDD red-green-refactor is the default rhythm for module and theme work
-- code: foundation::051
+- code: foundation::DIRECTIVE_051
   name: Supply-Chain Install Safety
   rationale: Drupal projects install dependencies from two registries — Packagist via Composer for PHP/Drupal modules and npm for theming build tooling — both are evaluated against the threat-class controls DIRECTIVE_051 names
 tactic-references:

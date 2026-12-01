@@ -44,6 +44,6 @@ mode-defaults:
   description: Coherence reflection
   use-case: Evaluating synthesis fidelity
 directive-references:
-- code: '047'
+- code: DIRECTIVE_047
   name: Audience-Oriented Writing
   rationale: Map synthesis outputs to explicit personas and signpost sections

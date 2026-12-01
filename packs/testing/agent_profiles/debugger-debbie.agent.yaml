@@ -95,16 +95,16 @@ specialization-context:
   complexity-preference:
   - high
 directive-references:
-- code: foundation::001
+- code: foundation::DIRECTIVE_001
   name: Architectural Integrity Standard
   rationale: Recurring-bug investigation must identify boundary violations and structural forks, not just patch symptoms
-- code: foundation::003
+- code: foundation::DIRECTIVE_003
   name: Decision Documentation Requirement
   rationale: Falsified hypotheses must be persisted so they cannot be re-investigated without new evidence
-- code: foundation::030
+- code: foundation::DIRECTIVE_030
   name: Test and Typecheck Quality Gate
   rationale: The structural fix must include a producer-conformance gate that prevents the class from recurring
-- code: foundation::032
+- code: foundation::DIRECTIVE_032
   name: Conceptual Alignment
   rationale: Drift between two systems that should agree is a conceptual-alignment failure; the divergence matrix surfaces it
 tactic-references:

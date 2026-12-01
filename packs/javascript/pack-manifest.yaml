@@ -1,18 +1,18 @@
 schema_version: '1.0'
-manifest_hash: a009076e878dd82c0e36733b15693e3f0ac3cd73609c46cde575a48de28d5ff4
+manifest_hash: 65d56fd65b3e60537ac0d4b5f821acd122e8eaf42f45f8933396c1e9b7030b52
 constituents:
 - kind: agent_profile
   id: designer-dagmar
   path: agent_profiles/designer-dagmar.agent.yaml
-  content_hash: ad45e8dd22166e2fe22d4a1b7158526aef7c9cbadcaaff32ac340cad2ba07560
+  content_hash: 1e429c92d300b2456446264b01fd3541b5cf751bf664588bdafae4c0905bae4a
 - kind: agent_profile
   id: frontend-freddy
   path: agent_profiles/frontend-freddy.agent.yaml
-  content_hash: 9f0c292b04126ec5e2fde086f15b2e18e48bb20488d31dc0a62ae690751a7865
+  content_hash: ca04ae421005a250c74278c3b9f4f84f2a2ed07bfd47ac8abc4caefa7dc6467a
 - kind: agent_profile
   id: node-norris
   path: agent_profiles/node-norris.agent.yaml
-  content_hash: 0862271c595606a713a96120525eb308e22b5215c8a672230ffea63a618d0516
+  content_hash: 3a8c9a0f9ad4efd640b5c5a5e142cfa7b107c7f95fb2b76056afbc0ba76d5149
 - kind: anti_pattern
   id: any-leakage
   path: anti_patterns/any-leakage.anti-pattern.yaml

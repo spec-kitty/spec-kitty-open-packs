@@ -1,18 +1,18 @@
 schema_version: '1.0'
-manifest_hash: 95ef46adcd5e5cc8d1b7839b95d6c369d8bca981b24d8aa5338992206e12bc24
+manifest_hash: 00a6391c9d7672da6b1966457c6b793704b95f5433d2e89d010ed7d0c51d95d9
 constituents:
 - kind: agent_profile
   id: planner-priti
   path: agent_profiles/planner-priti.agent.yaml
-  content_hash: 24f36c5cfd98d2a88e3ff09a0e94a096b1be631180ad2978fe17fd6a4b44caf7
+  content_hash: 47d9c2a9e0d70f2d2b06ef3054ae6367b2297c2e7148c619bf64dba64238c59a
 - kind: agent_profile
   id: researcher-robbie
   path: agent_profiles/researcher-robbie.agent.yaml
-  content_hash: 769f0f74ea5172ac0b1c09caf0d1144e8b37494f73e948a4ccc16918dddf8778
+  content_hash: fada820a1ff5f95363f988242fd1ac893437a146f417d3e182ab36442425c827
 - kind: agent_profile
   id: retrospective-facilitator
   path: agent_profiles/retrospective-facilitator.agent.yaml
-  content_hash: 83fc0cdbe693703623d1534d419db7c41851b8f9f993fc04227b96444306555d
+  content_hash: a5197400485110207d8abc9ce482e2406bf5304870a0d1ab418b501fd688fa99
 - kind: anti_pattern
   id: batch-questioning
   path: anti_patterns/batch-questioning.anti-pattern.yaml

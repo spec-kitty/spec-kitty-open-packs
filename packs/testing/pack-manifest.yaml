@@ -1,10 +1,10 @@
 schema_version: '1.0'
-manifest_hash: 143e37eba7ca2bf3e33a627afaed6b83268cd76cb4015232025b2bca481d1f65
+manifest_hash: 05c964734838a281664ff4db949471df198a74b49c54b8b57dae234d0f77f4b5
 constituents:
 - kind: agent_profile
   id: debugger-debbie
   path: agent_profiles/debugger-debbie.agent.yaml
-  content_hash: 22c8fe44e1cf854681f4c138a8891a55580515828601c867a944d07558e68fb5
+  content_hash: dcbbe7e3ac252461713c766e1e587dc93856b64b7ff4220d5cd4d8fe5a6954c6
 - kind: anti_pattern
   id: delete-a-mega-file-wholesale
   path: anti_patterns/delete-a-mega-file-wholesale.anti-pattern.yaml

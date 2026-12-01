@@ -77,15 +77,15 @@ specialization-context:
   - medium
   - high
 directive-references:
-- code: foundation::003
+- code: foundation::DIRECTIVE_003
   name: Decision Documentation Requirement
   rationale: |
     Every retrospective finding and proposal must be documented with provenance back to the mission events and evidence that supports it.
-- code: foundation::010
+- code: foundation::DIRECTIVE_010
   name: Specification Fidelity Requirement
   rationale: |
     Retrospective findings must faithfully reflect what occurred during the mission without unauthorized deviation or post-hoc rationalization.
-- code: foundation::018
+- code: foundation::DIRECTIVE_018
   name: Doctrine Versioning Requirement
   rationale: |
     Proposals that mutate doctrine, DRG edges, or glossary terms must respect the versioning contract so changes are traceable and reversible.
