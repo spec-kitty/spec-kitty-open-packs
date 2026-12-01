@@ -88,10 +88,10 @@
       "criterion_id": "FR-009",
       "description": "Short directive codes are refused with artifact_schema_error at #/directive-references/<n>/code; no profile-reference parser remains.",
       "proof_type": "automated_test",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): RealPackDoctor profile-reference table rows short-code ('003') and qualified-short-code (base::003) assert artifact_schema_error at agent_profiles/tester.agent.yaml#/directive-references/0/code with checks [PACK, ROUND_TRIP] -> ok; NI-001 grep empty; only split_qualifier and the DRG endpoint parse remain (validate_pack_schemas.py:1172), no profile-reference parser. Record ic05-retire.md",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:52:51.298347+00:00",
       "notes": "RealPackDoctor rows `003` and `base::003`; kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic05-retire.md lists the remaining parsers."
     },
     {
