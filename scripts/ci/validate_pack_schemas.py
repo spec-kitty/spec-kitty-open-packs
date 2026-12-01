@@ -4,8 +4,8 @@
 The charter repository owns the pack shapes (``contracts/packs/schemas/*.schema.json``)
 and says which file gets which schema (``contracts/packs/file-kinds.yaml``). This script
 mirrors that mapping: it classifies every file of a pack by the ``files``, ``exclusions``,
-``retired`` and ``payloads`` rules, then a root case variant of a ruled file (refused under that rule,
-FR-022) and last the ``ignored`` fallback (Markdown nothing models, left out, not held), validates
+``retired`` and ``payloads`` rules, as written and in lower case (#661), then a root case variant of a ruled file
+(refused under that rule, FR-022) and last the ``ignored`` fallback (Markdown nothing models, left out, not held), validates
 YAML files against their schema, and reads
 Markdown files (the pack document ``README.md``, guides, mission-step prompts, guidelines and prompt fragments) into the
 charter's Markdown model ``{frontmatter?, title?, preamble, sections}`` before validating
@@ -111,6 +111,8 @@ class Rule:
     schema: str | None = None
     content_form: str = "yaml"
     reason: str = ""
+    #: A payload rule's kind (``asset-payload``, ``template``); a files rule's kind is its schema name.
+    kind: str | None = None
 
 
 @dataclass
@@ -152,6 +154,7 @@ def _rules(table: dict[str, Any], section: str, *, folded: bool = False) -> list
                 schema=entry.get("schema"),
                 content_form=entry.get("content_form", "yaml"),
                 reason=str(entry.get("reason", "")).strip(),
+                kind=entry.get("kind"),
             )
         )
     return rules
@@ -690,29 +693,56 @@ def kind_mapped(contract: Contract, token: str) -> bool:
     return any(rule.match.endswith(f".{token}.yaml") for rule in contract.files)
 
 
-# Kept, not retired with the rules pack-doctor judges (#348 comment 3): the schema pass needs it to pick each file's
-# schema, and the kept house rules read through it: unlisted_nodes (via held_artifacts), the agent-profile reference
-# rules (via held_artifacts and profile_references), and charter_service_check.py's file_not_held policy.
+# The mirror of the charter's classifier, kept because pack-doctor does not replace it here. Its users:
+#   - the schema pass: validate_pack picks each file's schema with it, and declared_nodes, companion_claims and
+#     missing_references read files through it;
+#   - the house rules: unlisted_nodes and the bare DRG endpoint rule, both through held_artifacts;
+#   - charter_service_check.py's file_not_held policy.
+# It must give the verdict and the rule of every case in the charter's conformance/classifier-cases.yaml at the pin
+# (ClassifierConformance runs them all).
 def classify(contract: Contract, relative: str) -> tuple[str, Rule | None]:
     """The charter's classification of a path relative to the directory holding the packs.
 
-    As ``PackFileKind.classify`` does at the pin: the exact rules first; then a root file that differs only in
-    letter case from a root-anchored ``files`` or ``retired`` rule's file (``Readme.md``, ``PROVENANCE.MD``),
-    refused as ``retired`` under that rule (FR-022); then the first ``ignored`` rule, matched case-insensitively,
-    unless a ``files``, ``retired`` or ``payloads`` rule takes the path in another letter case (``a.guide.MD``).
-    What is left is ``unmodelled``: the charter refuses it at registration (up to charter #554) or leaves it out
-    with a ``file_not_held`` warning (since); this repository warns it the same way (#309)."""
-    kind, rule = _exact(contract, relative)
-    if kind != "unmodelled":
-        return kind, rule
-    folded = relative.lower()
+    The outcome is ``file`` (a ``files`` rule), ``payload``, ``excluded``, ``retired``, ``ignored`` (the ``ignored``
+    fallback) or ``unmodelled``, with the rule that decides it. The steps follow the header of the charter's
+    ``classifier-cases.yaml`` (#661), as ``PackFileKind.classify`` does at the pin:
+
+    1-2. ``_exact`` on the path as written.
+    3.   ``_exact`` again, with the path and the globs in lower case. That run decides when it reaches another kind of
+         rule: an exclusion wins unless a ``files`` rule maps the path (in lower case); a ``retired`` rule wins over a
+         ``files`` or ``payloads`` rule that takes the path as written; a ``files`` rule wins over a ``payloads``,
+         ``exclusions`` or other ``files`` rule that takes the path as written.
+    4.   A root file that differs only in letter case from a root ``files`` or ``retired`` rule's file (``Readme.md``,
+         ``PROVENANCE.MD``) is ``retired`` under that rule (FR-022), with the reason naming the rule's file.
+    5.   A path no rule takes as written whose lower-cased run ends at a ``retired`` rule is ``retired`` under it.
+    6.   The first ``ignored`` rule, matched in any letter case, unless the lower-cased run maps the path
+         (``a.guide.MD``): that path stays ``unmodelled``.
+    7.   What is left is ``unmodelled``: the charter leaves it out with a ``file_not_held`` warning; this repository
+         warns it the same way (#309)."""
+    exact = _exact(contract, relative)
+    folded = _exact(contract, relative, folded=True)
+    # Step 3.
+    if exact[0] == "excluded":
+        return folded if folded[0] == "file" else exact
+    if exact[0] == "file":
+        return folded if folded[0] in ("retired", "file") else exact
+    if folded[0] == "excluded" or (exact[0] == "payload" and folded[0] != "payload"):
+        return folded
+    if exact[0] != "unmodelled":
+        return exact
+    # Step 4.
+    lowered = relative.lower()
     for candidate in (*contract.files, *contract.retired):
         root = ROOT_FILE.fullmatch(candidate.match)
-        if root and _folded_regex(candidate.match).match(folded):
+        if root and _folded_regex(candidate.match).match(lowered):
             return "retired", Rule(candidate.regex, candidate.match, reason=f"differs only in letter case from '{root.group(1)}'")
-    if _exact(contract, relative, folded=True)[0] in ("unmodelled", "excluded"):
+    # Step 5.
+    if folded[0] == "retired":
+        return folded
+    # Step 6.
+    if folded[0] == "unmodelled":
         for candidate in contract.ignored:
-            if candidate.regex.match(folded):
+            if candidate.regex.match(lowered):
                 return "ignored", candidate
     return "unmodelled", None
 
@@ -1154,57 +1184,6 @@ def graph_edges(pack_dir: Path) -> Iterator[tuple[Path, dict[str, Any]]]:
                 yield graph, edge
 
 
-#: The agent-profile reference fields, the kind each names and the key an entry is keyed by:
-#: ``directive-references`` entries carry a ``code`` (``QA_001``), the others an ``id``.
-#: Together with ``collaboration.operating-procedures`` (plain strings naming procedures) these
-#: are the selection data ADR-0064 keeps out of the graph; charter ADR-0053 decision 7 writes a
-#: reference to another pack's artifact as ``<pack>::<id>`` in them.
-PROFILE_REFERENCE_FIELDS = frozenset(
-    {
-        ("directive-references", "directive", "code"),
-        ("tactic-references", "tactic", "id"),
-        ("styleguide-references", "styleguide", "id"),
-        ("toolguide-references", "toolguide", "id"),
-    }
-)
-
-
-def _reference_keys(kind: str, reference: str) -> tuple[tuple[str, str], ...]:
-    """The ``held`` keys a profile reference of ``kind`` names. A directive's code is its id
-    (``QA_001``) or — built-in's convention — the number after ``DIRECTIVE_`` in its id: the
-    code ``010`` names ``DIRECTIVE_010``."""
-    return ((kind, reference), (kind, f"DIRECTIVE_{reference}")) if kind == "directive" else ((kind, reference),)
-
-
-def profile_references(pack_dir: Path, contract: Contract | None) -> Iterator[tuple[str, str, str]]:
-    """``(file, kind, reference)`` for every artifact an agent profile of ``pack_dir`` names
-    in its directive-, tactic-, styleguide- and toolguide-references (a directive by its
-    ``code``, the others by their ``id``) and in its collaboration operating-procedures. A
-    reference is bare when it names the profile's own pack and ``<pack>::<id>`` when it names
-    another pack's (charter ADR-0053 decision 7). Only files the contract classifies as agent
-    profiles are read; without a contract none are."""
-    for path in sorted(pack_dir.rglob("*.agent.yaml")) if contract is not None else []:
-        if path.is_symlink() or not path.is_file():
-            continue
-        relative = path.relative_to(pack_dir).as_posix()
-        _, rule = classify(contract, f"{pack_dir.name}/{relative}")
-        if rule is None or rule.schema != "agent-profile":
-            continue
-        document = _load_or_none(path)
-        if not isinstance(document, dict):
-            continue
-        file = f"{pack_dir.name}/{relative}"
-        for field, kind, key in sorted(PROFILE_REFERENCE_FIELDS):
-            for entry in document.get(field) or []:
-                if isinstance(entry, dict) and isinstance(entry.get(key), str):
-                    yield file, kind, entry[key]
-        collaboration = document.get("collaboration")
-        procedures = collaboration.get("operating-procedures") if isinstance(collaboration, dict) else None
-        for procedure in procedures if isinstance(procedures, list) else []:
-            if isinstance(procedure, str):
-                yield file, "procedure", procedure
-
-
 def _depends_on(pack: Path, descriptors: dict[Path, dict[str, Any]], by_id: dict[str, Path]) -> list[Path]:
     """The packs ``pack``'s ``depends_on`` names that resolve to a configured pack, in the order
     written; an unknown id names none."""
@@ -1232,67 +1211,6 @@ def _depends_on_closure(pack: Path, descriptors: dict[Path, dict[str, Any]], by_
 def _descriptors(pack_dirs: list[Path]) -> dict[Path, dict[str, Any]]:
     loaded = {pack: _load_or_none(pack / "pack.yaml") for pack in pack_dirs}
     return {pack: document if isinstance(document, dict) else {} for pack, document in loaded.items()}
-
-
-def profile_reference_violations(
-    pack_dirs: list[Path], held: dict[Path, set[tuple[str, str]]], contract: Contract | None = None
-) -> list[str]:
-    """Agent-profile references, judged like edge ends (charter ADR-0053 decision 7): a bare id held
-    only by another pack, or by no pack at all (which resolves to no artifact), is refused; a reference
-    qualified with the profile's own pack is refused, because references inside one pack stay bare; a
-    qualified one must name a pack of the closure that holds it.
-
-    Every part is kept. Two are house rules by open-packs' call (charter ``research/rule-coverage.md`` row 6): the
-    bare reference no pack holds and the reference qualified with the profile's own pack. #348 lists the other three
-    (the bare reference only another pack holds, the qualifier outside the closure, the named pack not holding it) as
-    judged by pack-doctor at ``REFERENCES``; at the pin it does not judge any of them, so they stay until it does (C-003,
-    the charter's answer is the rule; see the comment on each branch). The composition rules the charter does make
-    (descriptors, ``depends_on``, graph edge ends) are not repeated here."""
-    descriptors = _descriptors(pack_dirs)
-    by_id = {d["pack_id"]: pack for pack, d in descriptors.items() if isinstance(d.get("pack_id"), str)}
-    by_name = {d["name"]: pack for pack, d in descriptors.items() if isinstance(d.get("name"), str)}
-    violations: list[str] = []
-    for pack in pack_dirs:
-        closure = _depends_on_closure(pack, descriptors, by_id)
-        for file, kind, reference in profile_references(pack, contract):
-            qualifier, ref_id = split_qualifier(reference)
-            keys = _reference_keys(kind, ref_id)
-            if qualifier is None:
-                holder = next((other.name for other, nodes in held.items() if any(key in nodes for key in keys)), None)
-                if holder is None:
-                    # House rule (not a charter rule): the charter accepts a bare reference that no pack holds (charter
-                    # research/rule-coverage.md row 6, the same family as the unheld bare DRG endpoint, DIV-007);
-                    # open-packs refuses it by its own call (#348).
-                    violations.append(f"{file}: bare {kind} reference {ref_id!r} resolves to no artifact of any pack")
-                elif not any(key in held[pack] for key in keys):
-                    # Not yet judged by pack-doctor (WP10 finding): #348 maps this to pack_reference_unqualified at
-                    # REFERENCES, but the pinned jar reads only graph edges and guard/glossary relationships as
-                    # references (CharterArtifact.writtenReferences), never an agent profile's. Retire it when
-                    # RealPackDoctor.test_pack_doctor_does_not_yet_judge_agent_profile_references turns red.
-                    violations.append(
-                        f"{file}: bare {kind} reference {ref_id!r} is held only by {holder}; qualify it with that pack's name"
-                    )
-            else:
-                named = by_name.get(qualifier)
-                # the own pack, named by its descriptor name or by its directory (the natural way
-                # a pack qualifies itself, `qa::x` in the pack of packs/qa): references inside
-                # one pack stay bare, so no qualifier may name it
-                if named is pack or (named is None and qualifier == pack.name):
-                    # House rule (not a charter rule): the charter allows a reference qualified with its own pack
-                    # (charter research/rule-coverage.md row 6); open-packs keeps references inside one pack bare (#348).
-                    violations.append(
-                        f"{file}: reference '{qualifier}::{ref_id}' names this profile's own pack; "
-                        "references inside one pack stay bare"
-                    )
-                elif named not in closure:
-                    # Not yet judged by pack-doctor (WP10 finding): #348 maps this to pack_reference_pack_missing, which
-                    # the pinned jar does not fire for an agent profile's reference (see the bare branch above).
-                    violations.append(f"{file}: reference '{qualifier}::{ref_id}' names a pack outside this pack's depends_on closure")
-                elif not any(key in held[named] for key in keys):
-                    # Not yet judged by pack-doctor (WP10 finding): #348 maps this to pack_reference_artifact_missing,
-                    # which the pinned jar does not fire for an agent profile's reference (see the bare branch above).
-                    violations.append(f"{file}: reference '{qualifier}::{ref_id}': {qualifier} does not hold {kind} {ref_id!r}")
-    return violations
 
 
 def prompt_fragment_composition_violations(pack_dirs: list[Path]) -> list[str]:
@@ -1370,71 +1288,25 @@ def prompt_fragment_composition_violations(pack_dirs: list[Path]) -> list[str]:
     return problems
 
 
-# House rule (not a charter rule): the ruling R-s remainder. Pack-doctor does not judge a specializes_from cycle until
-# charter epic #636 slices 2-4; retire this when a charter release lists it under REFERENCES (#348). It pools every
-# pack's edges, which is stricter than registration's per-closure specialization_cycle.
-def specialization_cycle_violations(pack_dirs: list[Path]) -> list[str]:
-    """Each cycle among the ``specializes_from`` edges between agent profiles of ``pack_dirs`` (#286; charter ADR-0078
-    decision 2: a role's candidates are ranked by their longest in-force chain, so the edges must be acyclic). A
-    profile is keyed by its id, its pack qualifier dropped (an id is declared once across levels, which
-    ``cross_pack_violations`` checks). Each cycle the depth-first walk meets is reported once, naming its ids in edge
-    order from the smallest id: ``a -> b -> a``; every cyclic component yields at least one. A profile may have several
-    parents. The edges of all the given packs are pooled on purpose, stricter than the charter's per-closure check:
-    two packs that are never composed together still may not close a cycle between them."""
-    parents: dict[str, set[str]] = {}
-    for pack in pack_dirs:
-        for _, edge in graph_edges(pack):
-            if edge.get("relation") != "specializes_from":
-                continue
-            ends = [split_qualifier(edge.get(end))[1] if isinstance(edge.get(end), str) else "" for end in ("source", "target")]
-            kinds_ids = [end.partition(":") for end in ends]
-            if all(kind == "agent_profile" and node_id for kind, _, node_id in kinds_ids):
-                parents.setdefault(kinds_ids[0][2], set()).add(kinds_ids[1][2])
-    cycles: set[tuple[str, ...]] = set()
-    state: dict[str, int] = {}  # 1 on the current path, 2 done
-    for root in sorted(parents):
-        if root in state:
-            continue
-        # An explicit stack, so a long chain cannot exhaust the interpreter's recursion limit.
-        path: list[str] = [root]
-        pending: list[Iterator[str]] = [iter(sorted(parents.get(root, ())))]
-        state[root] = 1
-        while pending:
-            parent = next(pending[-1], None)
-            if parent is None:
-                state[path.pop()] = 2
-                pending.pop()
-            elif state.get(parent) == 1:
-                cycle = path[path.index(parent):]
-                start = cycle.index(min(cycle))
-                cycles.add(tuple(cycle[start:] + cycle[:start]))
-            elif parent not in state:
-                state[parent] = 1
-                path.append(parent)
-                pending.append(iter(sorted(parents.get(parent, ()))))
-    return [f"specializes_from cycle among agent profiles: {' -> '.join((*cycle, cycle[0]))}" for cycle in sorted(cycles)]
-
-
 def cross_pack_violations(pack_dirs: list[Path], contract: Contract | None = None) -> list[str]:
-    """The house rules across all packs together: what the charter does not judge, by ruling (C-005, ADR-0083
-    decision 18; #348). Everything else is pack-doctor's (``validate --round-trip --full``, run by
-    ``scripts/ci/charter_pack_doctor.py``): composition, the preset items (``preset_item_undeclared``,
-    ``preset_item_not_held``), the graph references and the step enhancements' targets. Kept here:
+    """The house rules across all packs together: what the charter does not judge, by ruling (#348). Everything else is
+    pack-doctor's (``validate --round-trip --full``, run by ``scripts/ci/charter_pack_doctor.py``): composition, the
+    preset items, the graph and agent-profile references, the specialization cycles and the step enhancements'
+    targets. It runs exactly three rules:
 
-    * an id declared by two packs of different levels (the same id in two packs of one level is the charter's
-      ``pack_sibling_conflict``);
-    * a DRG edge endpoint written bare (``<kind>:<id>``) in a pack's fragment that resolves to no node of any pack (a
-      qualified endpoint is pack-doctor's ``pack_reference_*``);
-    * the agent-profile references of ``profile_reference_violations``;
-    * the undeclared prompt-fragment slot of ``prompt_fragment_composition_violations``;
-    * a cycle among the agent profiles' ``specializes_from`` edges (``specialization_cycle_violations``).
+    * an id declared by two packs of different levels (ADR-0053 decision 6; the charter takes it as a layer override,
+      C-005, ADR-0083 decision 18). The same id in two packs of one level is the charter's ``pack_sibling_conflict``;
+    * a DRG edge endpoint written bare (``<kind>:<id>``) in a pack's fragment that resolves to no node of any pack
+      (DIV-007; the charter accepts it). A qualified endpoint is pack-doctor's ``pack_reference_*``;
+    * a prompt-fragment slot the target step's prompt does not declare, in every pack, activated or not (C38;
+      ``prompt_fragment_composition_violations``; the charter refuses it only for an activation in force).
 
-    Each names its ruling in a comment. With ``contract``, artifact files count as declarations too
-    (``declared_nodes``).
+    With ``contract``, artifact files count as declarations too (``declared_nodes``), and the files a pack holds
+    resolve a bare endpoint (``held_artifacts``).
 
     Fails closed (GateError) when no pack declares any node.
     """
-    held = {pack: held_artifacts(pack, contract) for pack in pack_dirs}
+    known = {key for pack in pack_dirs for key in held_artifacts(pack, contract)}
     levels = {pack: descriptor.get("pack_level") for pack, descriptor in _descriptors(pack_dirs).items()}
     owners: dict[tuple[str, str], list[Path]] = {}
     for pack in pack_dirs:
@@ -1463,16 +1335,11 @@ def cross_pack_violations(pack_dirs: list[Path], contract: Contract | None = Non
                 kind, _, node_id = rest.partition(":")
                 # House rule (not a charter rule): DIV-007: the charter accepts a bare edge endpoint that resolves to
                 # no node; open-packs refuses it, across every pack given (#348).
-                if qualifier is None and (kind, node_id) not in owners and not any((kind, node_id) in nodes for nodes in held.values()):
+                if qualifier is None and (kind, node_id) not in owners and (kind, node_id) not in known:
                     violations.append(
                         f"{pack.name}/drg/fragment.yaml: edge {end} {urn!r} resolves to no node of any pack"
                     )
-    return (
-        violations
-        + profile_reference_violations(pack_dirs, held, contract)
-        + specialization_cycle_violations(pack_dirs)
-        + prompt_fragment_composition_violations(pack_dirs)
-    )
+    return violations + prompt_fragment_composition_violations(pack_dirs)
 
 
 # --------------------------------------------------------------------------- CLI
@@ -1484,15 +1351,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--expect-invalid", action="append", default=[], type=Path, metavar="PACK",
                         help="a pack directory that must produce schema violations (non-vacuity)")
     parser.add_argument("--cross-pack", action="store_true",
-                        help="also check the given packs together for the house rules, what the charter does not judge "
-                             "by ruling: an id re-declared at another level, a bare DRG edge endpoint that resolves to no "
-                             "node, a prompt-fragment slot the target prompt does not declare, a specializes_from cycle, "
-                             "and two agent-profile references (a bare one no pack holds, one qualified with the "
-                             "profile's own pack). Also, until pack-doctor judges them (it does not at the pin), three "
-                             "more agent-profile references: a bare one only another pack holds, one outside the "
-                             "depends_on closure, one the named pack does not hold. Everything else across packs "
-                             "(composition, preset items, graph references, step-enhancement targets, manifests) is "
-                             "pack-doctor's: scripts/ci/charter_pack_doctor.py")
+                        help="also check the given packs together for the 3 house rules, what the charter does not "
+                             "judge by ruling (#348): an id declared by packs of different levels (ADR-0053 decision 6), "
+                             "a bare DRG edge endpoint that resolves to no node of any pack (DIV-007), and a "
+                             "prompt-fragment slot the target step's prompt does not declare (C38). Everything else "
+                             "across packs (composition, preset items, graph and agent-profile references, "
+                             "specialization cycles, step-enhancement targets, manifests) is pack-doctor's: "
+                             "scripts/ci/charter_pack_doctor.py")
     parser.add_argument("--contract", type=Path, help="directory holding file-kinds.yaml and schemas/")
     args = parser.parse_args(argv)
     if not args.packs and not args.expect_invalid:
