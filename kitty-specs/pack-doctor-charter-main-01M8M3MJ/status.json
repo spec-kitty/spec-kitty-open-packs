@@ -1,7 +1,7 @@
 {
-  "event_count": 18,
-  "last_event_id": "01M8SBMJ65B3ZZ16HEYDFXCC88",
-  "materialized_at": "2026-12-01T17:49:58.853150+00:00",
+  "event_count": 19,
+  "last_event_id": "01M8SCQ8KSHAS5GXXT5HDZ1SRZ",
+  "materialized_at": "2026-12-01T18:08:55.929215+00:00",
   "mission_number": "",
   "mission_slug": "pack-doctor-charter-main-01M8M3MJ",
   "mission_type": "software-dev",
@@ -12,9 +12,9 @@
     "canceled": 0,
     "claimed": 0,
     "done": 0,
-    "for_review": 1,
+    "for_review": 0,
     "in_progress": 0,
-    "in_review": 0,
+    "in_review": 1,
     "planned": 2
   },
   "work_packages": {
@@ -89,16 +89,16 @@
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "claude::implementer-ivan",
-      "lane": "for_review",
-      "last_event_id": "01M8SBMJ65B3ZZ16HEYDFXCC88",
-      "last_transition_at": "2026-12-01T17:49:58.853150+00:00",
+      "lane": "in_review",
+      "last_event_id": "01M8SCQ8KSHAS5GXXT5HDZ1SRZ",
+      "last_transition_at": "2026-12-01T18:08:55.929215+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
         "- 2026-12-01T17:49:23Z – claude::implementer-ivan – shell_pid=18279 – Implemented by python-pedro (2691cfd2 T009 at the old pin; 7ace58e5 T010-T015). Gate exit 0 at acb4b140 (five checks); RealPackDoctor 18 OK; service exit 0; validate-packs exit 0; apply: 20 remediate lines unchanged, only charter.lock.yaml changed; tests/ci: 370 run, 18 failures = WP02's ClassifierConformance list by name (diff empty); tests/fixtures/invalid unchanged. Deviation accepted by the orchestrator: at acb4b140 a REFERENCES problem has no violations or pointer (each bad reference is its own problem), so FR-008's rows assert exactly one problem whose detail names the sibling, and no violation. No test removed; 1 renamed, 13 added.",
         "Ready for review"
       ],
       "provider": "__resolved_provider_absent__",
-      "role": "implementer",
+      "role": "reviewer",
       "shell_pid": 18279,
       "shell_pid_created_at": "1796146009.15",
       "subtasks": {
