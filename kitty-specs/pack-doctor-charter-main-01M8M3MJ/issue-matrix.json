@@ -61,7 +61,7 @@
       "wp": "WP04"
     },
     "#356": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "item 1 by PR #361 (ic01-pr361.md); items 2-3 by WP02 census (ic03-charter-main.md); item 4 by WP03/WP04 (ic05-retire.md)",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -69,8 +69,8 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
-      "wp": null
+      "verdict": "in-mission",
+      "wp": "WP04"
     },
     "#357": {
       "evidence_ref": "175bd470, ebfc6ec1: ledger rows follow the restored files; --check refuses an unaccounted rejects edge (WP01 review APPROVE)",
