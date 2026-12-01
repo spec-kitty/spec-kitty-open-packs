@@ -17,11 +17,11 @@
     {
       "criterion_id": "FR-002",
       "description": "The packs are restamped at the pin: manifests, *.source.yaml digests and docs/packs pages match `charter_pin.py apply`.",
-      "proof_type": "code_review",
-      "evidence": "WP01:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP01-curation-landing-findings/review-cycle-1.md; WP02:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP02-measure-charter-main/review-cycle-1.md; WP03:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP03-gate-pin-real-jar-tests/review-cycle-1.md; WP04:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP04-schema-pass-classifier-retirements/review-cycle-1.md; WP05:review-cycle://pack-doctor-charter-main-01M8M3MJ/WP05-docs-and-changelog/review-cycle-1.md",
+      "proof_type": "manual_qa",
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): git-archive copy of lane-c, ran charter_pin.rederive(jar=<acb4b140 pack-doctor>) (apply's derive step: remediate, pack_digest.py --update, gen_pack_reference.py) -> all 20 roots 'unchanged', 'Generated 19 pack page(s) (0 written, 19 unchanged)', git status of the copy empty: manifests, *.source.yaml digests and docs/packs pages match apply at the pin. PR #361 (e64ab36b, merged 2cc55025) is in lane-c. Records ic01-pr361.md, ic04-pin.md",
       "pass_fail": "pass",
       "verified_by": "claude::reviewer-renata",
-      "verified_at": "2026-12-01T18:42:50.904197+00:00",
+      "verified_at": "2026-12-01T18:52:16.933266+00:00",
       "notes": "Delivered by PR #361. Evidence: kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic01-pr361.md; WP03's `apply` changes no pack (kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic04-pin.md). Auto-derived from WP review evidence (IC-04 gate-side capture, FR-008)."
     },
     {
