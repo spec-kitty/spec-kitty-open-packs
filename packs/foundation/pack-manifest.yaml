@@ -1,14 +1,14 @@
 schema_version: '1.0'
-manifest_hash: dc0f81f68376838227add10c9b7ff6eb13c91f1ae0b59abcd7bfe1759660372c
+manifest_hash: c160ca4ba86164652f023a8ce3e8677eb0efb62edf877b8d405fbcf77051416f
 constituents:
 - kind: agent_profile
   id: analyst-annie
   path: agent_profiles/analyst-annie.agent.yaml
-  content_hash: 03beb78b08dc7e6004f7017af0886d9a6002bc8710e79d916280c8712270370d
+  content_hash: 4ac8fd0238fc32e89309c0eb8902bfb764e5b274e620e059332847cdf0facc5a
 - kind: agent_profile
   id: generic-agent
   path: agent_profiles/generic-agent.agent.yaml
-  content_hash: 75bca36c08a86200e946970bd966a14623bfad66725ddc3ef68fb64cf225c43f
+  content_hash: 8a1990650cd90486dc79f7ff94101da5ca93d87ba83534fd3a1881d9c5acfe3b
 - kind: agent_profile
   id: human-in-charge
   path: agent_profiles/human-in-charge.agent.yaml
@@ -16,11 +16,11 @@ constituents:
 - kind: agent_profile
   id: implementer-ivan
   path: agent_profiles/implementer-ivan.agent.yaml
-  content_hash: 4cacee768ee5e2eb3bc1bc9bdb9fecb063bef3bdcaaf240239d737c1e9a4e1fe
+  content_hash: 007d3ad535db0385f34a1c650c8f77cbb19426a8c2c5dfd345d7b0b77b7b9a15
 - kind: agent_profile
   id: reviewer-renata
   path: agent_profiles/reviewer-renata.agent.yaml
-  content_hash: f2110b322184f39d8049a4a10a996b2bb7aa7a5791fb06bffd179347655dd6c6
+  content_hash: 32bf03578b2323c1e13dc16e8b22958ddfc71b443d57179969cddeaae69a38c1
 - kind: anti_pattern
   id: assert-on-internal-field-values
   path: anti_patterns/assert-on-internal-field-values.anti-pattern.yaml

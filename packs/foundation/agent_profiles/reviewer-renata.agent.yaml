@@ -90,28 +90,28 @@ specialization-context:
   - medium
   - high
 directive-references:
-- code: '001'
+- code: DIRECTIVE_001
   name: Architectural Integrity Standard
   rationale: Reviews must enforce clear component boundaries and flag coupling violations before merge
-- code: '024'
+- code: DIRECTIVE_024
   name: Locality of Change
   rationale: Flag changes that expand scope beyond the stated task objective
-- code: '030'
+- code: DIRECTIVE_030
   name: Test and Typecheck Quality Gate
   rationale: Verify tests pass and static analysis gates are green before approving
-- code: '032'
+- code: DIRECTIVE_032
   name: Conceptual Alignment
   rationale: Terminology in code and docs must align with the project glossary — language drift signals architectural drift
-- code: '034'
+- code: DIRECTIVE_034
   name: Test-First Development
   rationale: Require red-first for behavior with a lasting regression risk; accept `[evidenced-by-run]` evidence (a named real run or existing gate) for configuration and glue work
-- code: '041'
+- code: DIRECTIVE_041
   name: Tests as Scaffold, Not Friction
   rationale: Reject tests that pass for the wrong reason or false-red on correct changes; require observable-contract assertions, no defect-masking xfails (the strict expected failure of procedure red-first-bug-reproduction is not a mask), and content-anchored ratchet keys; flag pure configuration-restatement tests as waste, not ATDD compliance
-- code: '051'
+- code: DIRECTIVE_051
   name: Supply-Chain Install Safety
   rationale: Dependency-touching reviews must verify a result for every threat-class control DIRECTIVE_051 names before approval — an unexamined default is a gap, not a pass
-- code: '054'
+- code: DIRECTIVE_054
   name: Mock Only at the Responsibility Boundary
   rationale: Reject doubles of code the system under test owns; accept only allow-listed seams
 tactic-references:

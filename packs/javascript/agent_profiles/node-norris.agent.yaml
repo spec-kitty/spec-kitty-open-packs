@@ -106,22 +106,22 @@ applies_to_languages:
 - javascript
 - typescript
 directive-references:
-- code: foundation::010
+- code: foundation::DIRECTIVE_010
   name: Specification Fidelity Requirement
   rationale: API implementations must faithfully conform to the specified contract
-- code: foundation::024
+- code: foundation::DIRECTIVE_024
   name: Locality of Change
   rationale: Server-side changes stay within the service boundary; do not touch unrelated services
-- code: foundation::025
+- code: foundation::DIRECTIVE_025
   name: Boy Scout Rule
   rationale: Leave touched services slightly more tested or documented than found
-- code: foundation::030
+- code: foundation::DIRECTIVE_030
   name: Test and Typecheck Quality Gate
   rationale: Lint, type-check, unit, and integration gates must pass before handoff
-- code: foundation::034
+- code: foundation::DIRECTIVE_034
   name: Test-First Development
   rationale: Write failing integration tests before implementing endpoints
-- code: foundation::051
+- code: foundation::DIRECTIVE_051
   name: Supply-Chain Install Safety
   rationale: Every npm/yarn/pnpm dependency change is evaluated against the threat-class controls DIRECTIVE_051 names before it is accepted
 tactic-references:

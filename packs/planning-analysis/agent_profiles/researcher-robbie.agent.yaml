@@ -79,6 +79,6 @@ specialization-context:
   complexity-preference:
   - high
 directive-references:
-- code: foundation::003
+- code: foundation::DIRECTIVE_003
   name: Decision Documentation Requirement
   rationale: Research findings and technology evaluations must be documented with sources and rationale for future reference

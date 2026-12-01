@@ -82,6 +82,6 @@ specialization-context:
   - medium
   - high
 directive-references:
-- code: foundation::031
+- code: foundation::DIRECTIVE_031
   name: Context-Aware Design
   rationale: Design artifacts must use the bounded context's ubiquitous language; cross-context interactions require explicit translation
