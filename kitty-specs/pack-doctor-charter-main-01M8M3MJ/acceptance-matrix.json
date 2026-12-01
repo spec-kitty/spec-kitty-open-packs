@@ -178,10 +178,10 @@
       "criterion_id": "NFR-004",
       "description": "`charter_pin.py apply` at acb4b140 leaves every pack unchanged.",
       "proof_type": "manual_qa",
-      "evidence": null,
-      "pass_fail": "pending",
-      "verified_by": null,
-      "verified_at": null,
+      "evidence": "lane-c 90a1debf, jars at charter acb4b140 (pack-doctor sha256 1a9aea27..., service sha256 42c11744...): on a git-archive copy of lane-c, charter_pin.rederive(jar=<acb4b140 pack-doctor>) (apply's derive step; jar sha256 matches ic04's apply-built jar) -> remediate 'unchanged' for all 19 packs + example-pack, pages '0 written, 19 unchanged', git status of the copy empty (no pack, digest or page change). Matches ic04-pin.md's apply lines",
+      "pass_fail": "pass",
+      "verified_by": "claude::reviewer-renata",
+      "verified_at": "2026-12-01T18:53:35.296560+00:00",
       "notes": "kitty-specs/pack-doctor-charter-main-01M8M3MJ/measurements/ic04-pin.md: remediate's per-pack unchanged lines and an empty git diff of packs/."
     },
     {
