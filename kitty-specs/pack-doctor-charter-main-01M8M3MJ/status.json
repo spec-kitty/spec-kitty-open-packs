@@ -152,7 +152,7 @@
     },
     "WP05": {
       "actor": "claude",
-      "agent": "claude::implementer-ivan",
+      "agent": "claude::reviewer-renata",
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
@@ -163,7 +163,8 @@
       "model": "__resolved_model_absent__",
       "notes": [
         "- 2026-12-01T18:37:28Z – claude::implementer-ivan – shell_pid=32291 – Implemented by scribe-sally: 41420e62 (T021 guide: pin acb4b140 everywhere, five checks, coverage table, directive references [<pack>::]DIRECTIVE_NNN, the 5 house rules and the retirements with rulings and #685, YAML/Markdown bump), 37c4c6a7 (T022 contribute-a-pack section 5; docs/contracts/index.md unchanged: it says nothing about directive references), 00cfaa24 (T023 validate-packs.sh header, comments only), b5195584 (T024 [Unreleased]: headline pin, #361 sub-bullet, the new acb4b140 sub-bullet with What to do, no version bump). Extra edits: the Deferred sub-bullet and the #343 sentence (C-007), and two guide sentences that stated retired facts. Gates: docs freshness, vocabulary (0 findings), gen_pack_reference --check (no drift), tests/docs 50 OK; validate-packs exit 0 and tests/ci 363 OK with CHARTER_CONTRACT_DIR (the sandbox got a 404 fetching the contract). Greps for f6f21e4c and four checks empty.",
-        "Ready for review"
+        "Ready for review",
+        "Independent adversarial review: APPROVE. Docs gates pass (freshness, vocabulary 0 findings, gen_pack_reference no drift, tests/docs 50 OK); validate-packs exit 0; greps for f6f21e4c, four checks and the retired rule names empty in scope; every claim checked against the code, ic03/ic04/ic05 and charter acb4b140 (permalinks and anchors exist); validate-packs.sh non-comment lines identical; no closing keyword (#343 sentence verified against charter-track.yml). docs/contracts/index.md unchanged: it has no directive-reference text. 4 LOW wording findings folded in the next commit."
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
