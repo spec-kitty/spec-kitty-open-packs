@@ -11,44 +11,85 @@
   decision, use stakeholder-persona-template.md and the stakeholder-alignment
   tactic.
 
-  Provenance (recovered for #363, not rewritten):
-  - Body: the architecture PERSONA.md template of the earlier
-    agent-augmented-development framework (first commit 9df0fd1, 2025-11-15;
-    last change 15a1616, 2026-02-07). The shipped writing personas are filled-in
-    copies of it.
-  - Authoring notes below: the usage notes of that framework's documentation
-    audience-persona-template.md (bf3d526, 2026-02-08), and the four elicitation
-    steps of its "Target Audience Personas" practice note (pubdate 2025-03-09).
-  - Adaptations: the notes sit in this comment so a copy starts clean;
-    references point at this pack's tactic and procedures. The `Category` line
-    keeps the original INTERNAL/EXTERNAL "Stakeholder" wording that the shipped
-    personas use; here it means whether the reader is inside or outside the
-    organisation.
+  Provenance (recovered for #363; adaptations listed below):
+  - Body: verbatim from the architecture PERSONA.md template of the earlier
+    agent-augmented-development framework (created as
+    docs/templates/automation/PERSONA.md in 9df0fd1, 2025-11-15; last changed
+    at doctrine/templates/architecture/PERSONA.md in 15a1616, 2026-02-07). The
+    shipped writing personas are filled-in copies of it.
+  - Template Usage Notes below: verbatim from that framework's
+    doctrine/templates/documentation/audience-persona-template.md (bf3d526,
+    2026-02-08), except the one pointer it held (to the framework's
+    target-audience-fit approach) now names this pack's artifacts.
+  - Eliciting the persona below: excerpted and paraphrased from the
+    framework's "Target Audience Personas" practice note (pubdate
+    2025-03-09); the four step names are its own.
+  - Adaptations: the notes sit in this comment so a copy starts clean. The
+    `Category` line keeps the original INTERNAL/EXTERNAL "Stakeholder" wording
+    that the shipped personas use; here it means whether the reader is inside
+    or outside the organisation.
 
-  Eliciting the persona (practice note, four steps):
-  1. Identify the primary reader groups: who will engage with the content.
-     Consider experience levels, roles and motivations.
-  2. Create a distinct persona per group: background, experience level, pain
-     points, and what they seek. A minimal start is a table of Name, Role,
-     Experience, Pain Points, What They Seek, and How They Engage with Content;
-     then grow it into the sections below.
-  3. Adapt the communication to the persona: tone, depth, style, and whether
-     extra explanations, summaries or examples are needed.
-  4. Split when necessary: if personas diverge too much, write separate versions
-     of the same core content rather than one document that serves nobody.
+  Eliciting the persona (practice note, excerpted):
+  1. Identifying the Primary Reader Groups: who will engage with the content;
+     consider experience levels, roles and motivations.
+  2. Creating Distinct Personas: for each reader group, its background,
+     experience level, pain points, and what it seeks. A possible minimal
+     template is a table of Name, Role, Experience, Pain Points, What They
+     Seek, and How They Engage with Content; grow it into the sections below.
+  3. Adapting Communication Based on Personas: adjust tone, depth and style;
+     consider whether additional explanations, summaries or examples are
+     needed.
+  4. Split when Necessary: if personas have vastly different needs, develop
+     multiple versions of the same core content rather than forcing one
+     document to cater to all.
 
-  Filling it in (audience-persona-template usage notes):
-  - Be specific in Desiderata: "wants clear documentation" is not actionable;
-    "needs step-by-step examples with code snippets" is.
-  - Base personas on research or real reader feedback; write in clear,
-    observational prose and avoid stereotypes.
-  - If a section does not apply, delete it rather than leaving placeholder text.
-  - Start with two or three primary personas; more than five becomes unwieldy.
-  - Update personas quarterly based on reader feedback.
+  Template Usage Notes (verbatim, without the Markdown emphasis):
 
-  Using it: select a persona before drafting (writing-audience-catalog tactic,
-  audience-oriented-drafting procedure), and name it in the page's `audience:`
-  frontmatter (declare-page-audience procedure).
+  Filling out this template:
+  1. Overview - Establish the persona's identity quickly. What role do they
+     play? What context do they operate in?
+  2. Core Motivations - Understand *why* they care. What drives their
+     engagement with documentation?
+  3. Desiderata - Be specific about needs. Vague "wants clear documentation"
+     isn't actionable; "needs step-by-step examples with code snippets" is.
+  4. Frustrations - Honest assessment of pain points guides empathy. What
+     obstacles do they face?
+  5. Behavioral Cues - How do they act in different scenarios? This guides
+     tone and format choices.
+  6. Collaboration Preferences - How do they work with others? This shapes
+     interactive documentation patterns.
+  7. Measures of Success - How do they define "done"? This clarifies what
+     documentation should enable.
+  8. Narrative Summary - Bring the persona to life. Make them memorable for
+     content creators.
+
+  Deletion-safe sections: If a section doesn't apply, delete it rather than
+  leaving placeholder text.
+
+  Voice: Write in clear, observational prose. Avoid stereotypes; base personas
+  on research or real user feedback.
+
+  How many personas? Start with 2-3 primary personas. More than 5 becomes
+  unwieldy.
+
+  Usage in practice:
+  - Reference personas when planning documentation structure
+  - Use desiderata table to audit existing documentation gaps
+  - Cite personas in content reviews to justify tone/depth choices
+  - Update personas quarterly based on user feedback
+
+  Integration with writing workflow:
+  1. Planning phase: Select target persona(s) for new documentation
+  2. Drafting phase: Write for that persona's desiderata and communication
+     preferences
+  3. Review phase: Validate content against persona's behavioral cues and
+     success measures
+  4. Revision phase: Adjust tone/depth/structure based on persona fit
+     assessment
+
+  In this pack: select a persona before drafting (writing-audience-catalog
+  tactic, audience-oriented-drafting procedure), and name it in the page's
+  `audience:` frontmatter (declare-page-audience procedure).
 -->
 
 # Persona: {{ name }}

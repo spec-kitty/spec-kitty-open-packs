@@ -1,7 +1,7 @@
 # User Journey: [Journey Title]
 
 <!--
-  Design Mission Template: User Journey
+  Design Template: User Journey
   
   Purpose: Capture a structured, end-to-end user journey that spans actors,
   system boundaries, and coordination concerns. Unlike a User Story (single
@@ -10,7 +10,7 @@
 
   When to use:
   - Multi-actor workflows (humans + AI agents + services)
-  - Flows that cross system boundaries (CLI ↔ SaaS, local ↔ remote)
+  - Flows that cross system boundaries (client ↔ service, local ↔ remote)
   - Collaborative or concurrent scenarios requiring coordination rules
   - Features where observability, presence, or governance matter
 
@@ -19,11 +19,17 @@
   - Simple CRUD operations
   - Features fully captured by a BDD acceptance scenario
 
-  Provenance (recovered for #363, not rewritten):
+  Provenance (recovered for #363; structure and guidance kept, adaptations
+  listed below):
   - Recovered from spec-kitty core, src/charter/offering/templates/architecture/
     user-journey-template.md (added e4adfd7c8f, 2026-02-22). That copy shipped
-    in no pack. Core derived it from a public worked journey (2026-02-14) of N
-    developers and one or more LLM contexts collaborating on a mission.
+    in no pack. Core derived it from a public worked journey dated 2026-02-14
+    ("Mission Collaboration with N Developers and One or More LLM Contexts");
+    core anonymised the reference in 4faa384999 (2026-04-06).
+  - Adaptations (neutral examples, #274): "Design Mission Template" became
+    "Design Template" (no pack ships a design mission); the CLI / SaaS /
+    EventBridge examples became generic boundary and event-transport examples;
+    "the gist" became "the source example".
   - New authoring, not recovered (operator ruling on #363, 2026-12-05): the
     "Alternative Paths and Failure Conditions" section and the boundary
     identifiers (BND-n). No historical source has them; their precedent is the
@@ -112,12 +118,13 @@ trying to achieve? What is the initial scope boundary?]
   - Phase:        Sequential phase name (verb-based: Start, Observe, Decide...)
   - Actor(s):     Who is active in this phase (reference actor table)
   - System:       What the system/service does in this phase
+  - Boundary:     NEW (see Provenance). Identifier of the system boundary
+                  the System column acts in (BND-n, from Responsibilities)
   - Key Events:   Domain events emitted (use PascalCase event names)
   
-  - Boundary:     Identifier of the system boundary the System column acts in
-                  (BND-n, from the Responsibilities section)
   Adapt column headers to your domain. The source example used "Local
-  Participant(s)" and "SaaS" — rename to match your system boundaries.
+  Participant(s)" and a hosted service — rename to match your system
+  boundaries.
 -->
 
 | Phase | Actor(s) | System | Boundary | Key Events |
@@ -179,19 +186,19 @@ trying to achieve? What is the initial scope boundary?]
 
 <!--
   Split responsibilities by system boundary. Adapt headers to your domain.
-  Examples: CLI / SaaS, Frontend / Backend, Agent / Orchestrator, Local / Remote
+  Examples: Client / Service, Frontend / Backend, Agent / Orchestrator, Local / Remote
   Give each boundary a stable identifier (BND-1, BND-2, ...) so the Journey
   Map, the alternative paths and the event set can name it (NEW; see
   Provenance).
 -->
 
-### BND-1: [Boundary A] (e.g., CLI / Local Runtime)
+### BND-1: [Boundary A] (e.g., Local Runtime)
 
 1. [Responsibility 1]
 2. [Responsibility 2]
 3. [Responsibility 3]
 
-### BND-2: [Boundary B] (e.g., SaaS / Cloud Service)
+### BND-2: [Boundary B] (e.g., Hosted Service)
 
 1. [Responsibility 1]
 2. [Responsibility 2]
@@ -231,13 +238,14 @@ trying to achieve? What is the initial scope boundary?]
   between system boundaries. Use PascalCase naming.
   
   Group by phase or concern if the list is long (>10 events).
-  This section directly informs the EventBridge / telemetry implementation.
+  This section directly informs the event transport / telemetry implementation.
+  Boundary (NEW, see Provenance): the BND-n where the event is emitted.
 -->
 
-| # | Event | Emitted By | Phase |
-|---|-------|-----------|-------|
-| 1 | `EventName` | [Actor/System] | [Phase #] |
-| 2 | `EventName` | [Actor/System] | [Phase #] |
+| # | Event | Emitted By | Boundary | Phase |
+|---|-------|-----------|----------|-------|
+| 1 | `EventName` | [Actor/System] | BND-n | [Phase #] |
+| 2 | `EventName` | [Actor/System] | BND-n | [Phase #] |
 
 ---
 
