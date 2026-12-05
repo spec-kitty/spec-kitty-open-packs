@@ -24,4 +24,4 @@ steps:
     Before proceeding to design, confirm the captured concerns and success criteria with at least one representative from each critical stakeholder group. Corrections at this stage are free; corrections after implementation are not.
 - title: Record findings in the context canvas or prestudy
   description: |
-    Document the stakeholder map, concerns, success criteria, and named tensions in the project's context canvas (its problem statement, organisational context and stakeholder map) or prestudy. Flag unresolved tensions for escalation before design decisions are finalised.
+    Document the stakeholder map, concerns, success criteria, and named tensions in the project's context canvas (its problem statement, organisational context and stakeholder map) or prestudy. Flag unresolved tensions for escalation before design decisions are finalised. When one stakeholder's motivations would change the design direction, give them a full profile from the stakeholder-persona template (`templates/stakeholder-persona-template.md`).

@@ -31,6 +31,10 @@ edges:
   target: procedure:meeting-minutes-pipeline
   relation: suggests
   reason: The pipeline's validation step is the minutes validation check this gate runs.
+- source: procedure:declare-page-audience
+  target: tactic:writing-audience-catalog
+  relation: suggests
+  reason: Each audience profile the page declares should name a persona the project keeps; the catalog is where an existing persona is selected before a new one is named.
 - source: procedure:glossary-maintenance-workflow
   target: foundation::directive:DIRECTIVE_032
   relation: requires

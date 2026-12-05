@@ -27,7 +27,8 @@ What belongs: finished persona markdown files with goals, context, and needs, fo
 What doesn't:
 
 - Project-specific or one-off reader notes that won't be reused — keep those local to the task.
-- Blank or partially-filled persona scaffolds.
+- Blank or partially-filled persona scaffolds. The scaffold for authoring a new persona is the
+  template `templates/audience-persona-template.md`, not an entry in this library.
 - A stakeholder-of-a-decision pattern — that belongs with `stakeholder-alignment`, not here.
 
 See `tactics/communication/writing-audience-catalog.tactic.yaml` for how to select one
@@ -47,6 +48,7 @@ sidecar convention (see `assets/README.md`).
 
 This library is intentionally small. Projects with a broader or more specific set of readers
 (e.g. named customer segments, regulator profiles, internal audiences) should supply their own
-persona library as an org-pack extension — additional personas placed under an
-`assets/audiences/` directory in that pack are automatically added to the pool a writer can
-select from, alongside these built-in defaults.
+persona library as an org-pack extension: personas placed under an `assets/audiences/` directory
+in that pack, each with its sidecar, and each wired into the graph with an edge from
+`writing::tactic:writing-audience-catalog`. Nothing picks a persona up from the directory
+alone; the edge is what lets a writer reach it next to these built-in defaults.

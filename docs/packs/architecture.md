@@ -21,15 +21,15 @@ generated:
 
 - **Pack directory:** `packs/architecture`
 - **Pack level:** `built-in`
-- **Declared version:** `3.8.0`
-- **Content checksum (sha256):** `3bea4c609aa15f394f66e4fc43e8908621074ba09ed7b2f81de41db30973f7b2`
+- **Declared version:** `3.9.0`
+- **Content checksum (sha256):** `eedd93c468156b379b145cc26b1614e2df414c5a6ca055b9164eaebda9cade6c`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
 
 Domain-driven design and C4 architecture modelling: the DDD and C4 paradigms, bounded-context and aggregate tactics, architecture templates and anti-patterns, and the Architect Alphonso and Paula Patterns profiles.
 
-**Depends on:** [`foundation`](foundation.md) `==3.8.0`, [`refactoring`](refactoring.md) `==3.8.0`, [`writing`](writing.md) `==3.8.0`
+**Depends on:** [`foundation`](foundation.md) `==3.9.0`, [`refactoring`](refactoring.md) `==3.9.0`, [`writing`](writing.md) `==3.9.0`
 
 ## Artifact inventory
 
@@ -43,7 +43,8 @@ Domain-driven design and C4 architecture modelling: the DDD and C4 paradigms, bo
 | `anti_patterns` | 12 |
 | `agent_profiles` | 2 |
 | `drg` | 1 |
-| **Total files** | **40** |
+| `templates` | 1 |
+| **Total files** | **41** |
 
 ### Full listing
 
@@ -129,5 +130,12 @@ Domain-driven design and C4 architecture modelling: the DDD and C4 paradigms, bo
 <summary><code>drg</code> (1)</summary>
 
 - `fragment.yaml`
+
+</details>
+
+<details>
+<summary><code>templates</code> (1)</summary>
+
+- `user-journey-template.md`
 
 </details>

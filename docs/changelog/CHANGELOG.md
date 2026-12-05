@@ -364,6 +364,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✨ Added
 
+- **Persona and user-journey templates restored to the packs** (#363). Three authoring templates
+  that had stayed behind in core's offering, or in the earlier framework, now ship in packs. They
+  are recovered from the originals, not rewritten:
+  - `writing` adds `templates/stakeholder-persona-template.md` (recovered from core, for a
+    stakeholder of a design decision) and `templates/audience-persona-template.md` (the scaffold
+    the finished writing personas were built from, with its elicitation and usage notes).
+  - `architecture` adds `templates/user-journey-template.md` (recovered from core). By operator
+    ruling, it gains two sections no source had: alternative paths and failure conditions, and
+    boundary identifiers (`BND-n`). Both are marked as new in the template.
+  - Graph: `writing-audience-catalog` suggests the audience template; `stakeholder-alignment`
+    suggests the stakeholder template; `analyst-annie` suggests the journey template.
+    `documentation/discover` now scopes `DIRECTIVE_047` and `writing-audience-catalog`;
+    `declare-page-audience` suggests the catalog.
+  - The audiences README no longer claims that an org pack's personas are picked up from their
+    directory: an org pack wires each one with an edge from the catalog.
+  - The writing templates move out of the nested `templates/writing/` folder, so their ids change:
+    `writing/meeting-minutes.md` → `meeting-minutes.md`, and `writing/meeting-discussion-notes.md`
+    → `meeting-discussion-notes.md`. DIRECTIVE_018 treats a renamed artifact as major; the
+    operator ruled this one minor on 2026-12-05, because nothing in these packs or the charter
+    consumes the ids and the charter does not serve templates yet. **Upgrade:** a reference to a
+    meeting template by its old id or path names the new one.
+  - Versions: the members (`foundation`, `writing`, `testing`, `refactoring`, `architecture`,
+    `planning-analysis`) move 3.8.0 → 3.9.0 and `built-in` 5.8.0 → 5.9.0, with its exact pins.
+
 - **Products report their build identity in one shape** (#217; spec-kitty/spec-kitty#2771). The
   foundation pack adds `DIRECTIVE_055` (Build Identity Contract). Every product a team ships
   exposes a `build` object with `version`, `commit_sha` and `build_date` on a structured surface,
