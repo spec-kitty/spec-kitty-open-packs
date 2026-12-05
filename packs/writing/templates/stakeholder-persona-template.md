@@ -1,25 +1,30 @@
 # Stakeholder Persona: {{ name }}
 
 <!--
-  Design Mission Template: Stakeholder Persona
+  Design Template: Stakeholder Persona
   
   Purpose: Full profile of an actor who participates in or is affected by a
   design decision. This is the deep companion to the Actor table in
   user-journey-template.md.
 
-  Provenance (recovered for #363, not rewritten):
+  Provenance (recovered for #363; structure and guidance kept, adaptations
+  listed below):
   - Recovered from spec-kitty core, src/charter/offering/templates/architecture/
     stakeholder-persona-template.md (added e4adfd7c8f, 2026-02-22). That copy
     shipped in no pack.
   - Core's copy merged two templates from the earlier agent-augmented-development
     framework: the architecture PERSONA.md template and the documentation
     audience-persona-template.md.
-  - Companion: architecture pack template user-journey-template.md (its Actor
-    table links here). For a *reader* of prose, use the writing pack's
+  - Adaptations (neutral examples, #274): "Design Mission Template" became
+    "Design Template", and the design mission's Discover and Validate phases
+    became the discovery and validation of the design (no pack ships a design
+    mission).
+  - Companion, when the architecture pack is installed: its template
+    user-journey-template.md (the Actor table links here). For a *reader* of prose, use the writing pack's
     audience-persona-template.md instead: this template is for a *stakeholder of
     a design decision* (see the stakeholder-alignment tactic).
 
-  Adaptations for design mission context:
+  Adaptations for design context:
   - Added "Design Impact" section (how design decisions affect this persona)
   - Added "Decision Authority" to Desiderata (maps to Decision Boundary concept)
   - Retained Behavioral Cues (critical for anticipating design friction)
@@ -27,7 +32,7 @@
   - Added explicit link back to the User Journey actor table
 
   When to create:
-  - During the Discover phase of the design mission
+  - While discovering the design's context and stakeholders
   - When an actor in a user journey needs deeper understanding
   - When stakeholder motivations would change the design direction
 
@@ -110,10 +115,10 @@
 ## Design Impact
 
 <!--
-  Design-mission-specific section. Captures how design decisions affect this
+  Design-specific section. Captures how design decisions affect this
   persona and what they need from the design process.
   
-  This section bridges the persona to the design mission's Validate phase:
+  This section bridges the persona to validating the design:
   "Does this design serve this stakeholder's needs?"
 -->
 

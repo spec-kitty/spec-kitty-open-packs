@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 68952b4f0ef9ead023390d48172b879e38ea86a9f67ddaa5bb09c7a1701e07fa
+manifest_hash: 9d31225525f33a7b5aa6442ddd69ae00c2109af437094ba39b5b1bc3aa3eaac3
 constituents:
 - kind: agent_profile
   id: architect-alphonso
@@ -148,4 +148,4 @@ constituents:
 - kind: template
   id: user-journey-template.md
   path: templates/user-journey-template.md
-  content_hash: 6a66940c5ede1a71b12d4c8ae5c7e6604cd8fd9deb64b25b0494220c543078b2
+  content_hash: 225a3f2141c017309857fe60f800b7e7513751582e2650ece80272ca4093e14e

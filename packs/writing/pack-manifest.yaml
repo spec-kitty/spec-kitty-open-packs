@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 62ee241709ae691ca75897eedb0cc8066deefd64b233a6a8193f6627c443cea5
+manifest_hash: 4edb1e28bf78dfe892e4e61bf3cfcbe4333ac33bbba11657ec1af45b6d6fcae9
 constituents:
 - kind: agent_profile
   id: comms-cleo
@@ -380,7 +380,7 @@ constituents:
 - kind: template
   id: audience-persona-template.md
   path: templates/audience-persona-template.md
-  content_hash: ebb903adc2318e77da54c49a0008081317e51cd377509dfb6731b986d3c72524
+  content_hash: df7811f287ffc31cbaa2dac85b43c8ce402151fdc2c7199de526782998b95e2a
 - kind: template
   id: meeting-discussion-notes.md
   path: templates/meeting-discussion-notes.md
@@ -392,7 +392,7 @@ constituents:
 - kind: template
   id: stakeholder-persona-template.md
   path: templates/stakeholder-persona-template.md
-  content_hash: 555020c8cae40fca9c449bdbc3478865743c584721a3994a6f02605ac5e6fc5a
+  content_hash: 1699647929e04bc1f644475b7d08f42007c3b590fd2fc361938089b62ced3f8e
 - kind: toolguide
   id: common-docs-structural-lint
   path: toolguides/common-docs-structural-lint.toolguide.yaml

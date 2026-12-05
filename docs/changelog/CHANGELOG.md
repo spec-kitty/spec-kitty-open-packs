@@ -373,6 +373,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `architecture` adds `templates/user-journey-template.md` (recovered from core). By operator
     ruling, it gains two sections no source had: alternative paths and failure conditions, and
     boundary identifiers (`BND-n`). Both are marked as new in the template.
+  - Each template lists its provenance and adaptations. The core-specific examples (CLI / SaaS,
+    EventBridge, the "design mission") are neutralised (#274).
+  - The step prose follows: `writing-audience-catalog` step 3 points a new persona at the audience
+    template, and `stakeholder-alignment`'s last step points a decisive stakeholder at the
+    stakeholder template.
   - Graph: `writing-audience-catalog` suggests the audience template; `stakeholder-alignment`
     suggests the stakeholder template; `analyst-annie` suggests the journey template.
     `documentation/discover` now scopes `DIRECTIVE_047` and `writing-audience-catalog`;
