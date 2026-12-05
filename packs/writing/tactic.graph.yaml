@@ -111,6 +111,14 @@ edges:
   target: asset:writing-audience-software-engineer
   relation: suggests
   when: The reader is a software or platform engineer; see assets/audiences/README.md.
+- source: tactic:writing-audience-catalog
+  target: template:audience-persona-template.md
+  relation: suggests
+  when: No persona in the library fits and the gap is likely to recur, so a new reusable persona is authored.
+- source: tactic:stakeholder-alignment
+  target: template:stakeholder-persona-template.md
+  relation: suggests
+  when: One stakeholder's motivations would change the design direction and need a full profile, not just a row in the stakeholder map.
 - source: foundation::tactic:adr-drafting-workflow
   target: styleguide:research-citation-discipline
   relation: suggests

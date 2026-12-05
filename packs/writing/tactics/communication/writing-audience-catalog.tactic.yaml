@@ -12,7 +12,7 @@ steps:
     Compare the task's stated or implied reader against each candidate persona's Overview and Core Motivations sections. Prefer the closest existing match over a generic, undefined "user" placeholder.
 - title: Flag genuine gaps
   description: |
-    If no default persona fits, say so explicitly rather than writing for an undefined audience. Author a new persona following the `Persona: [Role Title]` shape used by the existing library only when the gap is likely to recur; a one-off audience does not warrant a new library entry — keep it local to the task instead.
+    If no default persona fits, say so explicitly rather than writing for an undefined audience. Author a new persona following the `Persona: [Role Title]` shape used by the existing library only when the gap is likely to recur, starting from the audience-persona template (`templates/audience-persona-template.md`), which carries that shape and the elicitation steps; a one-off audience does not warrant a new library entry — keep it local to the task instead.
 - title: Cite the persona in the output
   description: |
     Name the selected persona explicitly in the produced artifact (heading, front-matter, or inline note) so reviewers can validate tone, depth, and structure choices against that persona's desiderata.

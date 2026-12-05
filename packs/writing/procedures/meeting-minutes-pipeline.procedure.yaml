@@ -43,9 +43,9 @@ steps:
     The attribution check is a hard gate whenever any action exists. If it fails, present the list of unattributed actions in the same originating chat. The user must either provide the missing owner names or confirm the actions should be removed. Do not render, return final minutes, or publish while any action remains unowned.
 - title: Render Markdown, validate the rendered document, then post
   description: |
-    Render the pre-validated minutes using the template that matches the selected format, as the canonical scaffold, per the meeting-minutes-format styleguide: - DECISION MINUTES → templates/writing/meeting-minutes.md, titled
+    Render the pre-validated minutes using the template that matches the selected format, as the canonical scaffold, per the meeting-minutes-format styleguide: - DECISION MINUTES → templates/meeting-minutes.md, titled
       "{Meeting Name} — Minutes".
-    - DISCUSSION NOTES → templates/writing/meeting-discussion-notes.md,
+    - DISCUSSION NOTES → templates/meeting-discussion-notes.md,
       titled "{Meeting Name} — Discussion Notes".
 
     After rendering and before posting, validate the actual Markdown against that styleguide for the selected format: - Decision minutes: title "{Meeting Name} — Minutes"; sections in order

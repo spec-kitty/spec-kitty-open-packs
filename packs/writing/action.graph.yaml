@@ -100,6 +100,12 @@ edges:
   target: tactic:stakeholder-alignment
   relation: scope
 - source: action:documentation/discover
+  target: directive:DIRECTIVE_047
+  relation: scope
+- source: action:documentation/discover
+  target: tactic:writing-audience-catalog
+  relation: scope
+- source: action:documentation/discover
   target: template:documentation/documentation-spec-template.md
   relation: instantiates
 - source: action:documentation/discover

@@ -131,6 +131,9 @@ nodes:
 - id: glossary-template
   kind: templates
   title: Glossary Template
+- id: user-journey-template.md
+  kind: templates
+  title: User Journey Template
 - id: direct-object-references
   kind: anti_patterns
   title: Direct Object References
@@ -150,6 +153,10 @@ nodes:
   kind: anti_patterns
   title: Transaction Spanning
 edges:
+- source: foundation::agent_profile:analyst-annie
+  target: template:user-journey-template.md
+  relation: suggests
+  reason: Analyst Annie's user-journey-mapping capability names user-journey.md as an output; this template is its scaffold (actors, phases, alternative paths and failure conditions, boundaries, required events, acceptance scenarios).
 - source: writing::action:documentation/design
   target: template:c4-component-mermaid-template
   relation: instantiates
