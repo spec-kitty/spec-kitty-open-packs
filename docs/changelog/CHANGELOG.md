@@ -364,7 +364,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✨ Added
 
-- **Persona and user-journey templates restored to the packs** (#363). Three authoring templates
+- **Persona and user-journey templates restored to the packs** (#364; #363). Three authoring templates
   that had stayed behind in core's offering, or in the earlier framework, now ship in packs. They
   are recovered from the originals, not rewritten:
   - `writing` adds `templates/stakeholder-persona-template.md` (recovered from core, for a
