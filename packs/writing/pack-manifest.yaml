@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 1677604368979b8b800eaa54ee31e58fc4de8afcdf5bb1f8347876e308af73c9
+manifest_hash: 4edb1e28bf78dfe892e4e61bf3cfcbe4333ac33bbba11657ec1af45b6d6fcae9
 constituents:
 - kind: agent_profile
   id: comms-cleo
@@ -292,7 +292,7 @@ constituents:
 - kind: procedure
   id: meeting-minutes-pipeline
   path: procedures/meeting-minutes-pipeline.procedure.yaml
-  content_hash: c22695978745ce535e9dedbb94b8080bb132aaa6a3941a603b9b1b659a46ca77
+  content_hash: 2cae23b2c81932b3220d21176b6aa97bfaf5b788e09c908f5874f33f32528dd5
 - kind: procedure
   id: minutes-self-sufficiency-check
   path: procedures/minutes-self-sufficiency-check.procedure.yaml
@@ -320,7 +320,7 @@ constituents:
 - kind: styleguide
   id: meeting-minutes-format
   path: styleguides/meeting-minutes-format.styleguide.yaml
-  content_hash: fadadffba53b291a296dba90d140cabbbde60015164dac9f469ef1b331221d24
+  content_hash: db4531c310ea0baf5f65742abe0e75077f7bcf834b9bfeba0586978601db365d
 - kind: styleguide
   id: plain-language
   path: styleguides/plain-language.styleguide.yaml
@@ -372,19 +372,27 @@ constituents:
 - kind: tactic
   id: stakeholder-alignment
   path: tactics/communication/stakeholder-alignment.tactic.yaml
-  content_hash: 67927f79f442532145c5c1d86221461862640f0dc0bd4ae8517bafaf04c669a8
+  content_hash: e1135435428704eed5a2cb1c02da192eeb9eed38fc117ceb7566836df2fc5c01
 - kind: tactic
   id: writing-audience-catalog
   path: tactics/communication/writing-audience-catalog.tactic.yaml
-  content_hash: a743c52530e6d2487d0d269027cac7093d79f739f65b5e9583de115769b6aedc
+  content_hash: 91fd58dccc7bd4c3fea47de3ed6ede489a7cd5563ddb33b2ac38e664a985455d
 - kind: template
-  id: writing/meeting-discussion-notes.md
-  path: templates/writing/meeting-discussion-notes.md
+  id: audience-persona-template.md
+  path: templates/audience-persona-template.md
+  content_hash: df7811f287ffc31cbaa2dac85b43c8ce402151fdc2c7199de526782998b95e2a
+- kind: template
+  id: meeting-discussion-notes.md
+  path: templates/meeting-discussion-notes.md
   content_hash: 1236a67f21f1e4f4f17af147141944800e8c8fd879aba59a290c6377b9e9bf6e
 - kind: template
-  id: writing/meeting-minutes.md
-  path: templates/writing/meeting-minutes.md
+  id: meeting-minutes.md
+  path: templates/meeting-minutes.md
   content_hash: 2478adfd6fb03126d57a999de9887330052d45e601b028ef34f03cbe7ae51a02
+- kind: template
+  id: stakeholder-persona-template.md
+  path: templates/stakeholder-persona-template.md
+  content_hash: 1699647929e04bc1f644475b7d08f42007c3b590fd2fc361938089b62ced3f8e
 - kind: toolguide
   id: common-docs-structural-lint
   path: toolguides/common-docs-structural-lint.toolguide.yaml

@@ -6,7 +6,7 @@ principles:
 - name: Two output formats
   description: Two output formats. This styleguide governs both minutes formats the Minutes Mahad agent can produce, and the agent asks the user which one to use before agenda resolution or extraction (see meeting-minutes-pipeline, step "Select minutes format").
 - name: Companion templates
-  description: Companion templates. Decision minutes use meeting-minutes (templates/writing/meeting-minutes.md); discussion notes use meeting-discussion-notes (templates/writing/meeting-discussion-notes.md).
+  description: Companion templates. Decision minutes use meeting-minutes (templates/meeting-minutes.md); discussion notes use meeting-discussion-notes (templates/meeting-discussion-notes.md).
 - name: 'Decision minutes: document title'
   description: 'Decision minutes: Document title uses the pattern "{Meeting Name} — Minutes" (em-dash, not hyphen).'
 - name: 'Decision minutes: fixed section order'
@@ -67,7 +67,7 @@ patterns:
 - name: Two output formats
   description: Two output formats. This styleguide governs both minutes formats the Minutes Mahad agent can produce, and the agent asks the user which one to use before agenda resolution or extraction (see meeting-minutes-pipeline, step "Select minutes format"). Format 1 — DECISION MINUTES — is the executive record for decision- and action-oriented meetings (Attendance / Minutes table / Action Items; action attribution is checked). Format 2 — DISCUSSION NOTES — is a stand-alone briefing for discussion-oriented meetings (Attendance / Topics Discussed / optional Action Items). The shared principles below (title suffix, em-dash, stand-alone readability, no invented content) apply to both; the format-specific principles are labelled "Decision minutes:" or "Discussion notes:".
 - name: Companion templates
-  description: Companion templates. Decision minutes use meeting-minutes (templates/writing/meeting-minutes.md); discussion notes use meeting-discussion-notes (templates/writing/meeting-discussion-notes.md). Use the template matching the selected format as the canonical Markdown scaffold for the originating chat response (and when manually authoring or reviewing minutes). The same validated Markdown is reused if the user later requests optional wiki publication. Each template is pre-structured to match this styleguide's section order and layout for its format.
+  description: Companion templates. Decision minutes use meeting-minutes (templates/meeting-minutes.md); discussion notes use meeting-discussion-notes (templates/meeting-discussion-notes.md). Use the template matching the selected format as the canonical Markdown scaffold for the originating chat response (and when manually authoring or reviewing minutes). The same validated Markdown is reused if the user later requests optional wiki publication. Each template is pre-structured to match this styleguide's section order and layout for its format.
 - name: 'Decision minutes: document title'
   description: 'Decision minutes: Document title uses the pattern "{Meeting Name} — Minutes" (em-dash, not hyphen). The suffix " — Minutes" is always appended so the response is identifiable in the originating chat, and so an optionally published wiki page is identifiable in search and parent-page task roll-ups, without opening the transcript.'
 - name: 'Decision minutes: fixed section order'

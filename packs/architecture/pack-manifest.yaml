@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 18874523800b574547ba27de485a2d7fe3ad344c8d35777be470b73f2c838aaa
+manifest_hash: 9d31225525f33a7b5aa6442ddd69ae00c2109af437094ba39b5b1bc3aa3eaac3
 constituents:
 - kind: agent_profile
   id: architect-alphonso
@@ -145,3 +145,7 @@ constituents:
   id: reference-architectural-patterns
   path: tactics/architecture/reference-architectural-patterns.tactic.yaml
   content_hash: 2f2b8a865d5e67f8b7dc980f9458c19f1b61637f4ffd6628e1744ee0258bec65
+- kind: template
+  id: user-journey-template.md
+  path: templates/user-journey-template.md
+  content_hash: 225a3f2141c017309857fe60f800b7e7513751582e2650ece80272ca4093e14e

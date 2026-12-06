@@ -8,4 +8,10 @@ nodes:
 - urn: template:documentation/documentation-spec-template.md
   kind: template
   label: documentation/documentation-spec-template.md
+- urn: template:audience-persona-template.md
+  kind: template
+  label: audience-persona-template.md
+- urn: template:stakeholder-persona-template.md
+  kind: template
+  label: stakeholder-persona-template.md
 edges: []
