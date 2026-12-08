@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 233c6ddc1001e09f1cc842702216efe7bfc0d804fc2b3e02d5b8450256b8f47a
+manifest_hash: 9c670458d41711df5c542d2bb0ed40f86af291ac7697e228a41743ba50493b28
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -540,7 +540,7 @@ constituents:
 - kind: procedure
   id: test-first-cycle
   path: procedures/test-first-cycle.procedure.yaml
-  content_hash: 25991b14fb92a089b178cbcbfa558d1bf678e3393dbc620bdd64fa93b4df5771
+  content_hash: e290c1312e1841436c1d603c2c5ce020703f7dc10483f341fca681dc34de0422
 - kind: procedure
   id: tidy-first-campsite-clean
   path: procedures/tidy-first-campsite-clean.procedure.yaml
@@ -784,7 +784,7 @@ constituents:
 - kind: tactic
   id: delete-the-assertion-not-the-test
   path: tactics/testing/delete-the-assertion-not-the-test.tactic.yaml
-  content_hash: 8cc8fb2f1d5d7f13713910bb63a5e2a8ce08add63db0d70d86a2fc3838da82cf
+  content_hash: 44a7d965b61d397934205b69cd86a2069f7c4b024d296c92d0aef1beeb7b0fc3
 - kind: tactic
   id: function-over-form-testing
   path: tactics/testing/function-over-form-testing.tactic.yaml

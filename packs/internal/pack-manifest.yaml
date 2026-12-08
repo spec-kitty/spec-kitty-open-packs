@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 71140176040ae7d4e379781ca6cb3cf9be8f9bd86594b444c56b9541cde85c83
+manifest_hash: 056bb0b94ab801b338c215c6ca1e5e79bde11709f9a715e8b649249b3552527e
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -336,7 +336,7 @@ constituents:
 - kind: procedure
   id: mission-wrap-up-sequence
   path: procedures/mission-wrap-up-sequence.procedure.yaml
-  content_hash: d20d91e790df921d3d5a065b3c1fc42701247d580c9b2a43d0c3ac206010053f
+  content_hash: f43c4b293629cd16c4302c8f5436678df74885c22bfe90d0e9a3b1f4e7d2d0e4
 - kind: procedure
   id: operator-signal-emission
   path: procedures/operator-signal-emission.procedure.yaml
@@ -432,7 +432,7 @@ constituents:
 - kind: tactic
   id: spec-kitty-ci-workflow-evidence-exemplar
   path: tactics/spec-kitty-ci-workflow-evidence-exemplar.tactic.yaml
-  content_hash: e926ff7367dd146f83f206dbd924fcbefb11d7066d129cff1f597d4e9b7e4b23
+  content_hash: cff662d63d75222230899a41819c84e133b1fe81828ef33b83a3d8461dd9bb9d
 - kind: tactic
   id: spec-kitty-gate-non-vacuity-exemplar
   path: tactics/spec-kitty-gate-non-vacuity-exemplar.tactic.yaml
