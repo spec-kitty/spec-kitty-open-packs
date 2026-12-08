@@ -535,6 +535,10 @@ edges:
   target: directive:DIRECTIVE_044
   relation: suggests
   reason: Canonical sources holds the single authoritative representation of a rule.
+- source: directive:DIRECTIVE_056
+  target: directive:DIRECTIVE_054
+  relation: suggests
+  reason: Mock only at the responsibility boundary holds the rule that tests run owned collaborators for real.
 - source: directive:DISCIPLINED_REFACTORING
   target: procedure:disciplined-refactoring-cycle
   relation: requires
