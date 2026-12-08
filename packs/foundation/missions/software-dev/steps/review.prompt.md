@@ -217,7 +217,7 @@ item blocks approval.
     once its evidence is recorded. The evidence for configuration and glue work
     is a real run or an existing gate (DIRECTIVE_034; the long-term-value
     question in tactic `acceptance-criteria-non-vacuity`). Configuration that
-    encodes security or permission policy is exempt; it takes red-first or a
+    encodes security or permission policy is exempt; it takes a test that fails on a violating variant or a
     repository-wide policy check with a recorded red (DIRECTIVE_034; item 5 of
     4b below).
 
@@ -250,7 +250,7 @@ for each:
    owned by DIRECTIVE_034).
 5. **Policy check covers the change**: for each security or permission
    configuration row in this WP's `requirement_refs` that takes a policy check
-   instead of a failing-first test (labelled `[build]` for a new check or
+   instead of a test that fails on a violating variant (labelled `[build]` for a new check or
    `[folded]` naming an existing one), the check is named and a recorded red
    shows it failing on a variant of the changed configuration that violates the
    policy. A named check with no recorded red, or one that would stay green on

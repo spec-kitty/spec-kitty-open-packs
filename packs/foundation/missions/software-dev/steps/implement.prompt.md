@@ -352,7 +352,7 @@ draft PR:
 
 The recorded run in `workflow-evidence.md` is the `[evidenced-by-run]` evidence
 for the workflow's shape; do not add tests that restate the workflow YAML. Logic
-the workflow calls (scripts, routers, gates) still gets red-first tests.
+the workflow calls (scripts, routers, gates) still gets tests shown to detect its failure (DIRECTIVE_034).
 
 The reviewer will then use `/spk-charter-profile-load` with the reviewer profile and apply
 its self-review gates automatically.
