@@ -13,6 +13,9 @@ steps:
   examples:
   - 'Wrong: same Claude session implements WP04 then immediately loads reviewer-renata and reviews WP04.'
   - 'Correct: implementation session moves WP04 to for_review; a separate session or context loads reviewer-renata.'
+- title: State the review's actual independence
+  description: |
+    A separate session separates working context, not judgement: a reviewer running the same model on the same briefing can share the implementer's blind spots. When reporting a review, name who ran it (model, profile, session, human or agent) and what it was independent of; do not call it independent unqualified (DIRECTIVE_056).
 - title: Switch the WP's role in the frontmatter before handoff
   description: |
     Before moving a WP to for_review, set role to reviewer in the WP prompt frontmatter and clear any agent_profile override, so the reviewing agent selects a reviewer profile and loads the right governance context. Before moving a WP back to in_progress after a rejection, set role back to implementer. Name the role, never a profile id: which profile fills the role is the preset's choice.

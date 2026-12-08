@@ -10,7 +10,7 @@ patterns:
   description: |
     Load-bearing state, orchestration, and runtime logic: src/specify_cli/status/, src/specify_cli/consolidation/, src/specify_cli/core/, src/mission_runtime/, src/runtime/, src/charter/offering/drg/.
   good_example: |
-    # src/specify_cli/status/reducer.py: >=85% line coverage for new code,
+    # src/specify_cli/status/reducer.py: new behaviour verified by tests,
     # mypy --strict clean, ruff clean, complexity <= 15.
 - name: Glue tier packages
   description: |
