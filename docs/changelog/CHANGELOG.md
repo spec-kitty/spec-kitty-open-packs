@@ -375,10 +375,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ruling, 2026-12-08) and the text is amended:
   - `DIRECTIVE_034` and `DIRECTIVE_041` no longer mandate red-first: behaviour with a lasting regression
     risk ships with a test shown to detect its failure, test-first where it gives useful feedback, and the
-    actual development sequence is reported, never manufactured. `reviewer-renata` follows.
+    actual development sequence is reported, never manufactured; the justified-exception route stays.
+    `reviewer-renata` follows.
   - `DIRECTIVE_030`, the `quality-gate-verification` tactic and the internal `tiered-standards` and
     `spec-kitty-package-tiers` styleguides drop coverage targets as acceptance criteria; a coverage gate a
-    repository configures as a check still passes.
+    repository makes mandatory, by a check or in its charter or policy, is still met.
   - `DIRECTIVE_046` and the `reviewer-implementer-role-separation` tactic require a review's actual
     independence to be stated, never "independent" unqualified. Every review obligation stays.
   - `DIRECTIVE_029` narrows to unattended automation without a provisioned signing key, and its

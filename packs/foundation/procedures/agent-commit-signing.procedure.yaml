@@ -6,7 +6,7 @@ description: |
 entry_condition: |
   An agent or automation is about to create a commit in a local, CI, worktree, or ephemeral environment.
 exit_condition: |
-  The commit exists; an unattended run without a provisioned key created it with signing disabled, an environment that provisions signing signed it, and any case needing a human-signed commit is documented.
+  The commit exists, either created with signing disabled by an unattended run without a provisioned key or signed by an environment that provisions signing, and any case needing a human-signed commit is documented.
 steps:
 - title: Commit with signing disabled in unattended automation
   description: |
