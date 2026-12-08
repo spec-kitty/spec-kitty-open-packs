@@ -27,9 +27,9 @@ steps:
 - title: Prove workflow shape with a real run
   description: |
     For the workflow's shape, push to a draft pull request and record the first successful run on a real runner in `workflow-evidence.md`, as the implement step's workflow-evidence rule requires. A green run of the job is the evidence; no test restates the job's configuration.
-- title: Write red-first tests for the scripts the workflow calls
+- title: Ship tests shown to detect failure for the scripts the workflow calls
   description: |
-    The scripts a workflow calls, such as the router gate, are product logic with a lasting regression risk. Write their tests red-first through the script's main entry point, with real inputs.
+    The scripts a workflow calls, such as the router gate, are product logic with a lasting regression risk. Write their tests through the script's main entry point, with real inputs, and show each fails when the behaviour is broken (DIRECTIVE_034), first where that gives useful feedback.
 - title: Express permission and secret policy as one repository-wide check
   description: |
     The invariant "no automated trigger, no secrets, read-only permissions" is better expressed as one general workflow-policy check over every workflow than as a pin in each workflow's own test module. A new workflow is then covered without a new test, and the policy cannot drift file by file.
