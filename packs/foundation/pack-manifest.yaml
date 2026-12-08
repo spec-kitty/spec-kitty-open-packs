@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: c160ca4ba86164652f023a8ce3e8677eb0efb62edf877b8d405fbcf77051416f
+manifest_hash: 6e06423fdf2bea9d41f867ece60f9e2df895ac50de0e5945beb0e763a5d371bb
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -20,7 +20,7 @@ constituents:
 - kind: agent_profile
   id: reviewer-renata
   path: agent_profiles/reviewer-renata.agent.yaml
-  content_hash: 32bf03578b2323c1e13dc16e8b22958ddfc71b443d57179969cddeaae69a38c1
+  content_hash: fa4e0ca2ee3151ce0fc5ab4b99ae3d435859d3d14269778e9540f67235b93e4b
 - kind: anti_pattern
   id: assert-on-internal-field-values
   path: anti_patterns/assert-on-internal-field-values.anti-pattern.yaml
@@ -180,11 +180,11 @@ constituents:
 - kind: directive
   id: DIRECTIVE_029
   path: directives/029-agent-commit-signing-policy.directive.yaml
-  content_hash: d036593c8d2965333c42788f27b88c6b3126521a25f140c37d821e8f2a5a7e9b
+  content_hash: e4d3908dd643118a61888e635ac04b6d6a152b780209751e6b7f0a446617369c
 - kind: directive
   id: DIRECTIVE_030
   path: directives/030-test-and-typecheck-quality-gate.directive.yaml
-  content_hash: 6bbc9084feacefee88917bcc498b28e31dac0298ac3e1bb100086db6e2007034
+  content_hash: faa7902d3d62ec08920cb8be7656ab66b19305932f25412ddf478297ca9ee9fe
 - kind: directive
   id: DIRECTIVE_031
   path: directives/031-context-aware-design.directive.yaml
@@ -200,7 +200,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_034
   path: directives/034-test-first-development.directive.yaml
-  content_hash: a60ac7137c3a3ba54da45a732a3937aca2f70ec2913ea3edfce3008e6fd32101
+  content_hash: d737fcc676151f5f363e29dcd1cf00bbb6f68fee32bd73c536733c3f4270352e
 - kind: directive
   id: DIRECTIVE_035
   path: directives/035-bulk-edit-occurrence-classification.directive.yaml
@@ -224,7 +224,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_041
   path: directives/041-tests-as-scaffold-not-friction.directive.yaml
-  content_hash: 7da8e62fd292451b109943353d14946235206197096979784f041af98c493339
+  content_hash: be951edfb5869025bcc674ed1394a37dc250458ccf3718d7680c2d0af76dc9c5
 - kind: directive
   id: DIRECTIVE_043
   path: directives/043-close-defect-class-by-construction.directive.yaml
@@ -240,7 +240,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_046
   path: directives/046-readable-consistent-prs.directive.yaml
-  content_hash: 487a9b0c7fab74d39062351e327f020b47f190e7f44204358d0c8eb5ed2d72dd
+  content_hash: 80ebede556bde71b7866082ced02f258c88a896ab25aab0ddb42559cb53a243c
 - kind: directive
   id: DIRECTIVE_048
   path: directives/048-version-governance.directive.yaml
@@ -273,6 +273,10 @@ constituents:
   id: DIRECTIVE_055
   path: directives/055-build-identity-contract.directive.yaml
   content_hash: b04f8c8b4635f2a8aa5285c6ea03ecc9be5af42bef153df76625d43cb18c0344
+- kind: directive
+  id: DIRECTIVE_056
+  path: directives/056-purpose-before-proxy.directive.yaml
+  content_hash: 400c0ab7e4107a68d9a5d4364a303e089f30d53e8106b8b37d487217433e1247
 - kind: directive
   id: DISCIPLINED_REFACTORING
   path: directives/disciplined-refactoring.directive.yaml
@@ -396,7 +400,7 @@ constituents:
 - kind: procedure
   id: agent-commit-signing
   path: procedures/agent-commit-signing.procedure.yaml
-  content_hash: 2c646aa501c62d40e6c1d9982e8a4f35fcddefecdd0226ddd475ac1119a78396
+  content_hash: b7cdc5936a45dfc27231b2b371f19dc02ea3e068463f2a3acd566633bbdb7249
 - kind: procedure
   id: agent-self-declaration
   path: procedures/agent-self-declaration.procedure.yaml
@@ -748,7 +752,7 @@ constituents:
 - kind: tactic
   id: reviewer-implementer-role-separation
   path: tactics/reviewer-implementer-role-separation.tactic.yaml
-  content_hash: a9393dec3a2e3d665a56a93c7acf0210c798992b00330d45f112ae106092205e
+  content_hash: cfeb97a1adee522afe3a944da9681d759e061db17036434639fbbbeb7b2fa2b2
 - kind: tactic
   id: secure-design-checklist
   path: tactics/secure-design-checklist.tactic.yaml
@@ -788,7 +792,7 @@ constituents:
 - kind: tactic
   id: quality-gate-verification
   path: tactics/testing/quality-gate-verification.tactic.yaml
-  content_hash: de5c1721722a1013e6e0259d55a73fe7a2ebfb0f78023b9b9be44e710b6a8e21
+  content_hash: 06af9834e51cd6451223d1ab64c2d837f72598337cd48f71a665d6eaa505fc7d
 - kind: tactic
   id: tdd-red-green-refactor
   path: tactics/testing/tdd-red-green-refactor.tactic.yaml
@@ -824,7 +828,7 @@ constituents:
 - kind: toolguide
   id: git-agent-commit-signing
   path: toolguides/git-agent-commit-signing.toolguide.yaml
-  content_hash: 314fcf73b3abe9bf4e5026ad1b7446085430b25ab4c0469f1e7cde9d5d81526e
+  content_hash: b6a2ac028736e2374f66ba197d966d38e1fc579f000d1eb4ffcdf3b1443868fa
 - kind: toolguide
   id: git-worktree-pr-workflow
   path: toolguides/git-worktree-pr-workflow.toolguide.yaml

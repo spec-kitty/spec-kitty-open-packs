@@ -2,7 +2,7 @@
 title: Changelog
 description: Canonical changelog for the Spec Kitty Open Packs repository, following Keep a Changelog and Semantic Versioning.
 doc_status: wip
-updated: '2026-12-01'
+updated: '2026-12-08'
 ---
 # Changelog
 
@@ -363,6 +363,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (see Changed).
 
 ### ✨ Added
+
+- **Purpose before proxy** (#365). The foundation pack adds `DIRECTIVE_056` (Purpose Before Proxy,
+  `required`): engineering practices serve outcomes, and observable adherence is not a substitute for
+  them. Verify behaviour and contracts rather than indicators, use test-first where it helps, report
+  the actual sequence and evidence, add no enforcement merely because an expectation exists, prefer one
+  authoritative home for a rule, and state a review's actual independence. Mandatory checks, integrity
+  protections and release requirements stay in force. The internal pack adds the tactic
+  `spec-kitty-purpose-before-proxy`, the core team's how-we-apply note, which `refines` the directive
+  without restating it. Where earlier doctrine contradicted the directive, the directive wins (operator
+  ruling, 2026-12-08) and the text is amended:
+  - `DIRECTIVE_034` and `DIRECTIVE_041` no longer mandate red-first: behaviour with a lasting regression
+    risk ships with a test shown to detect its failure, test-first where it gives useful feedback, and the
+    actual development sequence is reported, never manufactured. `reviewer-renata` follows.
+  - `DIRECTIVE_030`, the `quality-gate-verification` tactic and the internal `tiered-standards` and
+    `spec-kitty-package-tiers` styleguides drop coverage targets as acceptance criteria; a coverage gate a
+    repository configures as a check still passes.
+  - `DIRECTIVE_046` and the `reviewer-implementer-role-separation` tactic require a review's actual
+    independence to be stated, never "independent" unqualified. Every review obligation stays.
+  - `DIRECTIVE_029` narrows to unattended automation without a provisioned signing key, and its
+    validation criteria judge the outcome rather than a statement in guidance; an environment that signs
+    commits signs them. Its procedure and toolguide follow.
+  - **Versions** (DIRECTIVE_018, minor). No id is removed or renamed. The lockstep set (`foundation`,
+    `writing`, `testing`, `refactoring`, `architecture`, `planning-analysis`) moves 3.9.0 → 3.10.0 and
+    `built-in` 5.9.0 → 5.10.0 with its exact pins; `internal` 4.6.0 → 4.7.0 and requires `foundation`
+    `>=3.10,<4`, which holds `DIRECTIVE_056`. **What to do:** nothing in your packs; agents or automation
+    that cited the red-first or coverage-target wording should follow the amended text.
 
 - **Persona and user-journey templates restored to the packs** (#364; #363). Three authoring templates
   that had stayed behind in core's offering, or in the earlier framework, now ship in packs. They

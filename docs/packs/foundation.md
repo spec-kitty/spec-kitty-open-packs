@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/foundation`
 - **Pack level:** `built-in`
 - **Declared version:** `3.9.0`
-- **Content checksum (sha256):** `8f1e0d5a3d2fc8a285ff55b5ae671c025e10af898bcee4d9084a40a05de25967`
+- **Content checksum (sha256):** `6a8a7812d8a379c592162f2c350b395dd700f45fa16abdf1076c080ac58376bf`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -39,7 +39,7 @@ glossary.
 
 | Kind | Count |
 | --- | --- |
-| `directives` | 34 |
+| `directives` | 35 |
 | `tactics` | 63 |
 | `styleguides` | 1 |
 | `toolguides` | 12 |
@@ -53,12 +53,12 @@ glossary.
 | `lifecycles` | 1 |
 | `missions` | 60 |
 | `routing_catalogs` | 1 |
-| **Total files** | **278** |
+| **Total files** | **279** |
 
 ### Full listing
 
 <details>
-<summary><code>directives</code> (34)</summary>
+<summary><code>directives</code> (35)</summary>
 
 - `001-architectural-integrity-standard.directive.yaml`
 - `003-decision-documentation-requirement.directive.yaml`
@@ -91,6 +91,7 @@ glossary.
 - `053-choose-op-or-mission-before-starting.directive.yaml`
 - `054-mock-only-at-the-responsibility-boundary.directive.yaml`
 - `055-build-identity-contract.directive.yaml`
+- `056-purpose-before-proxy.directive.yaml`
 - `disciplined-refactoring.directive.yaml`
 - `reconcile-change-scope-tensions.directive.yaml`
 - `red-main-release-discipline.directive.yaml`

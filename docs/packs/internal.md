@@ -21,8 +21,8 @@ generated:
 
 - **Pack directory:** `packs/internal`
 - **Pack level:** `org`
-- **Declared version:** `4.6.0`
-- **Content checksum (sha256):** `e9aff9ff5ef68a4b1e8c06e07a2b5d3c14e9b9fb959244e75b573b593b92c7fb`
+- **Declared version:** `4.7.0`
+- **Content checksum (sha256):** `713ae7e094f44bc86119499783b29ef87087eec68e393b479c74eb8330f49e02`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -33,14 +33,14 @@ It is loaded as an **org-tier** pack (registered in `.kittify/config.yaml` under
 `charter_packs.org.packs`), overlaying the public `packs/built-in/` product doctrine. It is never shipped to consumers:
 maintainer-only doctrine must not be force-shipped on the wheel.
 
-**Depends on:** [`foundation`](foundation.md) `>=3.7,<4`, [`planning-analysis`](planning-analysis.md) `>=3.8,<4`, [`refactoring`](refactoring.md) `>=2.0,<4`, [`testing`](testing.md) `>=3.8,<4`, [`writing`](writing.md) `>=3.8,<4`
+**Depends on:** [`foundation`](foundation.md) `>=3.9,<4`, [`planning-analysis`](planning-analysis.md) `>=3.8,<4`, [`refactoring`](refactoring.md) `>=2.0,<4`, [`testing`](testing.md) `>=3.8,<4`, [`writing`](writing.md) `>=3.8,<4`
 
 ## Artifact inventory
 
 | Kind | Count |
 | --- | --- |
 | `directives` | 6 |
-| `tactics` | 6 |
+| `tactics` | 7 |
 | `styleguides` | 7 |
 | `toolguides` | 6 |
 | `procedures` | 19 |
@@ -50,7 +50,7 @@ maintainer-only doctrine must not be force-shipped on the wheel.
 | `drg` | 1 |
 | `presets` | 1 |
 | `skills` | 10 |
-| **Total files** | **139** |
+| **Total files** | **140** |
 
 ### Full listing
 
@@ -67,12 +67,13 @@ maintainer-only doctrine must not be force-shipped on the wheel.
 </details>
 
 <details>
-<summary><code>tactics</code> (6)</summary>
+<summary><code>tactics</code> (7)</summary>
 
 - `branded-deliverable.tactic.yaml`
 - `spec-kitty-ci-workflow-evidence-exemplar.tactic.yaml`
 - `spec-kitty-gate-non-vacuity-exemplar.tactic.yaml`
 - `spec-kitty-mock-boundary-exemplar.tactic.yaml`
+- `spec-kitty-purpose-before-proxy.tactic.yaml`
 - `spec-kitty-ratchet-cost.tactic.yaml`
 - `tracker-backlog-iterative-deepening.tactic.yaml`
 

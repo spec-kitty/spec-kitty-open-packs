@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 441e3a0a167b868cffee58afbfb2bcfa3d3e79c012c6d2484a1ce6c62aecd8a3
+manifest_hash: 737963df74ffa066dc969c713a691884598ef4b7968914e3230b748c80789607
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -416,7 +416,7 @@ constituents:
 - kind: styleguide
   id: spec-kitty-package-tiers
   path: styleguides/spec-kitty-package-tiers.styleguide.yaml
-  content_hash: d6cadb7817944d14795b4b288239ba0e7da593685845962ba42b33380a571435
+  content_hash: 22897e5ff8a93eca715f9d182f199b18fc8e08ef396bfe50b681e8ba2185aa75
 - kind: styleguide
   id: spec-kitty-tracker-labels
   path: styleguides/spec-kitty-tracker-labels.styleguide.yaml
@@ -424,7 +424,7 @@ constituents:
 - kind: styleguide
   id: tiered-standards
   path: styleguides/tiered-standards.styleguide.yaml
-  content_hash: 61ecb0d9c19be664f55c84752b0473d40bf7e3902de4d9170bd1bb0d5f6f2d79
+  content_hash: 2f39061c1675f8465a348c6168fcbf0f1361cb3ef4a9fbf2efe802a009f39a4d
 - kind: tactic
   id: branded-deliverable
   path: tactics/branded-deliverable.tactic.yaml
@@ -441,6 +441,10 @@ constituents:
   id: spec-kitty-mock-boundary-exemplar
   path: tactics/spec-kitty-mock-boundary-exemplar.tactic.yaml
   content_hash: f222e0c0ab739aeda084944d0d8666fa355b381815ef0e3c82be5739a324b4f3
+- kind: tactic
+  id: spec-kitty-purpose-before-proxy
+  path: tactics/spec-kitty-purpose-before-proxy.tactic.yaml
+  content_hash: b165067d13331e035b479e4efdf2412ce71199300c85971c4aefe6370be554e4
 - kind: tactic
   id: spec-kitty-ratchet-cost
   path: tactics/spec-kitty-ratchet-cost.tactic.yaml
