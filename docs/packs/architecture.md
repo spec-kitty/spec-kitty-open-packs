@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/architecture`
 - **Pack level:** `built-in`
 - **Declared version:** `3.9.0`
-- **Content checksum (sha256):** `8ed29d8783ce867937f8e819fd9d5d21d3e5c4a02678591d05571c0911171e23`
+- **Content checksum (sha256):** `5449e8a1c6360f3c02e591eee2b3a3117e0b551e4ee091dd6888405eae6208ce`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -43,8 +43,7 @@ Domain-driven design and C4 architecture modelling: the DDD and C4 paradigms, bo
 | `anti_patterns` | 12 |
 | `agent_profiles` | 2 |
 | `drg` | 1 |
-| `templates` | 1 |
-| **Total files** | **41** |
+| **Total files** | **40** |
 
 ### Full listing
 
@@ -130,12 +129,5 @@ Domain-driven design and C4 architecture modelling: the DDD and C4 paradigms, bo
 <summary><code>drg</code> (1)</summary>
 
 - `fragment.yaml`
-
-</details>
-
-<details>
-<summary><code>templates</code> (1)</summary>
-
-- `user-journey-template.md`
 
 </details>

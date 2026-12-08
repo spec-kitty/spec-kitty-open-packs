@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/writing`
 - **Pack level:** `built-in`
 - **Declared version:** `3.9.0`
-- **Content checksum (sha256):** `018188afe89ef5814e42491d6e36562178a52aae76d23aeb8aca2e3b756f520c`
+- **Content checksum (sha256):** `0ae951ad26e1bdf2e5a7c7ffdd0f1bd8b0074fb8cc0bbd49773a2d922ead9a75`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -49,8 +49,8 @@ assets.
 | `agent_profiles` | 7 |
 | `assets` | 14 |
 | `missions` | 29 |
-| `templates` | 4 |
-| **Total files** | **148** |
+| `templates` | 2 |
+| **Total files** | **146** |
 
 ### Full listing
 
@@ -239,11 +239,9 @@ assets.
 </details>
 
 <details>
-<summary><code>templates</code> (4)</summary>
+<summary><code>templates</code> (2)</summary>
 
-- `audience-persona-template.md`
-- `meeting-discussion-notes.md`
-- `meeting-minutes.md`
-- `stakeholder-persona-template.md`
+- `writing/meeting-discussion-notes.md`
+- `writing/meeting-minutes.md`
 
 </details>
