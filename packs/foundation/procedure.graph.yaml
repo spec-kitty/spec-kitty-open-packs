@@ -183,7 +183,7 @@ edges:
   target: tactic:delete-the-assertion-not-the-test
   relation: suggests
   when: the reproduction test replaces a friction test whose assertion is wrong
-  reason: Replace the wrong assertion with a contract-pinned red-first one while keeping the test's setup and edge cases.
+  reason: Replace the wrong assertion with a contract-pinned one shown to fail when the contract is violated while keeping the test's setup and edge cases.
 - source: procedure:test-first-cycle
   target: procedure:disciplined-refactoring-cycle
   relation: suggests

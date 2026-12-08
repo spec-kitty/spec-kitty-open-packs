@@ -1,7 +1,7 @@
 id: delete-the-assertion-not-the-test
 schema_version: '1.0'
 name: Delete the Assertion, Not the Test
-purpose: 'Remediate a friction test (one that passes for the wrong reason, false-reds a correct change, or asserts an implementation detail) by replacing its wrong assertion with a contract-pinned, red-first one while PRESERVING the test''s setup and excavated edge-cases. Reserve outright deletion for tests that provably carry no unique coverage. This discharges "never delete a test to fix it" rigorously: never delete COVERAGE to dodge a failure.'
+purpose: 'Remediate a friction test (one that passes for the wrong reason, false-reds a correct change, or asserts an implementation detail) by replacing its wrong assertion with a contract-pinned one shown to fail when the contract is violated while PRESERVING the test''s setup and excavated edge-cases. Reserve outright deletion for tests that provably carry no unique coverage. This discharges "never delete a test to fix it" rigorously: never delete COVERAGE to dodge a failure.'
 steps:
 - title: Classify before you touch
   description: Before editing or deleting, classify the friction test. The class decides the action; "it's ugly / failing / awkward" is not a class. See the by-class taxonomy in notes.
