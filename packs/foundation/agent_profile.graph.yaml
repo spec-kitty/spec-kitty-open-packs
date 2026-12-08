@@ -119,7 +119,7 @@ edges:
   target: directive:DIRECTIVE_034
   relation: requires
   when: when assessing whether a test-first claim or its stated exemption holds for the change under review
-  reason: The reviewer profile should reach the test-first directive when assessing a cited red-first, run or gate evidence and the configuration carve-out.
+  reason: The reviewer profile should reach the test-first directive when assessing a cited test-detects-failure claim, run or gate evidence and the configuration carve-out.
 - source: agent_profile:reviewer-renata
   target: directive:DIRECTIVE_041
   relation: requires
@@ -140,7 +140,7 @@ edges:
 - source: agent_profile:reviewer-renata
   target: tactic:delete-the-assertion-not-the-test
   relation: requires
-  reason: When remediating a friction test (passes for the wrong reason, false-reds a correct change, or asserts an implementation detail), replace the wrong assertion with a contract-pinned red-first one while preserving the test's setup and excavated edge-cases. Reserve outright deletion for provably zero-coverage or superseded tests — delete the assertion, not the test.
+  reason: When remediating a friction test (passes for the wrong reason, false-reds a correct change, or asserts an implementation detail), replace the wrong assertion with a contract-pinned one shown to fail when the contract is violated while preserving the test's setup and excavated edge-cases. Reserve outright deletion for provably zero-coverage or superseded tests — delete the assertion, not the test.
 - source: agent_profile:reviewer-renata
   target: tactic:language-driven-design
   relation: requires
