@@ -21,8 +21,8 @@ generated:
 
 - **Pack directory:** `packs/writing`
 - **Pack level:** `built-in`
-- **Declared version:** `3.9.0`
-- **Content checksum (sha256):** `0ae951ad26e1bdf2e5a7c7ffdd0f1bd8b0074fb8cc0bbd49773a2d922ead9a75`
+- **Declared version:** `3.10.0`
+- **Content checksum (sha256):** `3a3a4dce4a2a0a0bee2a7506aa8663c3ab0793551346bff9e55146f98cad3435`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -34,7 +34,7 @@ documentation styleguides, the diagram and docs structural-lint toolguides, the
 glossary-stewardship tactics and templates, the docs structural lint and the writing-audience
 assets.
 
-**Depends on:** [`foundation`](foundation.md) `==3.9.0`
+**Depends on:** [`foundation`](foundation.md) `==3.10.0`
 
 ## Artifact inventory
 
@@ -49,8 +49,8 @@ assets.
 | `agent_profiles` | 7 |
 | `assets` | 14 |
 | `missions` | 29 |
-| `templates` | 2 |
-| **Total files** | **146** |
+| `templates` | 4 |
+| **Total files** | **148** |
 
 ### Full listing
 
@@ -239,9 +239,11 @@ assets.
 </details>
 
 <details>
-<summary><code>templates</code> (2)</summary>
+<summary><code>templates</code> (4)</summary>
 
-- `writing/meeting-discussion-notes.md`
-- `writing/meeting-minutes.md`
+- `audience-persona-template.md`
+- `meeting-discussion-notes.md`
+- `meeting-minutes.md`
+- `stakeholder-persona-template.md`
 
 </details>
