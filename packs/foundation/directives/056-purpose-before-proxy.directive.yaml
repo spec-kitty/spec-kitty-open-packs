@@ -1,0 +1,34 @@
+id: DIRECTIVE_056
+schema_version: '1.0'
+title: Purpose Before Proxy
+intent: |
+  Engineering practices exist to realise benefits. Observable adherence is not a substitute for those benefits.
+
+  The objective is improved engineering outcomes, not additional compliance artefacts.
+  No separate attestation, checklist, test suite or recurring report is required merely to demonstrate adherence to this directive.
+enforcement: required
+scope: |
+  Applies to all engineering work: verification, engineering practices, enforcement, complexity and the evidence and authority claimed for a change. Where other doctrine contradicts it, this directive prevails. Existing integrity protections, mandatory checks and release requirements remain in force.
+integrity_rules:
+- 'Verification: Verify meaningful behaviour, contracts, architectural boundaries and operational guarantees.'
+- 'Verification: Prefer verification that remains valid under behaviour-preserving implementation changes.'
+- 'Verification: Do not introduce tests solely to increase coverage, mutation scores, test counts or other quantitative indicators.'
+- 'Verification: Do not assert incidental implementation names, private structure or interaction sequences unless they represent an intentional guarantee.'
+- 'Verification: Preserve meaningful negative cases and evidence that verification can detect relevant failures.'
+- 'Engineering practices: Use test-first development where it provides useful feedback, design discovery or defect reproduction.'
+- 'Engineering practices: Do not retrospectively manufacture procedural compliance.'
+- 'Engineering practices: Report the actual development sequence and evidence honestly.'
+- 'Engineering practices: Treat recommendations as recommendations unless their applicable governance explicitly establishes an obligation.'
+- 'Enforcement: Distinguish the importance of an expectation from the appropriate consequence of deviation.'
+- 'Enforcement: Exercise explicitly permitted discretion.'
+- 'Enforcement: Do not introduce additional enforcement merely because an expectation exists.'
+- 'Enforcement: Establish whether an existing actor, mechanism or boundary already provides the necessary protection.'
+- 'Enforcement: Escalate consequential ambiguity rather than inventing additional obligations.'
+- 'Complexity: Before introducing a compensating mechanism, investigate whether the generating constraint can be removed, simplified or relocated.'
+- 'Complexity: Prefer a single authoritative representation of a rule where practical.'
+- 'Complexity: Consider the maintenance burden introduced by implementation and verification together.'
+- 'Complexity: Do not undertake unrelated historical cleanup merely to demonstrate compliance with this directive.'
+- 'Evidence and authority: State what verification establishes and what remains unverified.'
+- 'Evidence and authority: Do not describe delegated review as independent without explaining its actual independence.'
+- 'Evidence and authority: Technical permission does not establish delegated decision authority.'
+- 'Evidence and authority: Existing integrity protections, mandatory checks and release requirements remain in force.'

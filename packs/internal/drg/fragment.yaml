@@ -139,6 +139,10 @@ nodes:
   kind: tactics
   title: Spec Kitty Mock Boundary Exemplar
   body_path: tactics/spec-kitty-mock-boundary-exemplar.tactic.yaml
+- id: spec-kitty-purpose-before-proxy
+  kind: tactics
+  title: Spec Kitty Purpose Before Proxy (how the core team applies it)
+  body_path: tactics/spec-kitty-purpose-before-proxy.tactic.yaml
 - id: spec-kitty-ratchet-cost
   kind: tactics
   title: Spec Kitty Ratchet Cost (allowlist ratchets are priced debt)
@@ -481,6 +485,9 @@ edges:
   relation: refines
 - source: tactic:spec-kitty-mock-boundary-exemplar
   target: foundation::directive:DIRECTIVE_054
+  relation: refines
+- source: tactic:spec-kitty-purpose-before-proxy
+  target: foundation::directive:DIRECTIVE_056
   relation: refines
 - source: tactic:spec-kitty-ratchet-cost
   target: foundation::tactic:frozen-baseline-shrink-only-ratchet
