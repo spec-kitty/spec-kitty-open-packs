@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 737963df74ffa066dc969c713a691884598ef4b7968914e3230b748c80789607
+manifest_hash: 71140176040ae7d4e379781ca6cb3cf9be8f9bd86594b444c56b9541cde85c83
 constituents:
 - kind: anti_pattern
   id: a-report-with-no-ask
@@ -444,7 +444,7 @@ constituents:
 - kind: tactic
   id: spec-kitty-purpose-before-proxy
   path: tactics/spec-kitty-purpose-before-proxy.tactic.yaml
-  content_hash: b165067d13331e035b479e4efdf2412ce71199300c85971c4aefe6370be554e4
+  content_hash: d6b7fe9514a6790c0dc2f54c582f06f8312f0d09a0690fe2249f9c4d5067a75f
 - kind: tactic
   id: spec-kitty-ratchet-cost
   path: tactics/spec-kitty-ratchet-cost.tactic.yaml

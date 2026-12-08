@@ -20,5 +20,5 @@ git -c commit.gpgsign=false commit -m "Add doctrine template references"
 
 ## Cautions
 
-- plain `git commit -m "..."` in automation where global signing may be enabled
+- plain `git commit -m "..."` in unattended automation where global signing is enabled but no signing key is provisioned
 - workflows that require interactive signing setup for agent-authored commits

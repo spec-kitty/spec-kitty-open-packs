@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 6e06423fdf2bea9d41f867ece60f9e2df895ac50de0e5945beb0e763a5d371bb
+manifest_hash: 233c6ddc1001e09f1cc842702216efe7bfc0d804fc2b3e02d5b8450256b8f47a
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -20,7 +20,7 @@ constituents:
 - kind: agent_profile
   id: reviewer-renata
   path: agent_profiles/reviewer-renata.agent.yaml
-  content_hash: fa4e0ca2ee3151ce0fc5ab4b99ae3d435859d3d14269778e9540f67235b93e4b
+  content_hash: 089ebb8883af9373a41a4a1b4842847f0c1a03cf115d18ef9d35afe67acfd9f8
 - kind: anti_pattern
   id: assert-on-internal-field-values
   path: anti_patterns/assert-on-internal-field-values.anti-pattern.yaml
@@ -184,7 +184,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_030
   path: directives/030-test-and-typecheck-quality-gate.directive.yaml
-  content_hash: faa7902d3d62ec08920cb8be7656ab66b19305932f25412ddf478297ca9ee9fe
+  content_hash: 129fac19173e5130adf663906f866123b8ce09944a312fba62a7caf08969b501
 - kind: directive
   id: DIRECTIVE_031
   path: directives/031-context-aware-design.directive.yaml
@@ -200,7 +200,7 @@ constituents:
 - kind: directive
   id: DIRECTIVE_034
   path: directives/034-test-first-development.directive.yaml
-  content_hash: d737fcc676151f5f363e29dcd1cf00bbb6f68fee32bd73c536733c3f4270352e
+  content_hash: 1147b375b23cb7ce654a6d4b2f48367902ea0bae750aeb53df545ef30f88eb7b
 - kind: directive
   id: DIRECTIVE_035
   path: directives/035-bulk-edit-occurrence-classification.directive.yaml
@@ -400,7 +400,7 @@ constituents:
 - kind: procedure
   id: agent-commit-signing
   path: procedures/agent-commit-signing.procedure.yaml
-  content_hash: b7cdc5936a45dfc27231b2b371f19dc02ea3e068463f2a3acd566633bbdb7249
+  content_hash: 44249fadc353bc2a52800057a7acabab43fb466c0cc4fee0ea466ddf79a27b0b
 - kind: procedure
   id: agent-self-declaration
   path: procedures/agent-self-declaration.procedure.yaml
