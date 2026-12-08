@@ -5,7 +5,7 @@ pack_level: org
 pack_drg: drg/fragment.yaml
 depends_on:
 - pack_id: 01M75HSYR9S9KPA372PHGT0EX3
-  range: '>=3.9,<4'
+  range: '>=3.10,<4'
 - pack_id: 01M75PCTEKGDXQW59TGSFQQ9QT
   range: '>=3.8,<4'
 - pack_id: 01M75PCTD0V3AFZA9EAXDJ894D

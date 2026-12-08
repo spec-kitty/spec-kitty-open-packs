@@ -22,7 +22,7 @@ generated:
 - **Pack directory:** `packs/internal`
 - **Pack level:** `org`
 - **Declared version:** `4.7.0`
-- **Content checksum (sha256):** `6eb1415ed8f7091ca4f2714aab4293eb50fa1f9f082e970f03b43d9594b5aba3`
+- **Content checksum (sha256):** `2fd52a6033655ab07e2deffd772ee32110c9a1ab2fd295cabcf1c82eb22ce4f5`
 - **Checksum recipe:** sha256 over the sorted `(relative-path + NUL + bytes + LF)` of every file in the pack directory. Re-hash a downloaded pack with the same recipe to verify integrity.
 
 ## Purpose
@@ -33,7 +33,7 @@ It is loaded as an **org-tier** pack (registered in `.kittify/config.yaml` under
 `charter_packs.org.packs`), overlaying the public `packs/built-in/` product doctrine. It is never shipped to consumers:
 maintainer-only doctrine must not be force-shipped on the wheel.
 
-**Depends on:** [`foundation`](foundation.md) `>=3.9,<4`, [`planning-analysis`](planning-analysis.md) `>=3.8,<4`, [`refactoring`](refactoring.md) `>=2.0,<4`, [`testing`](testing.md) `>=3.8,<4`, [`writing`](writing.md) `>=3.8,<4`
+**Depends on:** [`foundation`](foundation.md) `>=3.10,<4`, [`planning-analysis`](planning-analysis.md) `>=3.8,<4`, [`refactoring`](refactoring.md) `>=2.0,<4`, [`testing`](testing.md) `>=3.8,<4`, [`writing`](writing.md) `>=3.8,<4`
 
 ## Artifact inventory
 
