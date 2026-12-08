@@ -72,6 +72,7 @@ packs/internal/
 │   ├── spec-kitty-ci-workflow-evidence-exemplar.tactic.yaml  # CI workflow worked example (refines acceptance-criteria-non-vacuity)
 │   ├── spec-kitty-gate-non-vacuity-exemplar.tactic.yaml  # exemplar audit (refines architectural-gate-non-vacuity)
 │   ├── spec-kitty-mock-boundary-exemplar.tactic.yaml  # release-step over-mock worked example (refines DIRECTIVE_054)
+│   ├── spec-kitty-purpose-before-proxy.tactic.yaml  # how the core team applies DIRECTIVE_056 (refines it)
 │   └── spec-kitty-ratchet-cost.tactic.yaml          # ratchets cost CI money on every run (refines frozen-baseline-shrink-only-ratchet)
 ├── toolguides/
 │   ├── branded-document-generation.toolguide.yaml   # the branded-PDF pipeline manifest

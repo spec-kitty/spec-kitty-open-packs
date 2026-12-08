@@ -1,0 +1,20 @@
+id: spec-kitty-purpose-before-proxy
+schema_version: '1.0'
+name: Spec Kitty Purpose Before Proxy (how the core team applies it)
+purpose: |
+  How the Spec Kitty core team applies foundation DIRECTIVE_056 (Purpose Before Proxy) in its own repositories. The directive is the rule and its single home; this note only names where it meets this team's workflow and does not restate it.
+steps:
+- title: Cite the directive instead of adding proof of it
+  description: |
+    When a reviewer, a squad or a procedure asks for a test, gate, checklist or report whose only purpose is to show that a practice was followed, decline it by citing DIRECTIVE_056. No new test or gate is added to show the directive is met.
+- title: Write the PR body from what happened
+  description: |
+    The PR-body contract of mission-wrap-up-sequence holds. Under DIRECTIVE_056 it carries the actual development sequence (test-first or not), what the verification establishes and what it leaves unverified, and for each review its actual independence: which model and profile ran it, in which session, and whether a human took part.
+- title: Look for the existing guard before adding one
+  description: |
+    Before adding a gate, ratchet or required step, name the check, actor or boundary that already protects the concern (the `Validate packs gate` here, core's required CI checks, the operator-merges rule). Ratchets keep the cost rule of spec-kitty-ratchet-cost.
+- title: Leave the mandatory checks alone
+  description: |
+    Required checks, release requirements and integrity protections stay as they are. DIRECTIVE_056 is never a reason to skip, weaken or bypass one; when a check looks like a proxy, raise it with the operator instead.
+notes: |
+  Points at foundation::directive:DIRECTIVE_056 (refines edge in drg/fragment.yaml). Change the rule there, not here.

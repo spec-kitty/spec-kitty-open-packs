@@ -95,6 +95,9 @@ nodes:
 - urn: directive:DIRECTIVE_055
   kind: directive
   label: Build Identity Contract
+- urn: directive:DIRECTIVE_056
+  kind: directive
+  label: Purpose Before Proxy
 - urn: directive:DISCIPLINED_REFACTORING
   kind: directive
   label: Disciplined Refactoring
@@ -524,6 +527,14 @@ edges:
   relation: requires
   when: wiring or changing how a product stamps, reports or guards its build identity
   reason: Stamps the build object with a live-git fallback, verifies it on a real tag or deploy, and only then adds the fail-loud guard, per form factor.
+- source: directive:DIRECTIVE_056
+  target: directive:DIRECTIVE_041
+  relation: suggests
+  reason: Tests as scaffold holds the rules for tests that verify behaviour rather than indicators.
+- source: directive:DIRECTIVE_056
+  target: directive:DIRECTIVE_044
+  relation: suggests
+  reason: Canonical sources holds the single authoritative representation of a rule.
 - source: directive:DISCIPLINED_REFACTORING
   target: procedure:disciplined-refactoring-cycle
   relation: requires
