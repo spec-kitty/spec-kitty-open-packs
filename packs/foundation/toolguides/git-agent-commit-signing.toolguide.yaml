@@ -3,7 +3,7 @@ schema_version: '1.0'
 tool: git
 title: Git Agent Commit Signing
 guide_path: git-agent-commit-signing.guide.md
-summary: Unsigned commit guidance for agent-authored git commits.
+summary: Unsigned commit guidance for git commits made by unattended automation without a provisioned signing key.
 commands:
 - git commit --no-gpg-sign
 - git -c commit.gpgsign=false commit

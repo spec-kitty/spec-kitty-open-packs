@@ -2,11 +2,12 @@
 
 ## Overview
 
-Agent-authored commits should be unsigned.
+Commits made by unattended automation without a provisioned signing key should be unsigned
+(DIRECTIVE_029). Where the environment provisions signing, commit normally and let it sign.
 
 ## Required behavior
 
-- Use `git commit --no-gpg-sign -m "..."` for normal agent-authored commits.
+- In unattended automation without a provisioned key, use `git commit --no-gpg-sign -m "..."`.
 - Alternatively use `git -c commit.gpgsign=false commit -m "..."`.
 - Do not assume GPG or SSH signing keys are configured in worktrees, CI, or ephemeral environments.
 
