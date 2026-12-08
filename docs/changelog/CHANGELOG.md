@@ -376,7 +376,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `DIRECTIVE_034` and `DIRECTIVE_041` no longer mandate red-first: behaviour with a lasting regression
     risk ships with a test shown to detect its failure, test-first where it gives useful feedback, and the
     actual development sequence is reported, never manufactured; the justified-exception route stays.
-    `reviewer-renata` follows.
+    `reviewer-renata`, the `test-first-cycle` procedure, the software-dev implement and review prompts,
+    and the internal pack's red-first wording outside bug-fix reproduction follow.
   - `DIRECTIVE_030`, the `quality-gate-verification` tactic and the internal `tiered-standards` and
     `spec-kitty-package-tiers` styleguides drop coverage targets as acceptance criteria; a coverage gate a
     repository makes mandatory, by a check or in its charter or policy, is still met.
