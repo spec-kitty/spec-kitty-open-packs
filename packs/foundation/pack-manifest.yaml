@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: f8187dd694ee2d26277c1da008726e5398caddeed04b67b109fdeaab11d556f1
+manifest_hash: de878bc41c3ad8c8141567090bf7dc62830936edfa7cf71b790dd9431e2673f5
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -380,11 +380,11 @@ constituents:
 - kind: template
   id: software-dev/task-prompt-template.md
   path: missions/software-dev/templates/task-prompt-template.md
-  content_hash: d7c4e6dd369adc176555ba26a21fbfaa87c86dcdfdd5c90b1a29ca7cfeb5019a
+  content_hash: bbf71c54f2f54ea0d751c5d4d78fffe46bd3fa9afaef75b0ef7f543e1d9ee8da
 - kind: template
   id: software-dev/tasks-template.md
   path: missions/software-dev/templates/tasks-template.md
-  content_hash: 1b43663616670224de0aa37e05ca41821d210da42e2adc15bef9732016056aa9
+  content_hash: 6f97a6aba8f3c20d79a7152c0b8def0fa85669849b30d2e9190a8d934ce2247f
 - kind: paradigm
   id: tests-as-scaffold-not-friction
   path: paradigms/tests-as-scaffold-not-friction.paradigm.yaml
