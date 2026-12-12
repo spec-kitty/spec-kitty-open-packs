@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 4edb1e28bf78dfe892e4e61bf3cfcbe4333ac33bbba11657ec1af45b6d6fcae9
+manifest_hash: 8d848184fe6042eb8c61a1427d71e98a054bd1fa7213fe7df49994e7114bf7d9
 constituents:
 - kind: agent_profile
   id: comms-cleo
@@ -52,7 +52,7 @@ constituents:
 - kind: anti_pattern
   id: calling-the-llm-from-inside-the-optional-publish-step
   path: anti_patterns/calling-the-llm-from-inside-the-optional-publish-step.anti-pattern.yaml
-  content_hash: 4bcdd7efbbda2d5766476525b3144673f2392fd18172b303e26ce9a0b45f526c
+  content_hash: c5b838717b156ead1a684e1de89f1ff03c8110bab03047f17f34bd7cc969c5fb
 - kind: anti_pattern
   id: circular-definition
   path: anti_patterns/circular-definition.anti-pattern.yaml
