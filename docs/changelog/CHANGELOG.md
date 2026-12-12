@@ -1522,10 +1522,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 🐛 Fixed
 
 - **The review guidelines send a rejected work package to `in_progress`, as the review prompt and lifecycle do**
-  (open-packs content review 2026-12, §2.2). `foundation/missions/software-dev/steps/review.guidelines.md` said
+  (#370; open-packs content review 2026-12, §2.2). `foundation/missions/software-dev/steps/review.guidelines.md` said
   to move a rejected WP back to `planned`, the lifecycle's `reset` event. `review.prompt.md` and the
   `work-package` lifecycle (`changes_requested`) return it to `in_progress`. The guidelines now say the same and
-  explain the difference.
+  explain the difference. cave-kitty's `cave-dev` review prompt carried the same `→ planned` slip and is fixed too.
 - **The tasks step plans the test work DIRECTIVE_034 owes, instead of calling tests optional** (#369; open-packs
   content review 2026-12, §2.2). `tasks.prompt.md`, `tasks-outline.prompt.md`, `tasks-template.md` and
   `task-prompt-template.md` in `foundation/missions/software-dev` told the planner to leave tests out unless the
