@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 9c670458d41711df5c542d2bb0ed40f86af291ac7697e228a41743ba50493b28
+manifest_hash: d752a6a5f01a183135ff807d0c8ec0948f0508b7806f4052f2bdb46f470e0498
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -16,7 +16,7 @@ constituents:
 - kind: agent_profile
   id: implementer-ivan
   path: agent_profiles/implementer-ivan.agent.yaml
-  content_hash: 007d3ad535db0385f34a1c650c8f77cbb19426a8c2c5dfd345d7b0b77b7b9a15
+  content_hash: 5e8634668884e6eb8c0f2f118b5e8f594a4547d1670c60fed1c450185de87f9e
 - kind: agent_profile
   id: reviewer-renata
   path: agent_profiles/reviewer-renata.agent.yaml
@@ -656,7 +656,7 @@ constituents:
 - kind: tactic
   id: canonical-source-unification
   path: tactics/canonical-source-unification.tactic.yaml
-  content_hash: b62b8eca5813380c9882691075b3f3b820f76613d4563dd1da65f40fe66c31af
+  content_hash: 80f30e98b28265de8dd6242d6e1e03ecdfbfb59ee831c144c2a3624ea210e7a5
 - kind: tactic
   id: change-apply-smallest-viable-diff
   path: tactics/change-apply-smallest-viable-diff.tactic.yaml

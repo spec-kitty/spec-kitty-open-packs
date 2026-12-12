@@ -1521,6 +1521,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **Four agent profiles and one tactic name the missing-command remedy they mirror, instead of "Rule 3"** (open-packs
+  content review 2026-12, §2.4). `implementer-ivan`, `python-pedro`, `architect-alphonso`, `doctrine-daphne` and the
+  `canonical-source-unification` tactic pointed to "Rule 3's missing-command remedy". That rule was numbered in
+  DIRECTIVE_044's former inline procedures, which have since moved to procedure `canonical-source-discipline`
+  (step "Treat a missing command as a gap"), so the reference no longer resolved. Each one now names DIRECTIVE_044
+  and that step. No rule changed.
 - **A red restamp no longer tells you to wipe your working tree** (#361, follow-up to #357). When
   `scripts/ci/charter_pin.py apply` restamped the packs into a red tree, it advised
   `git checkout -- . && git clean -fd packs tests/fixtures/valid`, which also threw away every unrelated
