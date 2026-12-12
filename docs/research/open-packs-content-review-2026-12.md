@@ -1,6 +1,6 @@
 ---
 title: Open-Packs content review (2026-12)
-description: "A sampled content-quality review of the doctrine in packs/ at f3349a7: what to preserve, what to revise, what to consolidate or retire, judged through DIRECTIVE_056 Purpose before Proxy, with content findings kept apart from limitations of the format and software."
+description: "A sampled content-quality review of the doctrine in packs/ at f3349a7: what to preserve, what to revise, what to consolidate or retire, judged through DIRECTIVE_056 Purpose before Proxy, with content findings kept apart from limitations of the format and software; supplemented with a structural and intellectual-continuity assessment against the upstream and in-core predecessors."
 doc_status: draft
 updated: '2026-12-12'
 related:
@@ -326,7 +326,8 @@ harder to detect.
   allowances would surface the miscalibration in §2.1.
 - **`exit_condition` invites recorded artefacts.** The field is required on procedures and nudges
   authors to phrase outcomes as "a record exists".
-- **Anti-patterns have no remedy field.** `good_example` is optional, and 131 of 265 anti-patterns
+- **Anti-patterns have no remedy field** (but see the correction in §6.2 C: some remedies live in
+  graph edge reasons). `good_example` is optional, and 131 of 265 anti-patterns
   lack one. The severity scale (`breaking`/`severe`/`smell`) is not defined in-pack, and 142 of 265
   are `severe`, which looks inflated.
 - **Mixed identifier schemes.** `DIRECTIVE_0xx` numbers are spread across packs (spdd 038,
@@ -352,6 +353,191 @@ harder to detect.
   repository's `AGENTS.md` makes `spec-kitty dispatch` mandatory for "spec kitty …" requests,
   whereas Wayfinder prescribes no workflow. They govern different repositories and different
   triggers, so this review records the difference without choosing.
+
+## 6. Supplement: structural and intellectual integrity (2026-12-12)
+
+The supplementary commission (Wayfinder `claude/confident-sagan-5q30br@a312dd0`,
+`dispatch/2026-12-12-supplementary-commission-charter-open-packs.md`, §6) asks two things:
+
+- Has successive reorganisation added unnecessary complexity?
+- Has intellectual content been lost or distorted along the way?
+
+Both are hypotheses, and this section looks for evidence against them as well as for them. It is
+assessment only. Nothing here restores, restructures or edits content.
+
+### 6.0 Sources and method
+
+| Source | Reach | Role |
+| --- | --- | --- |
+| `sddevelopment-be/quickstart_agent-augmented-development@141d273` (2026-02-14), `doctrine/` | Read in full where cited | Original upstream. The core import ledgers name it as the source of DIRECTIVE_031, 032 and 034, the test-first bug-fixing procedure and the Python profile. |
+| `spec-kitty/spec-kitty`, `src/doctrine/_reference/` at `623057f97` (2026-03-30) | Import ledgers | The adaptation intent recorded for each import (`adaptation.summary`, `notes`). |
+| `spec-kitty/spec-kitty`, `src/doctrine` at `cb5ebd98d` (2026-08-01, before the move) | Inventory and targeted reads | Snapshot S1 of the in-core doctrine. |
+| `spec-kitty/spec-kitty`, `packs/built-in` at `35c092e28` (2026-10-19, before sourcing from open-packs) | Inventory | Snapshot S2. |
+| `spec-kitty-open-packs` full history (827 commits from 2026-07-12) | Inventory, deletion and rename log, targeted diffs | Snapshot S2 to the current `f3349a7`. |
+
+**Method.**
+1. Inventory every artefact kind by id at S1, S2 and now.
+2. Trace each id that disappeared to the commit that removed it.
+3. For a representative set (about 12 artefacts), compare meaning rather than text: the upstream
+   original, the import ledger, S1 and now.
+
+**Not reachable.**
+- The other upstream collections cited by URL only (penguin-pragmatic-patterns,
+  patterns.sddevelopment.be, example-zombies).
+- Discussions held outside git.
+- The core-side upgrade migration that retired ids in consumer projects. It was named in core
+  `3e09226fb` but not read.
+
+### 6.1 Structural assessment
+
+**Necessary variation.**
+- The `foundation`/`writing` split plus opt-in bundles (ADR 2026-11-11-1) gives packs a real
+  purpose boundary, and an adopter can now take testing doctrine without the Spec Kitty mission
+  machinery.
+- Tiering (built-in → org → project) and pinned, checksummed releases serve real consumer needs.
+
+**Complexity whose necessity is not established.** Each item is a question for the maintainers,
+not a verdict.
+
+1. **Two representations of relations.**
+   - `foundation` and `writing` keep per-kind shards at the pack root (`foundation/*.graph.yaml`).
+   - The other 17 packs keep one `drg/fragment.yaml`, declared through `pack_drg` in `pack.yaml`.
+   - There are 2,657 and 5,681 lines of graph respectively.
+   - Both carry substantive prose in edge `reason` fields (see 6.2, finding C).
+2. **Four overlapping integrity layers:**
+   - per-constituent `content_hash` plus `manifest_hash` in `pack-manifest.yaml`;
+   - a tree digest in `packs/<pack>.source.yaml`, whose header says it is "not interchangeable
+     with core's pin digests";
+   - release archives with `.sha256`;
+   - `charter.lock.yaml`.
+
+   Each was added for a stated reason (ADR 2026-11-11-2 and others). Whether all four are still
+   needed is not shown anywhere.
+3. **Lock-step versioning.**
+   - The six built-in members pin each other `==3.10.0` (15 ranges), and `built-in` runs its own
+     5.x line.
+   - Every change restamps the whole set. 22 commits are named "restamp", the latest being `f3349a7`.
+   - Pack independence is therefore nominal inside the built-in bundle.
+4. **Identifier schemes.**
+   - `DIRECTIVE_0NN` numbers are spread across packs (spdd 038, writing 042 and 047), alongside
+     `QA_`, `EVD_`, `CAVE_` and bare slugs.
+   - Pack ids are ULIDs, and built-in's is synthetic (`01ARWG13C000000000000000FG`).
+   - Retired ids are policed by `scripts/ci/check_vocabulary.py`, whose rules are core's ("Keep
+     the rules in step with core's guards").
+   - That guard is a consumer-derived constraint carried into the provider. It is cheap and
+     arguably protects adopters, but it is the kind of transfer §2.3 of the commission asks to
+     scrutinise.
+5. **Churn.**
+   - 69 commit subjects in `spec-kitty-open-packs` describe a split, fold, move, reclassification,
+     extraction or rename.
+   - Seven breaking (`!:`) restructurings landed between 2026-11-05 and 2026-11-11 alone.
+   - The mission tier was reshaped at least three times (`actions/*/index.yaml` and
+     `mission-steps/` in core, then `86d9284` "one mission-type file per type").
+6. **Splits that multiplied artefacts.** Two mechanical splits added about 330 files: directive procedures into procedure
+   files (6.2 B, from 23 to 89 procedures) and inline anti-patterns into files (6.2 C, 265 files).
+   For scale, core's `packs/built-in` held 505 files at S2, and all packs together hold about
+   1,040 now, which also includes newly authored packs. Both increased the drift surface noted in §3.3.
+
+**Overall.** The structure mostly reflects successive implementation decisions about how the
+charter loads content, not consumer needs. A consumer looking for "how should we test" today
+must navigate:
+- a directive;
+- its one-to-one procedure;
+- several tactics;
+- a paradigm;
+- anti-pattern files;
+- the edge reasons that hold the remedies.
+
+Wholesale restructuring is not warranted by this evidence. The cheaper intervention is
+content-level folding (6.3).
+
+### 6.2 Intellectual continuity
+
+**Inventory result (evidence against loss).** Comparing ids from S1 and S2 to now, almost
+everything that disappeared was dealt with on purpose:
+
+- 0 directives were lost.
+- 1 procedure was re-kinded: `red-main-release-discipline` became a directive (`865f39c`).
+- 6 tactics and 1 styleguide were folded, all in one commit, core `3e09226fb` "give every … rule
+  one owner".
+- 4 paradigms were reclassified or folded, each in its own commit with a stated reason:
+  `a6e11d9`, `9f9bf06`, `7174cc9`, `b73432c`.
+
+Sampled folds kept their substance:
+- `bug-fixing-checklist` → `testing/procedures/test-first-bug-fixing`, with a "Folds in the
+  retired …" note.
+- `boring-code-review` → `foundation/styleguides/boring-code-review`.
+- `iterative-deepening-review` → `internal/tactics/tracker-backlog-iterative-deepening`, with its
+  ring calibration and examples.
+- `shared-branch-ci` → `trunk-based`; its "shared state is earned" principle is kept.
+
+The six dispositions, with representative evidence:
+
+| Disposition | Finding | Evidence |
+| --- | --- | --- |
+| **Faithfully preserved** | DIRECTIVE_032 Conceptual Alignment keeps the upstream force exactly. | Upstream `doctrine/directives/038_ensure_conceptual_alignment.md` says "Wait for confirmation … Don't proceed with assumptions", "Mandatory Before Task Execution". Ledger: "Retain the core principle: never assume understanding". The disproportion flagged in §2.1 is inherited from upstream, not introduced by reorganisation. |
+| **Deliberately revised** | Test-first softened from absolute to purpose-led. Boy Scout softened from mandatory to lenient with allowances. | Upstream `017_test_driven_development.md` "Applies to all executable code … Exception: trivial shell utilities" → DIRECTIVE_034 "where it provides useful feedback" (056 fold). Upstream `036_boy_scout_rule.md` "Priority: HIGH - Mandatory pre-task check" → DIRECTIVE_025 `lenient-adherence` with three allowances. Both revisions are recorded and improve proportionality. |
+| **Consolidated without meaningful loss** | The folds listed above. | Commits as cited. |
+| **Deliberately retired** | Upstream directives never imported: 014 work logs, 015 store prompts, 024 self-observation, 010 mode protocol and others. | The import ledgers at `623057f97` list only waves 1–2 (016, 017, 037, 038 and wave-2 items). Not importing them looks deliberate. Most are proxy-artefact obligations that DIRECTIVE_056 would now reject. |
+| **Accidentally lost or distorted** | **A. "Lenient adherence" changed meaning.** | Upstream `020_lenient_adherence.md` defined a dial of five levels (0 Freeform to 4 Ultra Rigid) that **the requester states per task**, defaulting to 2. It "governs structural adherence, not overall integrity" and is about templates. In core `623057f97` (2026-03-30) the same name became one of three fixed **directive enforcement levels** chosen by the author (now the glossary's *Enforcement level*). No record was found of a decision to repurpose the term. Two things were lost: the requester-set strictness, which was an early *preference* carrier (§4, §5), and the "structure, not integrity" qualification. This is the clearest semantic distortion found. Whether it was deliberate cannot be established from git. |
+| | **B. Extracting procedures from directives created paraphrase copies.** | Open-packs `6aa70d9` (2026-11-06) moved every directive's inline `procedures` into standalone procedure files: "Thin procedures thickened with a method and a checkable exit". Procedures grew from 22 to 89. A sampled extraction (`term-interpretation-alignment` from DIRECTIVE_032) is faithful and even narrows the obligation ("real ambiguity was settled"). But the "checkable exit" requirement added recorded-artefact outcomes the directives never asked for (§4, `exit_condition`). `agent-self-declaration` now claims more than its advisory directive (§2.1). This is distortion through splitting, small in each case but systematic. |
+| | **C. Extracting anti-patterns separated each remedy from its anti-pattern.** | Open-packs `a645ee6` (2026-11-28) moved inline anti-pattern entries into 265 files. For the sampled case `architecture/anti_patterns/big-upfront-design`, the file has no remedy. The remedy ("start with a context diagram and add lower levels only when they earn their keep") survives only in the `rejects` edge `reason` in `architecture/drg/fragment.yaml:346`. The substance is preserved, but only in the graph representation, so it is invisible to a reader of the artefact. This **corrects §4**: some of the "131 without a good example" may carry their remedy in an edge reason. |
+| **Continuity uncertain** | Upstream directive `023_clarification_before_execution.md` had a calibrated **MUST / MAY / Should NOT ask** scheme, including "Should NOT request clarification when … implementation details are left to agent's judgment", and a "Proposed assumptions (if you must proceed)" fallback. | It was never in the import waves, and nothing current carries the "should NOT ask" half. Whether it was a deliberate omission or never considered cannot be established. It bears directly on DIRECTIVE_032's disproportion. |
+| | Provenance thinned as content moved. | Upstream file paths in the ledgers point to a local disk (`/home/stijnd/…`). Six current files still cite `sddevelopment`. `test-first-bug-fixing` swapped "Adapted from patterns.sddevelopment.be" for a LinkedIn article. The `_reference/` ledgers stayed in core and were not carried to open-packs, so this repository has no record of where its doctrine came from. |
+
+**Net assessment.**
+- The Architect's first concern, that valuable content was lost, is **largely not borne out**
+  at the level of guidance. What was removed was removed on purpose and mostly folded with care.
+- The second concern, distortion, is **borne out in specific, mechanism-driven places**:
+  - a concept renamed into a different meaning (A);
+  - two bulk splits that moved substance into paraphrases or into graph edge reasons (B, C);
+  - provenance lost when content crossed repositories.
+- The strongest normative problems in today's content (§2.1) mostly **originate upstream**.
+  They are not reorganisation damage.
+
+### 6.3 Content improvements that need no mechanism change
+
+1. **Fold rationale back into the artefact.**
+   - Remedies and reasons that live only in edge `reason` fields can also be written into the
+     anti-pattern or directive itself, as one sentence.
+   - This makes the content independent of the graph representation (commission §6.4).
+2. **Collapse one-to-one directive/procedure pairs.**
+   - Where a procedure only restates its directive, keep one of them and point to it from the other.
+   - This needs no schema change.
+3. **Calibrate DIRECTIVE_032 using upstream 023's MAY / Should-NOT tiers.** This is
+   proportionality the authors once had and that was never imported.
+4. **Name the dial "lenient adherence" honestly.** Give the enforcement level its own term in the
+   glossary, or record that the upstream meaning (requester-set structural strictness) is
+   retired. This is a glossary entry, not a mechanism.
+5. **Restore provenance as text.** Put one `notes`/`references` line on imported artefacts naming
+   the upstream source and the adaptation intent from the ledger.
+6. **Carry out the §2 revisions** (force calibration, the 034/056 residues). None of them needs a
+   new field.
+
+**Not proposed.** No new representation, compatibility layer or migration. The two candidates for
+a structural change are a Preference carrier and an applicability field (§4). Both are Charter
+questions, and §6.2 A shows the need was real upstream. Deciding them is referred, not
+recommended here.
+
+### 6.4 Charter and Open-Packs responsibilities (commission §7)
+
+What the evidence suggests, to inform Wayfarer. These are not decisions.
+
+- **The content depends on its packaging in three places:**
+  - edge reasons hold substance (6.2 C);
+  - force is a schema enum that the adopting charter overrides (ADR 2026-11-18-1);
+  - applicability lives in prose that activation ignores (§3.1).
+- **Content written with the packaging in mind does not make sense without it.** Open-Packs as
+  "a collection of useful intellectual material" would be served by artefacts that make sense
+  without the graph. Charter would own selection, activation and resolution.
+- **Preferences have nowhere to live.** The upstream dial (6.2 A) was a per-task preference stated
+  by the requester. Charter's candidate Preference kind (Wayfinder `terms-and-boundaries.md`)
+  would restore that capability at the right owner: elicitation and composition, not the
+  directive author.
+- **Retirement history.** The record of retired and re-kinded ids currently lives in core (the
+  upgrade migration) and in this repository's vocabulary guard, which mirrors core's tests. The
+  open question is who owns it as a guarantee to adopters: the content provider, Charter or the
+  consumer.
 
 ## Suggested order of work
 
