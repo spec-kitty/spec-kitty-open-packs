@@ -1080,6 +1080,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Six architecture anti-patterns name their remedy in the artifact** (open-packs content review 2026-12, §6.2 C
+  and §6.3 item 1). The remedies were written down only outside the anti-pattern files: three in the `rejects`
+  edge `reason` from `paradigm:c4-incremental-detail-modeling`, and three in the steps of procedure
+  `event-storming-discovery`. A reader of the files alone never saw them. Each `description` now ends with the
+  remedy as its source states it, quoted rather than reworded:
+  - `big-upfront-design`, `code-is-the-documentation` and `single-diagram-architecture` (from the edge reasons);
+  - `scope-creep`, `no-domain-expert-validation` and `premature-structure` (from the procedure).
+
+  No severity, edge or obligation changed.
 - **The release bump keeps its tokens away from the release it reads, and checks where the jars came from**
   (#310; epic #287).
   - **Token scope.** The charter track now re-derives the packs in a job of its own, `derive`, which has no
