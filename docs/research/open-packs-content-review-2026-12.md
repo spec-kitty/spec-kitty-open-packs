@@ -53,8 +53,8 @@ related:
 1. **The best content is excellent and already reflects DIRECTIVE_056.** DIRECTIVE_034, 054 and 056
    are clear examples. The most recent folds have moved the core testing doctrine from ritual to
    purpose. The problems are mostly older material that did not get the same fold.
-2. **Declared force is often dishonest, and nearly always too high.** 47 of 63 directives ship
-   `enforcement: required`. 24 of the 25 required foundation directives carry no
+2. **Declared force is often dishonest, and nearly always too high.** 50 of 63 directives ship
+   `enforcement: required` (corrected 2026-12-12 from a miscount of 47). 28 of the 29 required foundation directives carry no
    `explicit_allowances`. Under the glossary (`docs/glossary/index.md`, *Enforcement level*), "under
    `required`, a deviation outside the directive's own `explicit_allowances` is a defect". Several
    of these are preferences, value statements or context-dependent heuristics, not obligations.
@@ -485,15 +485,17 @@ The six dispositions, with representative evidence:
 | **Continuity uncertain** | Upstream directive `023_clarification_before_execution.md` had a calibrated **MUST / MAY / Should NOT ask** scheme, including "Should NOT request clarification when … implementation details are left to agent's judgment", and a "Proposed assumptions (if you must proceed)" fallback. | It was never in the import waves, and nothing current carries the "should NOT ask" half. Whether it was a deliberate omission or never considered cannot be established. It bears directly on DIRECTIVE_032's disproportion. |
 | | Provenance thinned as content moved. | Upstream file paths in the ledgers point to a local disk (`/home/stijnd/…`). Six current files still cite `sddevelopment`. `test-first-bug-fixing` swapped "Adapted from patterns.sddevelopment.be" for a LinkedIn article. The `_reference/` ledgers stayed in core and were not carried to open-packs, so this repository has no record of where its doctrine came from. |
 
-**Did `required` inflate over time?** A hypothesis relayed from the Charter specialist. It did
-not. The share of `required` directives was:
+**Did `required` inflate over time?** A hypothesis relayed from the Charter specialist. It was
+high from the start. It dipped, then rose again slightly, so there was no sustained inflation and
+no steady decline either. The share of `required` directives was:
 
 | Snapshot | Required |
 | --- | --- |
-| Core `623057f97` (2026-03-30, the first schema with `enforcement`) | 17 of 19 (89%) |
+| Core `623057f97` (2026-03-30, the first imported directive set; the enum gained `lenient-adherence` here, having been `required`/`advisory` since core `e4adfd7c8`, 2026-02-22) | 17 of 19 (89%) |
 | S1 (August 2026) | 22 of 29 (76%) |
 | S2 (October 2026) | 28 of 38 (74%) |
-| Now | 47 of 63 (75%) |
+| Now, all packs | 50 of 63 (79%) |
+| Now, built-in members only (foundation, writing, testing, architecture) | 32 of 41 (78%) |
 
 Upstream had no force field. It graded force in three ways:
 - prose (MUST / MAY / "Should NOT", as in 023);
@@ -502,6 +504,10 @@ Upstream had no force field. It graded force in three ways:
 
 All three collapsed into a single default set by the author, in the same commit that introduced
 `lenient-adherence`. The force carriers were lost at that transition, not eroded later.
+
+*Correction (2026-12-12):* an earlier version of this record said 47 of 63 (75%) and that the
+share fell. The recount (`grep '^enforcement: required'` over `packs/**/*.directive.yaml`) gives
+50 of 63.
 
 **Net assessment.**
 - The Architect's first concern, that valuable content was lost, is **largely not borne out**

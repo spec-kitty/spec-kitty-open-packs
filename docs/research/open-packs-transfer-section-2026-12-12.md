@@ -140,12 +140,14 @@ Directive counts by `enforcement` value:
 | S0 `623057f97` (2026-03-30, the first schema with the field) | **17 of 19 (89%)** | 1 | 1 |
 | S1 `cb5ebd98d` (2026-08-01) | 22 of 29 (76%) | 6 | 1 |
 | S2 `35c092e28` (2026-10-19) | 28 of 38 (74%) | 7 | 3 |
-| NOW `f3349a7`, all packs | 47 of 63 (75%) | — | — |
+| NOW `f3349a7`, all packs | 50 of 63 (79%) | — | — |
+| NOW, built-in members only | 32 of 41 (78%) | — | — |
 
-At NOW, 24 of the 25 `required` foundation directives carry no `explicit_allowances`.
+At NOW, 28 of the 29 `required` foundation directives carry no `explicit_allowances`. *Corrected 2026-12-12: earlier counts said 47 of 63 and 24 of 25; the recount over `packs/**/*.directive.yaml` gives the figures here.*
 
-**Counterexample to the "inflation" hypothesis.** The share fell after S0. Several later changes
-deliberately softened force:
+Before S0, the first doctrine schema (core `e4adfd7c8`, 2026-02-22) had the enum `required | advisory`. `lenient-adherence` was added at S0, together with the rule that a lenient directive must list `explicit_allowances`. No design record for that addition was found.
+
+**Counterexample to the "inflation" hypothesis.** The share dipped after S0 and then rose slightly (89%, 76%, 74%, then 78–79%); it was high from the start. Several later changes deliberately softened force:
 
 - **Boy Scout.**
   - UP 036: "Priority: HIGH - Mandatory".
@@ -416,7 +418,7 @@ may protect adopters, but it is the kind of transfer commission §2.3 asks to sc
 ## E.11 Findings from the first content review (2026-12-12, NOW)
 
 - **Force calibration.**
-  - 47 of 63 directives are `required`.
+  - 50 of 63 directives are `required`.
   - Directives whose content is a preference, a persona or a heuristic:
     - DIRECTIVE_039 ✔: "Strong typing is a requirement on all projects"; "Treat all generated code as a living thing … you can also cause it pain"; "Your code will be reviewed by the meanest, most inconsiderate QA agent".
     - DIRECTIVE_032 (see E.4).
@@ -450,7 +452,7 @@ may protect adopters, but it is the kind of transfer commission §2.3 asks to sc
    force is faithful to UP 038. UP 017 TDD was stricter than DIRECTIVE_034 is today.
 3. **Some changes moved force downward and improved proportionality:** 025 and 034 (E.2), and the
    056 fold.
-4. **`required` did not inflate over time.** Its share dropped from 89% to 75% (E.2).
+4. **`required` did not inflate steadily.** It was high from the start (89%), dipped to 74% and stands at 78–79% now (E.2).
 5. **One extraction narrowed an obligation instead of widening it:** the `term-interpretation-alignment` exit "real ambiguity" (E.4 B).
 6. **Distortions concentrate at three mechanical transitions**, not in editorial revision:
    - the schema introduction (S0, E.1 and E.2);
