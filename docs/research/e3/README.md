@@ -44,10 +44,10 @@ Every claim in the drafts carries one of these:
 | **[C]** | In the current artefact. |
 | **[D]** | Derived by E3. An interpretation that needs the author's confirmation. |
 | **[?]** | Not known. No source says. Left empty on purpose and never filled by invention. |
-| **[∅]** | Established absence. A source states it does not apply, or forecloses it. |
+| **[∅]** | None stated. A source explicitly says something does not apply (for example "not language-specific"). For allowances, see ruling D10: "none declared" is not an attestation and does not bind governing authority. |
 
 Keeping **[?]** separate from **[∅]** is the commission's "missing knowledge must remain
-distinguishable from established absence". `directive-050` shows an author-stated absence of
+distinguishable from established absence". `directive-050` shows "none declared" allowances, as opposed to unspecified ones (D10), and replaces the earlier "author-stated absence of
 discretion. `easy-to-change` shows suitability that Charter cannot determine.
 
 ## Fidelity: three independent dimensions
@@ -188,7 +188,7 @@ See above. Proposed to E5 for the reference.
 | [quadruple-a-test-format](drafts/quadruple-a-test-format.md) | styleguide | testing | — | Semantic divergence under a preserved name | R-E3-2 |
 | [DIRECTIVE_032](drafts/directive-032-conceptual-alignment.md) | directive | agent collaboration | — | Normative character; the author's own calibration (UP 023); discretion with a record | R1 (U-1) and R-E3-3 |
 | [DIRECTIVE_047](drafts/directive-047-audience-oriented-writing.md) | directive | writing, editorial | 4 | Prose force contradicting the declared default; PPP persona forces; mixed-domain undertakings | R-E3-4 |
-| [DIRECTIVE_050](drafts/directive-050-credential-handling.md) | directive | security | 5 | A binding obligation; **[∅]** author-foreclosed discretion; forces shape how, not whether | — |
+| [DIRECTIVE_050](drafts/directive-050-credential-handling.md) | directive | security | 5 | A binding obligation; allowances "none declared" (D10); forces shape how, not whether | — |
 | [assert-on-mock-interactions](drafts/assert-on-mock-interactions.md) | anti-pattern | testing | — | Remedy, alternatives and authorised exception; aligning severity with DIRECTIVE_054 | — |
 
 **Scenario 3, COBOL analysis and Java implementation.**
@@ -241,6 +241,32 @@ Two differences affect how the drafts read:
   domain or audience homogeneity are **forces**, so the drafts' scenario rows become judgement
   support for the actor, not machine evaluation. Applicability (activity, language, artefact kind)
   stays machine-evaluable, with three outcomes: pertains, does not pertain, undetermined.
+
+### Further alignment: rulings D5–D10 (2026-12-12)
+
+Source: Wayfinder `dispatch/2026-12-12-architect-rulings-intellectual-representation.md`.
+
+- **D7.** E1 renames `drawbacks` to **`disadvantages`** and adds **`qualifications`**. The split
+  E3 proposed:
+  - **qualifications** state what a practice does and does not claim (corrections of meaning,
+    limits of scope);
+  - **failure_modes** describe observable wrong behaviour while applying it.
+
+  PPP's "Criticism & Clarifications" items do not all map to qualifications. They split three ways:
+  corrections of meaning are qualifications; preconditions are enabling forces; domain adaptations
+  are a resisting force plus a mitigation. The drafts' "Failure modes" sections that quote PPP
+  Criticism (avoid-gold-plating: "not a license to ignore architecture"; safe-to-fail: "does not
+  mean low accountability"; easy-to-change: "validate that potential variability is real") are
+  **qualifications** under this split.
+- **D10.** Allowances have three states (unspecified, none declared, specified), and "none
+  declared" is not an attestation. The DIRECTIVE_050 draft was revised and its earlier
+  "established absence" wording withdrawn. The convention for considerations is now omitted or
+  `none_stated: {note?}`, with no claim of diligence.
+- **D5.** Facets are qualified by pack (`foundation::activity`). Foundation's declarations become
+  the canonical shared facets.
+- **D8, D9.** No inference of forces, and no conditional steps or forms, in the immediate
+  increment. The drafts' observation that a resisting force changes the *form* (safe-to-fail
+  sandbox) stays as judgement support: a resisting force plus a mitigation.
 
 ## Referrals (to the dispatcher, for the Architect)
 

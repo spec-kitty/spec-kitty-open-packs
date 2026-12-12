@@ -1,6 +1,6 @@
 ---
 title: 'E3 draft: DIRECTIVE_050 Credential Handling Discipline (directive)'
-description: A representative E3 artefact for an obligation that binds whatever an actor prefers (E1 scenario 5). It shows established absence of discretion as distinct from missing knowledge.
+description: A representative E3 artefact for an obligation that binds whatever an actor prefers (E1 scenario 5). It shows "none declared" allowances (ruling D10) as distinct from unspecified ones.
 doc_status: draft
 updated: '2026-12-12'
 related:
@@ -57,13 +57,27 @@ too late.
 
 `required`. The obligation is binding.
 
-### Discretion and exceptions: **[∅] established absence**
+### Discretion and exceptions: **none declared** (revised for ruling D10)
 
-- The directive carries no `explicit_allowances`, and its integrity rule *forecloses* the obvious
-  exception ("even temporarily 'to debug and remove later'").
-- That is an **author-stated absence of discretion**, which is different from "no one thought about
-  exceptions". A representation should be able to tell the two apart. The second case is, for
-  example, DIRECTIVE_001, which also has no allowances but has no rule that forecloses one. [?]
+The Architect ruled on this on 2026-12-12 (D10). There are three states: allowances unspecified,
+explicitly none declared, and specified. "None declared" does **not** establish that no governing
+authority can grant an exception, because authorship and governance authority are distinct. It is
+also **not** an attestation that the author considered every case.
+
+For DIRECTIVE_050:
+- **Proposed representation:** `explicit_allowances: {none_declared: {note: …}}`. The note quotes
+  the author's own integrity rule, which excludes one specific practice: "Never write a working
+  credential into a durable artifact (file, commit, log) even temporarily 'to debug and remove
+  later.'"
+- **Why the quote is a note, not a claim:** it records what the author *wrote*, not a guarantee
+  that no exception exists.
+- **Who can still grant an exception:** a governing authority, for example an organisation's
+  charter. Whether one should is outside E3's scope.
+- **Contrast with DIRECTIVE_001:** it has no allowances and no such rule. Its allowances are
+  **unspecified**: not recorded. It is not claimed that the author considered the question.
+
+*Superseded wording:* an earlier version of this draft called 050's state "[∅] established
+absence" or "author-foreclosed discretion". That framing went further than D10 permits and is withdrawn.
 
 ## Scenario check (E1 scenario 5: an obligation that binds despite an actor's preference)
 
@@ -83,7 +97,7 @@ Source: Wayfinder `dispatch/2026-12-12-architect-rulings-applicable-environment-
 | Applicable obligation | An action authenticates to an external system: the directive binds. |
 | Inapplicable obligation | A purely local refactor with no external authentication. The directive does not pertain. That is **not an exemption**: the directive stays adopted, and it pertains again the moment a credential is used. |
 | Applicability undetermined | Would arise if 050 carried a condition and the task did not say whether external calls are made: Charter would report it as potentially applicable with its condition open (D3). **Avoided by keeping 050 unconditional** (see below). |
-| Authorised exception | **None.** The author forecloses the debug case explicitly (considered-absent allowance, quoted above). |
+| Authorised exception | **None declared by the author** (D10). The author's rule names the debug case. A governing authority's power to authorise an exception is not settled by authorship. |
 | Unauthorised circumvention | Printing the token "to debug and remove later", or misstating the environment (claiming no external call) to make the directive not pertain. Stating the environment *accurately* is not circumvention (D1). |
 
 ## Content decision: no machine-evaluable applicability condition (E3, 2026-12-12)
