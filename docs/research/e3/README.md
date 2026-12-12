@@ -5,8 +5,6 @@ doc_status: draft
 updated: '2026-12-12'
 related:
 - research
-- research/open-packs-content-review-2026-12
-- research/open-packs-transfer-section-2026-12-12
 ---
 # E3: Open-Packs intellectual and structural evolution
 
