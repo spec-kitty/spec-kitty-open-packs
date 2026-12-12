@@ -82,6 +82,21 @@ Source: Wayfinder `dispatch/2026-12-12-architect-rulings-applicable-environment-
 | --- | --- |
 | Applicable obligation | An action authenticates to an external system: the directive binds. |
 | Inapplicable obligation | A purely local refactor with no external authentication. The directive does not pertain. That is **not an exemption**: the directive stays adopted, and it pertains again the moment a credential is used. |
-| Applicability undetermined | A task description that does not say whether external calls are made. Charter reports the directive as potentially applicable with its condition open (D3). It neither drops it nor treats it as binding. The actor resolves the question, or refers it. |
+| Applicability undetermined | Would arise if 050 carried a condition and the task did not say whether external calls are made: Charter would report it as potentially applicable with its condition open (D3). **Avoided by keeping 050 unconditional** (see below). |
 | Authorised exception | **None.** The author forecloses the debug case explicitly (considered-absent allowance, quoted above). |
 | Unauthorised circumvention | Printing the token "to debug and remove later", or misstating the environment (claiming no external call) to make the directive not pertain. Stating the environment *accurately* is not circumvention (D1). |
+
+## Content decision: no machine-evaluable applicability condition (E3, 2026-12-12)
+
+E1 raised this point (charter `claude/e1-applicable-environments@1d5f375`). A condition such as
+"external authentication involved" would make every read that does not state that facet answer
+**"undetermined: binding if applicable"** (D3). Most reads will not state it, so the condition would
+add noise rather than information.
+
+**Decision: DIRECTIVE_050 stays unconditional.** The obligation scopes itself. "Never surface a
+credential" is trivially met when no credential is in use, so it is always safe to present it as
+applicable. The `scope` prose keeps saying when it bites.
+
+**Rule of thumb for other directives:** put a machine-evaluable condition on an obligation only
+when (a) the condition is likely to be stated by the reader (activity, language), and (b) presenting
+the obligation where it does not pertain would mislead or burden the actor.
