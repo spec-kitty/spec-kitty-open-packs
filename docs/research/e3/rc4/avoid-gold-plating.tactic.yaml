@@ -1,0 +1,160 @@
+# E3 rc.4 staged artefact — NOT pack content. Candidate shape: E1 design §4 (charter claude/e1-applicable-environments),
+# D7 section names (disadvantages, qualifications), D10 allowance states. Add-only: every field of the released artefact
+# (foundation/tactics/avoid-gold-plating.tactic.yaml @ spec-kitty-open-packs 4f61fe7) is unchanged; only `applicability` and `considerations` are added.
+# `applicability` conditions are basis: derived and need author confirmation.
+# Gate step unchanged pending referral R-E3-1; no importance item that would contradict it.
+id: avoid-gold-plating
+schema_version: '1.0'
+name: Avoid Gold Plating
+purpose: 'Challenge a proposed implementation or design for unnecessary complexity by asking whether each abstraction
+  or feature addresses a current, observed need. Keeps implementation effort proportional to scope, reduces cyclic
+  complexity, and guards against speculative over-engineering that wastes time and calcifies into technical debt.
+
+  '
+steps:
+- title: Identify abstractions and generalisations introduced
+  description: 'List every abstraction layer, configurable hook, generic interface, or optional extension point
+    in the proposed design that goes beyond what the immediate requirements demand. Do not pre-judge; just surface
+    them.
+
+    '
+- title: Apply the "is this needed now?" test
+  description: 'For each item identified, ask: "Is this solving a problem that exists right now?" and "If the future
+    requirement materialises, could it be addressed at that time with reasonable effort?" If both answers are yes-and-yes,
+    the abstraction is likely premature.
+
+    '
+  examples:
+  - A plugin registry for a feature that currently has one implementation — premature.
+  - A configurable timeout because the ops team has already requested per-environment tuning — justified.
+- title: Assess reversibility
+  description: 'Ask: "If we ship the simpler version now and the requirement does arrive, how hard is the refactor?"
+    For easily reversible changes, defer. For changes that calcify quickly (public API, database schema, wire format),
+    a small upfront investment may be justified despite current absence of need.
+
+    '
+- title: Park and note, do not discard
+  description: 'When an abstraction is identified as premature, park the idea in a design note or ADR rather than
+    implementing it. Record the reasoning so the idea is not lost and can be revisited when the need actually surfaces.
+
+    '
+- title: Validate the simplified design
+  description: 'Confirm the stripped-back design still meets all current requirements and adheres to the project''s
+    minimum clean-code bar (readability, naming, test coverage). Avoiding gold plating is not a licence to skip
+    quality.
+
+    '
+- title: Apply the evidence-gate checklist before accepting added complexity
+  description: 'This is the single threshold this tactic owns for accepting an abstraction or generalisation beyond
+    what current requirements demand; other tactics reference it rather than restating their own bar. Proceed with
+    the added complexity only if 5+ of these 7 apply: (1) Can you point to 3+ real instances where the current,
+    simpler approach failed? (2) Have you quantified the impact? (3) Have you evaluated "do nothing" as an option?
+    (4) Have you explored simpler alternatives first? (5) Does the change preserve or enhance core architectural
+    values? (6) Are you not prescribing too early? (7) Does the change achieve significant value at proportional
+    cost? Record the accept/reject decision together with the do-nothing baseline and the alternatives considered,
+    documented per DIRECTIVE_003 (decision documentation), which the review action delivers. An added complexity
+    that conflicts with an existing ADR must propose to supersede that ADR or be rejected. Apply this gate to small
+    additions too, not only large ones.
+
+    '
+  examples:
+  - '5/7 checks apply: 4 real failures logged, impact quantified, do-nothing evaluated and rejected, simpler alternatives
+    explored, and the change preserves architectural values -- proceed.'
+  - Only 2/7 checks apply and there is no evidence of 3+ real failures -- defer the abstraction and note it in a
+    design note instead.
+failure_modes:
+- Complexity creep — each small addition looks reasonable in isolation, but the cumulative effect degrades simplicity;
+  apply this gate to small changes too.
+- 'Gold plating: adding features just in case or for completeness, or solving hypothetical future problems.'
+- 'Premature abstraction: building lookup tables, frameworks or automation before the pattern or the manual process
+  has proved itself.'
+applicability:
+- facet: foundation::activity
+  any_of:
+  - design
+  - implementation
+  - review
+  basis: derived
+considerations:
+  enabling_forces:
+  - text: 'Clear immediate requirements: the problem is well-defined and unlikely to change drastically in the short
+      term'
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Enablers
+  - text: Cost-sensitive work, where development time is expensive and efficiency is critical
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Enablers
+  - text: Readability and maintainability are priorities
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Enablers
+  - text: 'Limited lifespan: the code is expected to be decommissioned in the short to mid term'
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Enablers
+  resisting_forces:
+  - id: rf-long-term
+    text: Long-term projects where scalability and extensibility are major concerns
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Deterrents
+  - id: rf-future
+    text: Anticipating significant future requirements is crucial
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Deterrents
+  - text: High-complexity systems, where thinking ahead can prevent larger issues down the line
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Deterrents
+  - text: Unclear requirements, vaguely described or likely to change significantly in the short term
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Deterrents
+  - id: rf-regulated
+    text: Safety-critical or highly regulated domains may need more upfront investment
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Criticism
+  benefits:
+  - text: The level of refinement matches the problem scope and expected lifespan
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Rationale
+  - text: Avoids complexity that makes code harder to understand and maintain, and optimisation of problems that
+      never materialise
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Rationale
+  disadvantages:
+  - text: An emphasis on the present may neglect future needs and lead to frequent refactoring
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Consequences
+  - id: dis-debt
+    text: Consistent under-design accumulates technical debt and leaves the codebase fragile when new requirements
+      emerge
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Consequences
+  - id: dis-morale
+    text: Developers may feel demotivated when their ideas for better designs are consistently postponed
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Consequences
+  mitigations:
+  - text: Regular reviews and refactoring to address technical debt
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Mitigation
+    addresses:
+    - dis-debt
+  - text: Guidelines on when to anticipate future needs; adapt the heuristic to compliance or risk thresholds
+    basis: source-stated
+    ref: 'penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Mitigation; #Criticism'
+    addresses:
+    - rf-long-term
+    - rf-future
+    - rf-regulated
+  rationale:
+  - text: 'Present simplicity against future flexibility: reversibility decides it, deferring what is easily reversed
+      and investing early in what calcifies (public API, database schema, wire format)'
+    basis: current
+    ref: reversibility step
+  - text: 'Analysis depth should match the stakes: trade-offs are enumerated to the degree the decision warrants;
+      over-elaborating the analysis is itself gold plating'
+    basis: source-stated
+    ref: spec-kitty@623057f97 src/doctrine/directives/_proposed/007-trade-off-assessment-protocol.directive.yaml
+      (never shipped)
+  qualifications:
+  - text: Avoiding gold plating is not a licence to ignore architecture; the goal is sequencing improvements, not
+      abandoning quality
+    basis: source-stated
+    ref: penguin-pragmatic-patterns@fbffe04 content/practices/avoid_gold_plating.md#Criticism

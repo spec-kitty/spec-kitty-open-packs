@@ -1,0 +1,71 @@
+---
+title: 'E3: rc.4 staged artefacts (I-1)'
+description: The five add-only Open-Packs artefacts staged for Charter rc.4 increment I-1, in E1's candidate shape, with the expected consumer-scenario answers. Staged here until the Charter schema and the charter pin bump exist.
+doc_status: draft
+updated: '2026-12-12'
+related:
+- research/e3
+---
+# E3: rc.4 staged artefacts (I-1)
+
+**Authority.** The Architect's I-1 authorisation of 2026-12-12 (staging B), relayed by the
+dispatcher. These files are **staged, not pack content**. They move into `packs/` on a topic
+branch, as a PR, once the Charter schema exists and open-packs' `charter.lock.yaml` is bumped to
+it. Field names follow E1's candidate shape (design §4) and rulings D7 and D10, and are expected
+to change with the schema.
+
+## The five artefacts
+
+| File | Released artefact | Added |
+| --- | --- | --- |
+| `avoid-gold-plating.tactic.yaml` | foundation tactic | `applicability` (activity); considerations: 4 enabling, 5 resisting, 2 benefits, 3 disadvantages, 2 mitigations, 2 rationale (one from the never-shipped DIRECTIVE_007), 1 qualification; 2 failure modes from upstream 021. **The gate step is unchanged** (R-E3-1), and there is no importance item that would contradict it. |
+| `safe-to-fail-experiment.tactic.yaml` | foundation tactic | `applicability` (exploration); considerations: 5 enabling, 5 resisting (incl. safety-critical and regulatory), 1 benefit, 5 disadvantages, 5 mitigations with `addresses`, 1 qualification, 1 alternative; 2 failure modes. |
+| `easy-to-change.tactic.yaml` | foundation tactic | `applicability` (design, design-review, review); considerations: 5 enabling, 4 resisting, 2 benefits, 2 disadvantages, 1 mitigation, 1 qualification, 1 alternative. |
+| `050-credential-handling-discipline.directive.yaml` | foundation directive | `explicit_allowances: {none_declared: {note}}` (D10). **No `applicability`**: a content decision, because the obligation scopes itself. Force is unchanged (`required`). |
+| `047-audience-oriented-writing.directive.yaml` | writing directive | `applicability` (medium is human-facing text, activity is drafting or revision); considerations: 4 enabling, 3 resisting, 2 benefits, 4 disadvantages, 3 mitigations, 2 qualifications (1 derived). Force is unchanged (`advisory`). The R-E3-4 rewording is **not** included. |
+
+**What "add-only" means here.** Every existing field keeps its released value. New keys are added,
+and new items are appended to `failure_modes`. No obligation, force, gate or step changes, so no
+referral is needed.
+
+**Basis of each item:**
+- Every consideration is `source-stated`, quoting PPP `fbffe04`, core `623057f97`, or the current
+  artefact, with one exception: the second qualification of 047 is `derived`.
+- **Every `applicability` condition is `derived`** and needs the author's confirmation, together
+  with the facet values. That is one batched review by the Architect.
+
+**Provenance.** U-1's PR #386 adds the PPP provenance lines to the `notes` of the three tactics.
+Those lines are not duplicated here. Rebase on #386 when it lands.
+
+## Expected consumer-scenario answers
+
+These are the executable check's expectations, consumed through E2's effective list and action
+context with `?env=facet:value`. The scenario is the COBOL-to-Java migration book: one established
+activation, with activities that change (D4).
+
+| Stated environment | avoid-gold-plating | safe-to-fail-experiment | easy-to-change | DIRECTIVE_050 | DIRECTIVE_047 |
+| --- | --- | --- | --- | --- | --- |
+| `activity: analysis` (COBOL analysis) | inapplicable (`activity`) | inapplicable | inapplicable | applicable, `required` | inapplicable (`activity`); `medium` not stated |
+| `activity: implementation` (Java) | applicable; considerations served | inapplicable | inapplicable | applicable, `required` | inapplicable (`activity`) |
+| `activity: design-review` | inapplicable | inapplicable | applicable; considerations served | applicable, `required` | inapplicable |
+| `activity: exploration` | inapplicable | applicable; `rf-domain` and its sandbox mitigation served | inapplicable | applicable, `required` | inapplicable |
+| `activity: drafting`, `medium: human-facing-text` (book chapter) | inapplicable | inapplicable | inapplicable | applicable, `required` | **applicable**, `advisory`; considerations served |
+| `activity: drafting`, `medium` not stated | inapplicable | inapplicable | inapplicable | applicable, `required` | **undetermined** (`medium` open, D3). Not dropped and not treated as applicable. |
+| No environment stated | undetermined (`activity` open) | undetermined | undetermined | applicable, `required` | undetermined |
+
+**Invariants the check asserts:**
+1. Changing the stated activity never changes the activation (D4).
+2. Charter returns no suitability verdict. Considerations are served unevaluated, with their
+   `basis` and `ref` (D7, D8).
+3. DIRECTIVE_050's allowances read "none declared" and never as "no exception possible" (D10).
+4. An inapplicable directive is reported as inapplicable, not as exempted (D1).
+5. No item is silently dropped while its applicability is undetermined (D3).
+
+## Open points with E1
+
+- **The facet values** `design-review`, `drafting`, `revision`, `exploration` and
+  `human-facing-text` are taken from E1's design §4 candidate list. They need the author's
+  confirmation.
+- **The spelling of `none_declared`** when `explicit_allowances` is otherwise a list.
+- **Applicability on directives.** Whether the per-condition `basis` stays inside `applicability`
+  or moves to a sibling field.
