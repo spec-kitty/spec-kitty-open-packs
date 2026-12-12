@@ -58,9 +58,9 @@ and `213ce9d`. Everything Kira needs from it is reproduced below.
 
 ### 0.3 Not reachable
 
-- **The Pragmatic Penguin Patterns library** (`https://patterns.sddevelopment.be/`, and its source
-  repository `penguin-pragmatic-patterns`). It was not fetched. The only evidence about it comes
-  from core's import ledgers (LED), which quote its intent.
+- **The Pragmatic Penguin Patterns library (PPP).** This was unreachable in the first pass. It has
+  since been reached: the environment now allows `patterns.sddevelopment.be`, and the source
+  repository `sddevelopment-be/penguin-pragmatic-patterns@fbffe04` (2026-02-08) was read. See §CA.3.
 - **example-zombies.** Not reached.
 - **Discussions held outside git.**
 - **Core's upgrade migration** that retires ids in consumer projects. It is named in core
@@ -231,7 +231,7 @@ Every disappearance traces to a commit that states the action.
 | **Accidentally lost or distorted** | (A) Lenient adherence | E.1. |
 | | (B) Directive procedures extracted into procedure files | H `6aa70d9` (2026-11-06): "Turns the directives' inline `procedures` prose into standalone procedure artifacts … Thin procedures thickened with a method and a checkable exit". Procedures went from 23 to 89. The sampled extraction is faithful and even narrows the obligation: `term-interpretation-alignment` ✔ exit is "real ambiguity was settled by the requester". But "checkable exit" added recorded-artefact outcomes. `procedures/agent-self-declaration` (S) applies to any agent and demands a closing "constraint by constraint" confirmation, while its source DIRECTIVE_049 ✔ is `advisory` and scoped to specialist profiles. |
 | | (C) Anti-pattern remedies moved into edge reasons | E.3. |
-| | (D) Penguin-pattern "deterrents" never carried | LED `penguin-pragmatic-patterns/candidates/avoid-gold-plating.import.yaml` ✔ adaptation note: "Include the deterrents (long-term projects, safety-critical contexts) as step guards." `safe-to-fail-experiment.import.yaml` ✔: "Safety-critical and regulatory domains require simulation/sandbox adaptations — note in tactic guards." The shipped tactics at S0, S1 and NOW contain **none** of "safety-critical", "regulat", "sandbox", "long-term" or "deterr" ✔ (0 matches in each). These unfavourable circumstances were lost at adoption, not in later reorganisation. Caveat: the PPP source text itself was not reachable. |
+| | (D) Penguin-pattern "deterrents" never carried | LED `penguin-pragmatic-patterns/candidates/avoid-gold-plating.import.yaml` ✔ adaptation note: "Include the deterrents (long-term projects, safety-critical contexts) as step guards." `safe-to-fail-experiment.import.yaml` ✔: "Safety-critical and regulatory domains require simulation/sandbox adaptations — note in tactic guards." The shipped tactics at S0, S1 and NOW contain **none** of "safety-critical", "regulat", "sandbox", "long-term" or "deterr" ✔ (0 matches in each). These unfavourable circumstances were lost at adoption, not in later reorganisation. The PPP source text has since been read and confirms them (§CA.3). |
 | | (E) Quantitative gate added beyond the import intent | NOW `foundation/tactics/avoid-gold-plating.tactic.yaml` ✔: "Proceed with the added complexity only if 5+ of these 7 apply: (1) Can you point to 3+ real instances …" and "Apply this gate to small additions too". LED's intent was "self-assessment questions". A count threshold turns judgement questions into a score. |
 | **Continuity uncertain** | UP 023's "Should NOT ask" tier | Not in LED waves, with no current equivalent. This is relevant to DIRECTIVE_032's disproportion. |
 | | DIRECTIVE_007 Trade-off Assessment Protocol | S0 `src/doctrine/directives/_proposed/007-trade-off-assessment-protocol.directive.yaml` ✔: "attributes and trade-offs are enumerated to the degree the decision warrants … over-elaborating it wastes capacity on gold-plating the analysis itself." LED named it the governing directive for avoid-gold-plating and safe-to-fail. It was removed with the curation pipeline (core `db451b8fe`, 2026-04-14, "Phase 1 excision …"). It is not in NOW. Whether the content was retired on purpose or dropped with the pipeline is **uncertain**. |
@@ -459,8 +459,8 @@ may protect adopters, but it is the kind of transfer commission §2.3 asks to sc
 
 ## CA. Contextual applicability: existing findings (Part 1 and Part 3 §5)
 
-This section uses existing evidence only and is no new investigation. The Pragmatic Penguin
-Patterns library was not reachable. What is known of its intent comes from LED (E.4 D).
+This section is drawn from existing findings, plus one targeted comparison against the Pragmatic
+Penguin Patterns source (§CA.3), made once the site became reachable.
 
 ### CA.1 Examples in current and historical artefacts
 
@@ -532,6 +532,87 @@ material can only inform actors' judgement. It cannot be resolved by Charter unl
 explicit as applicability conditions. Doing that is a design question (D-C), and nothing here
 recommends a schema.
 
+### CA.3 Pragmatic Penguin Patterns compared with the derived open-packs artefacts
+
+**Source.** `sddevelopment-be/penguin-pragmatic-patterns@fbffe04`, published at
+`https://patterns.sddevelopment.be/` (HTTP 200 once allowed). Of its 132 content pages, 37 are
+under `content/practices/`.
+
+**The PPP form.** The practice archetype (`archetypes/practice.md` ✔) prescribes these sections:
+
+- Context
+- Problem statement
+- Intent
+- **Contextual forces**, split into **Enablers** ("Contextual factors that increase the viability of implementing the pattern") and **Deterrents** ("Contextual factors that decrease the viability …")
+- Solution
+- **Rationale**
+- **Consequences** ("highlight potential unintended effects")
+- Examples
+
+Most practices also carry **Mitigation strategies** and **Criticism & Clarifications**. Of the 36
+practices other than the index and the template:
+- all 36 have both Enablers and Deterrents;
+- 32 have Rationale;
+- 34 have Consequences (✔, by section heading).
+
+This is close to the Architect's Part 1 list: favourable and unfavourable circumstances,
+enabling and resisting forces, benefits and disadvantages, rationale and trade-offs.
+
+**Comparison method.** Each PPP practice with an identifiable open-packs counterpart was paired
+with it. Pairs come from LED `resulting_artifacts`/`adaptation`, or are matched by name and marked
+"name". For each pair the counterpart's fields were listed, and it was searched for the PPP
+deterrent and consequence vocabulary and for any citation of PPP.
+
+| PPP practice (Enablers / Deterrents / Consequences, as bullet counts) | Open-packs artefact (NOW `f3349a7`) | Mapping | Fields | Forces carried? |
+| --- | --- | --- | --- | --- |
+| `avoid_gold_plating` (4/4/4) | `foundation/tactics/avoid-gold-plating.tactic.yaml` | LED | purpose, steps, failure_modes (1) | **Partly, one deterrent only.** The step "Assess reversibility … For changes that calcify quickly (public API, database schema, wire format), a small upfront investment may be justified" echoes "Future-Proofing Needed". Absent: "Long-Term Projects", "High-Complexity Systems", "Unclear Requirements"; all 4 enablers; all 4 consequences (technical debt, team demotivation …); "Criticism & Clarifications" ("Teams in safety-critical or highly regulated domains may need more upfront investment"). |
+| `safe_to_fail` (5/4/5) | `foundation/tactics/analysis/safe-to-fail-experiment.tactic.yaml` | LED | purpose, steps | **No.** The guardrails are kept ("'Safe to fail' does not mean no accountability"). Absent: the deterrents (for example "Environment prioritizes optics over results, punishing failure"; "Presence of an expert …"), the consequences ("Psychological Impact of Repeated Failures" …) and the safety-critical/regulatory clarification. |
+| `easy_to_change` (4/4/4) | `foundation/tactics/easy-to-change.tactic.yaml` | LED | purpose, steps | **No.** Absent: the deterrents ("Legacy monoliths with deep coupling …", "Teams measured purely on feature output …", "High regulatory friction …") and the enablers ("A culture that budgets for refactoring …"). |
+| `AMMERSE_impact_analysis` (4/4/3) | `architecture/tactics/analysis/ammerse-impact-analysis.tactic.yaml` | LED | purpose, steps | No circumstance or consequence vocabulary found. |
+| `how_do_we_make_this_fail` (4/2/3) | `foundation/tactics/analysis/premortem-risk-identification.tactic.yaml` | LED | purpose, steps | No circumstance or consequence vocabulary found. |
+| `do_the_important_things` (4/4/5) | `foundation/tactics/eisenhower-prioritisation.tactic.yaml` | LED | purpose, steps | **One guard kept** ("Do not adopt someone else's importance framing as your own", as LED asked). The circumstances are absent. |
+| `quad_A_test_structure` (3/3/3) | `testing/styleguides/quadruple-a-test-format.styleguide.yaml` | name | principles, patterns | **No.** Absent: the deterrents ("Legacy tests rely on complex shared state …", "The runtime heavily penalises repeated setup or teardown …"). |
+| `define_test_boundaries` (6/7/6) | `foundation/tactics/testing/test-boundaries-by-responsibility.tactic.yaml` | name (LED shows it came via the quickstart import) | purpose, steps, failure_modes (5) | **No** circumstances. Absent: the deterrents ("Unstructured or monolithic system architecture", "High reliance on external services … with limited internal functionality"). Its failure_modes describe misapplication, not PPP's consequences (not compared item by item). |
+| `fail_fast` (5/5/6) | `foundation/tactics/input-validation-fail-fast.tactic.yaml` | name | purpose, steps, failure_modes (5) | No circumstance vocabulary found. |
+| `traceable_decisions` (6/6/–) | `foundation/tactics/communication/traceable-decisions.tactic.yaml` | name | purpose, steps, failure_modes (3) | No circumstance vocabulary found. |
+
+**Observations, all ✔ at NOW `f3349a7`:**
+
+1. **Enablers and deterrents.** In all ten pairs, no counterpart carries PPP's Enablers or
+   Deterrents as such. One deterrent survives as a step (avoid-gold-plating, reversibility). One
+   guard survives (eisenhower).
+2. **Consequences and mitigations.** These, the PPP's statement of disadvantages and unintended
+   effects, were not carried as such. `failure_modes` exist on three counterparts, but they
+   describe *misapplying the tactic*, not the *consequences of applying it well*. The tactic schema
+   has no field for consequences, and none for favourable or unfavourable circumstances (§CA.2).
+3. **Citations.** None of the ten counterparts cites PPP or `sddevelopment`. The six NOW files that
+   do cite `sddevelopment` are different artefacts.
+4. **Where the loss happened.** The PPP deterrents were already absent in S0 and S1 (E.4 D), so
+   they were lost **at adoption**, not by later reorganisation. LED shows the adopters meant to
+   keep some of them ("Include the deterrents … as step guards").
+5. **Counter-evidence.** PPP's *Solution* content is generally well represented as tactic
+   `steps`, sometimes with better worked examples (for example the safe-to-fail hypothesis
+   examples). The loss is specific to environmental forces, consequences and clarifications,
+   not to the method.
+6. **Unmatched practices.** PPP practices with no counterpart found by name or LED include
+   `target_audience_personas` (writing has persona-oriented directives and styleguides; not
+   compared) and `keep_a_changelog`.
+
+**Interpretation, under the Architect's distinctions.** PPP expresses the **suitability** of a
+practice under circumstances, as enabling and resisting forces, plus its **benefits and
+disadvantages** (rationale, consequences). It deliberately says nothing about obligation: a
+deterrent "decrease[s] the viability", which is not a prohibition. The derived artefacts keep the
+**method** and drop the **suitability** material. Meanwhile some acquired **normative force** or
+quantitative gates that PPP does not have (avoid-gold-plating's "5+ of these 7 … Apply this gate
+to small additions too"). That reverses the Architect's ordering: suitability was lost, and
+obligation was added.
+
+Because Charter is deterministic, PPP-style suitability material would serve actors' judgement
+(an offering to discover and assess), not Charter resolution, unless parts of it are made explicit
+as applicability conditions. **The hypothesis in Part 3 §5 is supported for the matched set:**
+this material is absent from the current offering. Whether to carry it, and in what form, is left
+to Kira's scoping (D-C). No schema is proposed here.
+
 ## Outstanding questions
 
 Questions answerable from existing evidence, which maintainers can check:
@@ -540,7 +621,7 @@ Questions answerable from existing evidence, which maintainers can check:
 - **(c)** How many of the 131 remedy-less anti-patterns carry their remedy in an edge reason?
 
 Questions that need new access or research:
-- **(d)** What the PPP articles say about forces and circumstances. This needs patterns.sddevelopment.be.
+- **(d)** ~~What the PPP articles say about forces and circumstances.~~ Answered for the matched set in §CA.3. Not yet checked: the PPP *concepts* and *pillars*, and whether anything in open-packs maps to the PPP practices that have no counterpart.
 - **(e)** Whether core's id-retirement migration preserved meaning for adopters. This needs that migration read.
 - **(f)** Who owns retirement and rename history as a guarantee to adopters: the content
   publisher, Charter or the consumer. This connects to D-M.
