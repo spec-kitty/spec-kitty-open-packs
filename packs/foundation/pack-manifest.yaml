@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 9c670458d41711df5c542d2bb0ed40f86af291ac7697e228a41743ba50493b28
+manifest_hash: ab546cf1797a2c8e6fe59a023db52fc09f54c7d48d462589229976aa65de7862
 constituents:
 - kind: agent_profile
   id: analyst-annie
@@ -88,7 +88,7 @@ constituents:
 - kind: anti_pattern
   id: mock-owned-logic-to-pin-a-call-contract
   path: anti_patterns/mock-owned-logic-to-pin-a-call-contract.anti-pattern.yaml
-  content_hash: 4e856688034b67fb73c396566e664b75c9e3309bc4fdf81620a4aed664fe2a18
+  content_hash: 627ad771450ca19be8e3d931982a5e293ad31e92cfecb807a9f2190fddbc0919
 - kind: anti_pattern
   id: model-tier-mismatch
   path: anti_patterns/model-tier-mismatch.anti-pattern.yaml
