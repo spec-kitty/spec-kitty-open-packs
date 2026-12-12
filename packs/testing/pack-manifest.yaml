@@ -1,5 +1,5 @@
 schema_version: '1.0'
-manifest_hash: 05c964734838a281664ff4db949471df198a74b49c54b8b57dae234d0f77f4b5
+manifest_hash: 608a2625cf95c28e6b6f0f701237ff58be94e93a692bd0bca3ea171c672e3a29
 constituents:
 - kind: agent_profile
   id: debugger-debbie
@@ -232,7 +232,7 @@ constituents:
 - kind: tactic
   id: zombies-tdd
   path: tactics/testing/zombies-tdd.tactic.yaml
-  content_hash: 840a48d16f2cb9cae7e968511eefe4f723eb0a5e0dc584751fdc3cfb2d9548e7
+  content_hash: 8cdc4ab53928cb9ba64e891b3f28f50ced5e1eb6c6c5379c594985af1cb9d9bc
 - kind: toolguide
   id: gherkin
   path: toolguides/gherkin.toolguide.yaml
