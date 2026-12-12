@@ -1080,6 +1080,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Quadruple-A states its relation to the published practice and restores clean-up; DIRECTIVE_047 states
+  importance instead of force** (Operation Enlightened Kitty E3; findings R-E3-2 and R-E3-4, settled within remit).
+  - `testing` styleguide `quadruple-a-test-format`: a principle names the published Quadruple-A (Pragmatic
+    Penguin Patterns: Arrange, Act, Assert, After) and how this styleguide differs (the assumption check is a
+    phase), and a pattern restores cleaning up what the test dirtied, which the published After phase carried.
+    The four phases this styleguide names are unchanged.
+  - `writing` directive DIRECTIVE_047: the integrity rule "incomplete, not merely stylistically weak" claimed
+    more force than the directive's `advisory` default (ADR 2026-11-18-1: prose never restates force); it now
+    states why naming the audience matters. The enforcement default is unchanged.
+
 - **The release bump keeps its tokens away from the release it reads, and checks where the jars came from**
   (#310; epic #287).
   - **Token scope.** The charter track now re-derives the packs in a job of its own, `derive`, which has no
