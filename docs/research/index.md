@@ -2,7 +2,7 @@
 title: Research
 description: "Pre-decision investigations for spec-kitty-open-packs: feasibility studies, blocker analysis, and structural advice grounding the decisions recorded under docs/architecture/adr."
 doc_status: active
-updated: '2026-07-18'
+updated: '2026-12-12'
 related:
 - architecture
 - architecture/vision
@@ -37,3 +37,12 @@ that is planned-but-not-landed. The recommended path decouples the docsite from 
 packages and generates its own interim integrity tags. See the
 [docsite design](../architecture/docsite-design.md) and the
 [ADRs](../architecture/adr/index.md) for the decisions this research produced.
+
+## E3: Open-Packs intellectual and structural evolution (2026-12-12)
+
+Operation Enlightened Kitty strand E3 covers several findings: the PPP deterrents lost at
+import, the content and disposition of DIRECTIVE_007, the lineage of the five-of-seven gate, and
+how requester-controlled lenient adherence became author-defined enforcement. It also covers
+artefact, semantic and expressive fidelity. It adds eight representative revised artefacts
+(drafts only; the released packs are unchanged) and a proportionate pack-update strategy:
+[E3](e3/README.md).
