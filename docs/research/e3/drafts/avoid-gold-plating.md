@@ -154,7 +154,7 @@ From UP 021, "Anti-Patterns to Avoid", plus C and PPP:
 | --- | --- | --- |
 | Applicable? | Yes (activity) | Yes (activity) |
 | Suitability | Enablers dominate (limited lifespan) | Deterrents present (long-term, future-proofing, calcifying interfaces) |
-| Who decides | Charter can only resolve "applicable". Suitability needs the expected lifespan, which an environment may or may not declare; when it doesn't, the actor judges. | Same. The tactic's own reversibility step guides the actor. |
+| Who decides | Charter can only resolve "applicable". Expected lifespan is a force, not a condition (E1 FR-5 at charter `claude/e1-applicable-environments@e3e562e`). Charter passes it to the actor as judgement support, and the actor judges. | Same. The tactic's own reversibility step guides the actor. |
 | Obligation | None from this tactic in either case. | None from this tactic. |
 
 ## Option A: expressible in today's schema

@@ -208,6 +208,40 @@ See above. Proposed to E5 for the reference.
 - The check caught and fixed one YAML quoting error in the anti-pattern draft.
 - Manifests and digests were not restamped. That is out of scope for drafts.
 
+## Alignment with E1's candidate representation
+
+E1's candidate is at charter `claude/e1-applicable-environments@e3e562e`: requirements FR-5, FR-13
+and FR-15, and `artefacts.md`. It adopts four E3 requests:
+- `failure_modes` is kept separate from `drawbacks`;
+- an `importance` section;
+- `absent: {text, basis, ref}` for established absence;
+- a per-item `basis`: source-stated, current or derived. These match the [S], [C] and [D] markers here.
+
+How the draft sections map to E1's names:
+
+| Draft section | E1 name |
+| --- | --- |
+| Suitability: enabling forces | `forces.enabling` |
+| Suitability: resisting forces | `forces.resisting` |
+| Benefits | `consequences.benefits` |
+| Disadvantages and consequences | `consequences.drawbacks` |
+| Mitigations | `mitigations`, with `addresses: [id]` |
+| Rationale | `rationale` |
+| Alternatives | `alternatives` |
+| Failure modes | `failure_modes` |
+| Normative character, the author's designed adherence | `importance` |
+| Discretion and exceptions | **`explicit_allowances`** (see the first difference below) |
+
+Two differences affect how the drafts read:
+
+- **Exceptions are force, not judgement support.** E1 moves discretion and exceptions out of the
+  considerations and into `explicit_allowances`, which gains a considered-absent form. That fits
+  DIRECTIVE_050's foreclosed debug exception and DIRECTIVE_032's proposed allowances (R-E3-3).
+- **Conditions express pertinence only.** Facts such as expected lifespan, a safety-critical
+  domain or audience homogeneity are **forces**, so the drafts' scenario rows become judgement
+  support for the actor, not machine evaluation. Applicability (activity, language, artefact kind)
+  stays machine-evaluable, with three outcomes: pertains, does not pertain, undetermined.
+
 ## Referrals (to the dispatcher, for the Architect)
 
 | Id | Question | E3 recommendation |
