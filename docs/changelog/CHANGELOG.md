@@ -1080,6 +1080,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Artefacts imported from the upstream quickstart name their source again** (open-packs content review 2026-12,
+  §6.2 and §6.3 item 5). The record of where this doctrine came from stayed in core's import ledgers
+  (`spec-kitty/spec-kitty@623057f97`, `src/doctrine/_reference/quickstart-agent-augmented-development/`), so this
+  repository had none. Twelve artefacts now carry one provenance line naming the upstream file in
+  `sddevelopment-be/quickstart_agent-augmented-development` (at `141d273`), the ledger, and the adaptation intent
+  the ledger records, in quotation marks:
+  - in `intent`: DIRECTIVE_031 and DIRECTIVE_032;
+  - in `notes`: nine tactics and procedure `test-first-bug-fixing`.
+
+  The `python-pedro` profile, the `python-conventions` styleguide and the `python-review-checks` toolguide have no
+  non-normative field to carry such a line, so they are left as they are. No rule changed.
 - **The release bump keeps its tokens away from the release it reads, and checks where the jars came from**
   (#310; epic #287).
   - **Token scope.** The charter track now re-derives the packs in a job of its own, `derive`, which has no
