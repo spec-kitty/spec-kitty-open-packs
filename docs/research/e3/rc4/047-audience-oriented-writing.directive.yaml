@@ -3,6 +3,8 @@
 # (writing/directives/047-audience-oriented-writing.directive.yaml @ spec-kitty-open-packs 4f61fe7) is unchanged; only `applicability` and `considerations` are added.
 # `applicability` conditions are basis: derived and need author confirmation.
 # Prose-force rewording (R-E3-4) NOT included.
+# Spec: charter claude/e1-applicable-environments@24ec4c3 i1-specification.md. Conditions are E3 derivations awaiting
+# author confirmation (no basis field on conditions in the spec; recorded here and in the PR body instead).
 id: DIRECTIVE_047
 schema_version: '1.0'
 title: Audience-Oriented Writing
@@ -33,12 +35,10 @@ applicability:
 - facet: foundation::medium
   any_of:
   - human-facing-text
-  basis: derived
 - facet: foundation::activity
   any_of:
   - drafting
   - revision
-  basis: derived
 considerations:
   enabling_forces:
   - text: 'A diverse audience: one piece of content serves several roles'

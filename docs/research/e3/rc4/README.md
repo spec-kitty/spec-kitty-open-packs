@@ -61,11 +61,25 @@ activation, with activities that change (D4).
 4. An inapplicable directive is reported as inapplicable, not as exempted (D1).
 5. No item is silently dropped while its applicability is undetermined (D3).
 
-## Open points with E1
+## Aligned with E1's I-1 specification
 
-- **The facet values** `design-review`, `drafting`, `revision`, `exploration` and
-  `human-facing-text` are taken from E1's design §4 candidate list. They need the author's
-  confirmation.
-- **The spelling of `none_declared`** when `explicit_allowances` is otherwise a list.
-- **Applicability on directives.** Whether the per-condition `basis` stays inside `applicability`
-  or moves to a sibling field.
+Source: charter `claude/e1-applicable-environments@24ec4c3`, `i1-specification.md`.
+
+- **Conditions** are `{facet, any_of}`, with no per-condition `basis`. Foundation artefacts use
+  the bare `activity`. DIRECTIVE_047 (writing pack) uses `foundation::activity` and
+  `foundation::medium`. That the conditions are E3 derivations awaiting the author's confirmation
+  is recorded in each file's header and goes in the PR body.
+- **Considerations.** An omitted section means unspecified; there is no "none" form for sections.
+- **DIRECTIVE_050** uses `explicit_allowances: {none_declared: {note, ref}}` and stays unconditional.
+- **`foundation-facets.yaml`** is the staged `packs/foundation/facets.yaml`:
+  - `activity` (one): analysis, design, design-review, implementation, review, exploration, drafting, revision;
+  - `medium` (many): human-facing-text, source-code, machine-output.
+
+  `medium` is `many` because the book activation's established fact is
+  `medium: [human-facing-text, source-code]`. **E1 should confirm this**: the design §4 draft said `one`.
+- **`book-project-copies/`** holds labelled copies of the five artefacts for Charter's example
+  book-project pack, which E2 assembles. Facet references in the copies are bare, for the example
+  facet pack to qualify.
+
+Validation waits for the rc.4 pack-doctor. The PR follows this repository's rules: CI, ready on
+green, and the operator merges.

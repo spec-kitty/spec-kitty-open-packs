@@ -3,6 +3,8 @@
 # (foundation/tactics/avoid-gold-plating.tactic.yaml @ spec-kitty-open-packs 4f61fe7) is unchanged; only `applicability` and `considerations` are added.
 # `applicability` conditions are basis: derived and need author confirmation.
 # Gate step unchanged pending referral R-E3-1; no importance item that would contradict it.
+# Spec: charter claude/e1-applicable-environments@24ec4c3 i1-specification.md. Conditions are E3 derivations awaiting
+# author confirmation (no basis field on conditions in the spec; recorded here and in the PR body instead).
 id: avoid-gold-plating
 schema_version: '1.0'
 name: Avoid Gold Plating
@@ -69,12 +71,11 @@ failure_modes:
 - 'Premature abstraction: building lookup tables, frameworks or automation before the pattern or the manual process
   has proved itself.'
 applicability:
-- facet: foundation::activity
+- facet: activity
   any_of:
   - design
   - implementation
   - review
-  basis: derived
 considerations:
   enabling_forces:
   - text: 'Clear immediate requirements: the problem is well-defined and unlikely to change drastically in the short

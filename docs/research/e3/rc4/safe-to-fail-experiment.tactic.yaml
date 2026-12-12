@@ -2,6 +2,8 @@
 # D7 section names (disadvantages, qualifications), D10 allowance states. Add-only: every field of the released artefact
 # (foundation/tactics/analysis/safe-to-fail-experiment.tactic.yaml @ spec-kitty-open-packs 4f61fe7) is unchanged; only `applicability` and `considerations` are added.
 # `applicability` conditions are basis: derived and need author confirmation.
+# Spec: charter claude/e1-applicable-environments@24ec4c3 i1-specification.md. Conditions are E3 derivations awaiting
+# author confirmation (no basis field on conditions in the spec; recorded here and in the PR body instead).
 id: safe-to-fail-experiment
 schema_version: '1.0'
 name: Safe-to-Fail Experiment
@@ -46,10 +48,9 @@ steps:
   - 'Experiment result: the framework reduces boilerplate by 35%, but type inference errors make it slower to debug.
     Recommendation: pilot on a non-critical service before committing to migration.'
 applicability:
-- facet: foundation::activity
+- facet: activity
   any_of:
   - exploration
-  basis: derived
 considerations:
   enabling_forces:
   - text: Learning goals are clear and motivating
