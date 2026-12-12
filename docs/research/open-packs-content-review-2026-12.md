@@ -430,7 +430,7 @@ not a verdict.
 5. **Churn.**
    - 69 commit subjects in `spec-kitty-open-packs` describe a split, fold, move, reclassification,
      extraction or rename.
-   - Seven breaking (`!:`) restructurings landed between 2026-11-05 and 2026-11-11 alone.
+   - Ten breaking (`!:`) restructurings landed between 2026-11-05 and 2026-11-11 alone.
    - The mission tier was reshaped at least three times (`actions/*/index.yaml` and
      `mission-steps/` in core, then `86d9284` "one mission-type file per type").
 6. **Splits that multiplied artefacts.** Two mechanical splits added about 330 files: directive procedures into procedure
