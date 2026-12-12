@@ -1080,6 +1080,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🔄 Changed
 
+- **Seven refactoring anti-patterns name the tactic that remedies them** (open-packs content review 2026-12, §6.2 C
+  and §6.3 item 1). The remedy was recorded only in each anti-pattern's `rejects` edge `reason` in
+  `packs/refactoring/drg/fragment.yaml`. That reason's first clause, for example "Move Method rejects the Feature
+  Envy smell", is now appended verbatim to each `description`, with the tactic id. The seven are
+  `big-bang-rewrite`, `feature-envy`, `global-data`, `implicit-concept`, `misplaced-field`,
+  `repeated-switches-on-state` and `unencapsulated-record`. No severity, edge or obligation changed.
 - **The release bump keeps its tokens away from the release it reads, and checks where the jars came from**
   (#310; epic #287).
   - **Token scope.** The charter track now re-derives the packs in a job of its own, `derive`, which has no
