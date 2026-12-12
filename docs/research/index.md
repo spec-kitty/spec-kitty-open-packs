@@ -2,7 +2,7 @@
 title: Research
 description: "Pre-decision investigations for spec-kitty-open-packs: feasibility studies, blocker analysis, and structural advice grounding the decisions recorded under docs/architecture/adr."
 doc_status: active
-updated: '2026-07-18'
+updated: '2026-12-12'
 related:
 - architecture
 - architecture/vision
@@ -37,3 +37,11 @@ that is planned-but-not-landed. The recommended path decouples the docsite from 
 packages and generates its own interim integrity tags. See the
 [docsite design](../architecture/docsite-design.md) and the
 [ADRs](../architecture/adr/index.md) for the decisions this research produced.
+
+## Open-Packs content review (2026-12-12)
+
+A sampled content-quality review of the doctrine in `packs/` at `f3349a7`, commissioned through the
+Wayfinder dispatcher and read through DIRECTIVE_056 (Purpose before Proxy). It names the content to
+preserve, the material to revise (force calibration, contradictions with DIRECTIVE_034/056, proxy
+artefacts) and the candidates for consolidation or relocation, and keeps format and software
+limitations apart: [Open-Packs content review](open-packs-content-review-2026-12.md).
