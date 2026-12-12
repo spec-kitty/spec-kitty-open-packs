@@ -19,7 +19,7 @@ import pack_digest as pd  # noqa: E402
 
 sys.path.insert(0, str(SCRIPTS.parent / "release"))
 
-BUILT_IN_DIGEST = "2fce45dce61997b9a653bb3a6037b8726789fafe64ea7a406bd9d8dfc1358cba"
+BUILT_IN_DIGEST = "bebb145b22018a3950933f6fc045691cfcf4d34eb54791c9ab251774a6bc67f7"
 FIXTURE = {"a.txt": b"x", "sub/b.txt": b"yz", "pack-manifest.yaml": b"m"}
 
 
