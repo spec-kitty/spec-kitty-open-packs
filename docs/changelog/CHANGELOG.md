@@ -1521,6 +1521,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixed
 
+- **The tasks step plans the test work DIRECTIVE_034 owes, instead of calling tests optional** (open-packs
+  content review 2026-12, §2.2). `tasks.prompt.md`, `tasks-outline.prompt.md`, `tasks-template.md` and
+  `task-prompt-template.md` in `foundation/missions/software-dev` told the planner to leave tests out unless the
+  spec or user demanded them. The implement and review steps apply DIRECTIVE_034, so plans dropped work that
+  review then required. These files now point to DIRECTIVE_034 for when a test or run evidence is owed, and
+  explain why. DIRECTIVE_034 itself is unchanged. Tests beyond what it owes still come only from the spec or user.
 - **A red restamp no longer tells you to wipe your working tree** (#361, follow-up to #357). When
   `scripts/ci/charter_pin.py apply` restamped the packs into a red tree, it advised
   `git checkout -- . && git clean -fd packs tests/fixtures/valid`, which also threw away every unrelated

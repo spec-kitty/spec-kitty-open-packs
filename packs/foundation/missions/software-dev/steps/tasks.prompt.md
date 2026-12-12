@@ -339,7 +339,7 @@ verdict. This is informational only - it does not gate `/spec-kitty.tasks`.
 
 ## Task Generation Rules
 
-**Tests remain optional**. Only include testing tasks/steps if the mission spec or user explicitly demands them.
+**Plan the test work DIRECTIVE_034 already owes.** This step sets no test rule of its own. DIRECTIVE_034 decides when a change owes a test: behaviour with a lasting regression risk ships with a test shown to detect its failure. Configuration and glue work without that risk takes real-run or gate evidence instead. Plan that work with the WP that builds the behaviour. Each WP is reviewed on its own, so it needs its own evidence. Add test work beyond that only when the mission spec or the user asks for it. Why: the implement and review steps apply DIRECTIVE_034, so a plan that leaves out the test work it requires produces WPs that review then sends back.
 
 1. **Subtask derivation**:
    - Assign IDs `Txxx` sequentially in execution order.

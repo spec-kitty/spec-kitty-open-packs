@@ -95,9 +95,9 @@ Use language identifiers in code blocks: ````python`,````bash`
 
 - Repeat the structure above for every included `Txxx` entry.
 
-## Test Strategy (include only when tests are required)
+## Test Strategy (include when DIRECTIVE_034 or the spec requires tests or run evidence)
 
-- Specify mandatory tests and where they live.
+- Specify the tests the WP owes (DIRECTIVE_034: behaviour with a lasting regression risk) and where they live, or name the run or gate that evidences configuration and glue work.
 - Provide commands or scripts to run.
 - Describe fixtures or data seeding expectations.
 - If this WP owns typed sources (including tests), include the project's
