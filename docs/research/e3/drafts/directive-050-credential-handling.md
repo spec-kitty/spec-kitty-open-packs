@@ -73,3 +73,15 @@ too late.
 | An organisation's charter lowers the level, as ADR 2026-11-18-1 allows. | That is the organisation's authority, not the actor's. E3 records no opinion on whether it should. |
 | The deterministic answer Charter can give | "Applies; `required`; no allowances; the debug case is explicitly excluded." |
 | Judgement still left to the actor | How to diagnose without the token, for example "Authentication/transport errors are surfaced with enough non-sensitive detail to diagnose the failure". [C validation] |
+
+## Alignment with the Architect's ruling D1 (2026-12-12)
+
+Source: Wayfinder `dispatch/2026-12-12-architect-rulings-applicable-environment-semantics.md`.
+
+| D1 category | DIRECTIVE_050 example |
+| --- | --- |
+| Applicable obligation | An action authenticates to an external system: the directive binds. |
+| Inapplicable obligation | A purely local refactor with no external authentication. The directive does not pertain. That is **not an exemption**: the directive stays adopted, and it pertains again the moment a credential is used. |
+| Applicability undetermined | A task description that does not say whether external calls are made. Charter reports the directive as potentially applicable with its condition open (D3). It neither drops it nor treats it as binding. The actor resolves the question, or refers it. |
+| Authorised exception | **None.** The author forecloses the debug case explicitly (considered-absent allowance, quoted above). |
+| Unauthorised circumvention | Printing the token "to debug and remove later", or misstating the environment (claiming no external call) to make the directive not pertain. Stating the environment *accurately* is not circumvention (D1). |

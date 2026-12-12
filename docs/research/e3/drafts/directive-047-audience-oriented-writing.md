@@ -104,3 +104,10 @@ The writer decides whether segmentation is worth it. Naming the audience is the 
 
 A mixed-domain undertaking, such as the COBOL-to-Java migration book, has both a writing and a
 software activity. This directive applies to the writing activity only. [C scope; D]
+
+**D4 (Architect, 2026-12-12): adoption is separate from operational applicability.** In the book
+undertaking, DIRECTIVE_047 is adopted once, in the established Charter:
+- it **pertains** to chapter drafting and revision;
+- it **does not pertain** to COBOL analysis or Java implementation.
+
+Moving between these activities changes what pertains, not the activation.
