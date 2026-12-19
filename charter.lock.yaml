@@ -15,6 +15,8 @@
 # by scripts/ci/charter_pin.py apply, and runs the same checks against charter `main` on demand.
 # Pinned to charter `main` on demand by operator ruling, 2026-11-25 (#345); moved to charter `main` acb4b140, where
 # pack-doctor adds the relations check, by operator ruling (decision 01M8M3N7MQJD7118YGNTF0W5M2, 2026-11-29; #358).
+# Moved back to a release pin, charter `service-v0.1.0-rc.4` (a descendant of the main pin it replaces, whose
+# pack-doctor carries the relations check), under the Operator's Clear Bearings dispatch §3.3, 2026-12-19.
 #
 # commit       the spec-kitty-charter commit, 40 lowercase hex characters. Never a branch or a tag:
 #              a pin must name the same code tomorrow. On a release pin, the commit `release_tag` points
@@ -32,7 +34,7 @@
 #              states it; set with `release_tag`, empty while it is. The job refuses a jar with any other
 #              digest. A release cut before the charter added pack-doctor ships no
 #              pack-doctor jar, so cannot be pinned (#345).
-commit: 68ec4a5f05c8c435e322b7c044f43ebf58505df7
-release_tag: ""
-jar_sha256: ""
-pack_doctor_sha256: ""
+commit: b5801cce96b8557b5ab0f7ba77052b9cfde5fdd1
+release_tag: service-v0.1.0-rc.4
+jar_sha256: bf5df99e399687ef51a5179fb2ce3772dde31fccecd79864eeee5c411d969401
+pack_doctor_sha256: 2f44b93386839561e1948dcdcdd281c997a406c38cdd41fc07ed09e77c9a5ee6
